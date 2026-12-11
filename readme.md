@@ -22,21 +22,15 @@
   <a href="https://www.nuget.org/packages/MahApps.Metro">
     <img src="https://img.shields.io/nuget/vpre/MahApps.Metro.svg?style=flat-square&label=nuget-pre">
   </a>
-  <a href="https://ci.appveyor.com/nuget/mahapps.metro">
-    <img src="https://img.shields.io/badge/nuget--pre-appveyor-green.svg?style=flat-square">
-  </a>
   <a href="https://github.com/MahApps/MahApps.Metro/releases/latest">
     <img src="https://img.shields.io/github/release/MahApps/MahApps.Metro.svg?style=flat-square">
   </a>
   <br />
-  <a href="https://ci.appveyor.com/project/punker76/mahapps-metro/branch/main">
-    <img alt="main status" src="https://img.shields.io/appveyor/ci/punker76/mahapps-metro/master.svg?style=flat-square&&label=main">
+  <a href="https://github.com/MahApps/MahApps.Metro/actions/workflows/ci.yml?query=branch%3Amain">
+    <img alt="main status" src="https://img.shields.io/github/actions/workflow/status/MahApps/MahApps.Metro/ci.yml?branch=main&style=flat-square&label=main">
   </a>
-  <a href="https://ci.appveyor.com/project/punker76/mahapps-metro/branch/develop">
-    <img alt="dev status" src="https://img.shields.io/appveyor/ci/punker76/mahapps-metro/develop.svg?style=flat-square&&label=develop">
-  </a>
-  <a href="https://ci.appveyor.com/project/punker76/mahapps-metro/branch/develop">
-    <img alt="dev tests" src="https://img.shields.io/appveyor/tests/punker76/mahapps-metro/develop.svg?style=flat-square">
+  <a href="https://github.com/MahApps/MahApps.Metro/actions/workflows/ci.yml?query=branch%3Adevelop">
+    <img alt="develop status" src="https://img.shields.io/github/actions/workflow/status/MahApps/MahApps.Metro/ci.yml?branch=develop&style=flat-square&label=develop">
   </a>
   <br />
   <a href="https://github.com/MahApps/MahApps.Metro/issues">
@@ -94,7 +88,7 @@ Version 2.4 runs on .NET Framework 4.5.2 and newer as well as .NET Core 3.x. Ver
 
 [![Follow @punker76](https://img.shields.io/badge/Twitter-Follow%20%40punker76-blue.svg?style=flat-square)](https://twitter.com/intent/follow?screen_name=punker76)
 
-[![Join the chat at https://gitter.im/MahApps/MahApps.Metro](https://img.shields.io/badge/Gitter-Join%20Chat-green.svg?style=flat-square)](https://matrix.to/#/#MahApps_MahApps.Metro:gitter.im)
+[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-green.svg?style=flat-square)](https://github.com/MahApps/MahApps.Metro/discussions)
 
 ## Awesome Application Samples
 
@@ -214,11 +208,9 @@ If you're looking for other awesome libraries which are compatible with MahApps,
 
 ## Sponsoring
 
-This framework is free and can be used for free, open source and commercial applications. MahApps.Metro (all code, NuGets and binaries) are under the [MIT License (MIT)](./LICENSE). It's tested, used and contributed by many awesome people. So hit the magic :star: button, we appreciate it!!! :pray:
+MahApps.Metro is free for open source and commercial applications alike, and all of it (code, NuGet packages and binaries) is under the [MIT License](./LICENSE). The people behind it do this work in their free time. If you like it, hit the :star: button.
 
-The core team member(s), MahApps.Metro contributors and contributors in the ecosystem do this open source work in their free time. If you use MahApps.Metro a serious task, and you'd like us to invest more time on it, please donate. This project increases your income/productivity/usability too.
-
-[Become a sponsor](https://github.com/sponsors/punker76) and show your support to this open source project.
+There is no sponsoring program any more. If you still want to support the project, write to me at [@punker76](https://github.com/punker76), or buy me a beer if we ever meet in person :beer:
 
 ### :pray: All OpenCollective Backers (archived) :heart:
 
