@@ -176,6 +176,15 @@ By signing the [CLA](https://cla.dotnetfoundation.org/MahApps/MahApps.Metro), th
 
 This project is supported by the [.NET Foundation](http://www.dotnetfoundation.org).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- Committers and reviewers: [Members](https://github.com/orgs/MahApps/people)
+- Approvers: [Owners](https://github.com/orgs/MahApps/people?query=role%3Aowner)
+
+Privacy policy: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
 ## Dev Tools
 
 We want to give some :heart: to this dev tools which makes the work a little bit easier!
