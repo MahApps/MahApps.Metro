@@ -16,6 +16,8 @@ permissions:
   contents: read
   # the package list of the organisation, which the signed package goes on
   packages: write
+  # the check run with the test results
+  checks: write
 
 jobs:
   build:
@@ -42,6 +44,18 @@ jobs:
           verbosity: Diagnostic
           script-path: build.cake
           target: ci
+
+      # One trx per framework, read into a check run of its own, so a red test shows up with its
+      # framework next to it instead of in the log of the Cake script. A red run is the one that
+      # matters here, so this runs after a failed step too. A pull request from a fork gets a token
+      # that may not write checks, and its results stay in the log.
+      - name: Publish the test results
+        if: ${{ !cancelled() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: EnricoMi/publish-unit-test-result-action/windows@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2.26.0
+        with:
+          check_name: Test results
+          files: TestResults/*.trx
+          comment_mode: off
 
       # SignPath signs what this workflow hands it, rather than what a build script uploads, and it
       # reads the repository, the branch, the commit and the run from GitHub itself. That is what
