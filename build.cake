@@ -2,8 +2,6 @@
 // TOOLS / ADDINS
 ///////////////////////////////////////////////////////////////////////////////
 
-#tool dotnet:?package=NuGetKeyVaultSignTool&version=3.2.3
-#tool dotnet:?package=AzureSignTool&version=4.0.1
 #tool dotnet:?package=GitReleaseManager.Tool&version=0.15.0
 #tool dotnet:?package=XamlStyler.Console&version=3.2404.2
 #tool nuget:?package=GitVersion.CommandLine&version=5.12.0
@@ -236,78 +234,6 @@ Task("Pack")
     DotNetPack("./src/MahApps.Metro.Templates/MahApps.Metro.Templates.csproj", templateSettings);
 });
 
-Task("Sign")
-    .WithCriteria<BuildData>((context, data) => !data.IsPullRequest)
-    .ContinueOnError()
-    .Does(() =>
-{
-    var files = GetFiles("./src/MahApps.Metro/bin/**/*/MahApps.Metro*.dll");
-    SignFiles(files, "MahApps.Metro, a toolkit for creating Metro / Modern UI styled WPF applications.");
-
-    files = GetFiles("./src/MahApps.Metro.Samples/**/bin/**/*.exe");
-    SignFiles(files, "Demo application of MahApps.Metro, a toolkit for creating Metro / Modern UI styled WPF applications.");
-});
-
-Task("SignNuGet")
-    .WithCriteria<BuildData>((context, data) => !data.IsPullRequest)
-    .WithCriteria<BuildData>((context, data) => DirectoryExists(Directory(publishDir)))
-    .ContinueOnError()
-    .Does(() =>
-{
-    var vurl = EnvironmentVariable("azure-key-vault-url");
-    if(string.IsNullOrWhiteSpace(vurl)) {
-        Error("Could not resolve signing url.");
-        return;
-    }
-
-    var vcid = EnvironmentVariable("azure-key-vault-client-id");
-    if(string.IsNullOrWhiteSpace(vcid)) {
-        Error("Could not resolve signing client id.");
-        return;
-    }
-
-    var vctid = EnvironmentVariable("azure-key-vault-tenant-id");
-    if(string.IsNullOrWhiteSpace(vctid)) {
-        Error("Could not resolve signing client tenant id.");
-        return;
-    }
-
-    var vcs = EnvironmentVariable("azure-key-vault-client-secret");
-    if(string.IsNullOrWhiteSpace(vcs)) {
-        Error("Could not resolve signing client secret.");
-        return;
-    }
-
-    var vc = EnvironmentVariable("azure-key-vault-certificate");
-    if(string.IsNullOrWhiteSpace(vc)) {
-        Error("Could not resolve signing certificate.");
-        return;
-    }
-
-    var nugetFiles = GetFiles(publishDir + "/*.nupkg");
-    var signTool = Context.Tools.Resolve("NuGetKeyVaultSignTool.exe");
-
-    foreach(var file in nugetFiles)
-    {
-        Information($"Sign file: {file}");
-
-        ExecuteProcess(signTool,
-                        new ProcessArgumentBuilder()
-                            .Append("sign")
-                            .Append(MakeAbsolute(file).FullPath)
-                            .Append("--force")
-                            .AppendSwitchQuoted("--file-digest", "sha256")
-                            .AppendSwitchQuoted("--timestamp-rfc3161", "http://timestamp.digicert.com")
-                            .AppendSwitchQuoted("--timestamp-digest", "sha256")
-                            .AppendSwitchQuoted("--azure-key-vault-url", vurl)
-                            .AppendSwitchQuotedSecret("--azure-key-vault-client-id", vcid)
-                            .AppendSwitchQuotedSecret("--azure-key-vault-tenant-id", vctid)
-                            .AppendSwitchQuotedSecret("--azure-key-vault-client-secret", vcs)
-                            .AppendSwitchQuotedSecret("--azure-key-vault-certificate", vc)
-                        );
-    }
-});
-
 Task("Zip")
     .Does<BuildData>(data =>
 {
@@ -392,59 +318,6 @@ Task("CreateRelease")
 ///////////////////////////////////////////////////////////////////////////////
 // HELPER
 ///////////////////////////////////////////////////////////////////////////////
-
-void SignFiles(IEnumerable<FilePath> files, string description)
-{
-    var vurl = EnvironmentVariable("azure-key-vault-url");
-    if(string.IsNullOrWhiteSpace(vurl)) {
-        Error("Could not resolve signing url.");
-        return;
-    }
-
-    var vcid = EnvironmentVariable("azure-key-vault-client-id");
-    if(string.IsNullOrWhiteSpace(vcid)) {
-        Error("Could not resolve signing client id.");
-        return;
-    }
-
-    var vctid = EnvironmentVariable("azure-key-vault-tenant-id");
-    if(string.IsNullOrWhiteSpace(vctid)) {
-        Error("Could not resolve signing client tenant id.");
-        return;
-    }
-
-    var vcs = EnvironmentVariable("azure-key-vault-client-secret");
-    if(string.IsNullOrWhiteSpace(vcs)) {
-        Error("Could not resolve signing client secret.");
-        return;
-    }
-
-    var vc = EnvironmentVariable("azure-key-vault-certificate");
-    if(string.IsNullOrWhiteSpace(vc)) {
-        Error("Could not resolve signing certificate.");
-        return;
-    }
-
-    var filesToSign = string.Join(" ", files.Select(f => MakeAbsolute(f).FullPath));
-    var azureSignTool = Context.Tools.Resolve("azuresigntool.exe");
-
-    ExecuteProcess(azureSignTool,
-                    new ProcessArgumentBuilder()
-                        .Append("sign")
-                        .Append(filesToSign)
-                        .AppendSwitchQuoted("--file-digest", "sha256")
-                        .AppendSwitchQuoted("--description", description)
-                        .AppendSwitchQuoted("--description-url", "https://github.com/MahApps/MahApps.Metro")
-                        .Append("--no-page-hashing")
-                        .AppendSwitchQuoted("--timestamp-rfc3161", "http://timestamp.digicert.com")
-                        .AppendSwitchQuoted("--timestamp-digest", "sha256")
-                        .AppendSwitchQuoted("--azure-key-vault-url", vurl)
-                        .AppendSwitchQuotedSecret("--azure-key-vault-client-id", vcid)
-                        .AppendSwitchQuotedSecret("--azure-key-vault-tenant-id", vctid)
-                        .AppendSwitchQuotedSecret("--azure-key-vault-client-secret", vcs)
-                        .AppendSwitchQuotedSecret("--azure-key-vault-certificate", vc)
-                    );
-}
 
 void ExecuteProcess(FilePath fileName, ProcessArgumentBuilder arguments, string workingDirectory = null)
 {
