@@ -19,6 +19,43 @@ namespace MahApps.Metro.Controls
             DefaultStyleKeyProperty.OverrideMetadata(typeof(HamburgerMenuListBox), new FrameworkPropertyMetadata(typeof(HamburgerMenuListBox)));
         }
 
+        /// <summary>Identifies the CompactStripWidth attached property.</summary>
+        public static readonly DependencyProperty CompactStripWidthProperty
+            = DependencyProperty.RegisterAttached(
+                "CompactStripWidth",
+                typeof(double),
+                typeof(HamburgerMenuListBox),
+                new FrameworkPropertyMetadata(double.NaN));
+
+        /// <summary>
+        /// Gets how wide the strip is that a closed pane leaves of the list, or NaN while the whole
+        /// of the list is to be seen.
+        /// </summary>
+        /// <remarks>
+        /// A hamburger menu sets it on its lists while its pane is closed, and a list hands it on to
+        /// its scroll viewer, which keeps its bar and its panning indicator at the edge of the strip
+        /// rather than at the edge of the items the pane cuts away. The menu gives it to the list
+        /// rather than the list looking for the menu, so a list that stands on its own, or one that a
+        /// new template has left behind, simply has none.
+        /// </remarks>
+        [AttachedPropertyBrowsableForType(typeof(ListBox))]
+        [AttachedPropertyBrowsableForType(typeof(ScrollViewer))]
+        public static double GetCompactStripWidth(DependencyObject element)
+        {
+            return (double)element.GetValue(CompactStripWidthProperty);
+        }
+
+        /// <summary>
+        /// Sets how wide the strip is that a closed pane leaves of the list, or NaN while the whole
+        /// of the list is to be seen.
+        /// </summary>
+        [AttachedPropertyBrowsableForType(typeof(ListBox))]
+        [AttachedPropertyBrowsableForType(typeof(ScrollViewer))]
+        public static void SetCompactStripWidth(DependencyObject element, double value)
+        {
+            element.SetValue(CompactStripWidthProperty, value);
+        }
+
         protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
         {
             base.PrepareContainerForItemOverride(element, item);

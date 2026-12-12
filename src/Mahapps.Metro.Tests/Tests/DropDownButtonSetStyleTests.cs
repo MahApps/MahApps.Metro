@@ -63,6 +63,52 @@ namespace MahApps.Metro.Tests.Tests
             Assert.That(dropDownButton.MenuStyle, Is.SameAs(Application.Current.FindResource(menuKey)));
         }
 
+        [TestCase("Win10")]
+        [TestCase("WinUI")]
+        [Description("A drop-down button with menu items in its markup that is handed a new template, by a set merged above it, takes its items along into the menu of that template.")]
+        public void ANewTemplateTakesTheItemsAlong(string set)
+        {
+            var row = new MenuItem { Header = "As a picture" };
+            var dropDownButton = new DropDownButton { Content = "Export" };
+            dropDownButton.Items.Add(row);
+            var host = new Border { Child = dropDownButton };
+            this.window!.Content = host;
+            this.window.Settle();
+
+            host.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new System.Uri($"pack://application:,,,/MahApps.Metro;component/Styles/{set}/Controls.xaml") });
+            this.window.Settle();
+
+            var menu = (ContextMenu)dropDownButton.Template.FindName("PART_Menu", dropDownButton);
+            Assert.That(menu.Items, Is.EquivalentTo(new[] { row }));
+        }
+
+        [TestCase("Win10", "MahApps.Styles.MenuItem.Win10")]
+        [TestCase("WinUI", "MahApps.Styles.MenuItem.WinUI")]
+        [Description("A drop-down button in a set merged above it, with menu items written into its markup, opens them as the rows of that set, though they sit in a menu of their own.")]
+        public void TheRowsOfASetMergedAboveItAreTheRowsOfThatSet(string set, string menuItemKey)
+        {
+            var row = new MenuItem { Header = "As a picture" };
+            var dropDownButton = new DropDownButton { Content = "Export" };
+            dropDownButton.Items.Add(row);
+            var host = new Border { Child = dropDownButton };
+            host.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new System.Uri($"pack://application:,,,/MahApps.Metro;component/Styles/{set}/Controls.xaml") });
+            this.window!.Content = host;
+            this.window.Settle();
+
+            dropDownButton.SetCurrentValue(DropDownButton.IsExpandedProperty, true);
+            this.window.Settle();
+
+            try
+            {
+                Assert.That(row.Style?.BasedOn, Is.SameAs(host.FindResource(menuItemKey)));
+            }
+            finally
+            {
+                dropDownButton.SetCurrentValue(DropDownButton.IsExpandedProperty, false);
+                this.window.Settle();
+            }
+        }
+
         [TestCase("MahApps.Styles.DropDownButton")]
         [TestCase("MahApps.Styles.DropDownButton.Win10")]
         [TestCase("MahApps.Styles.DropDownButton.WinUI")]

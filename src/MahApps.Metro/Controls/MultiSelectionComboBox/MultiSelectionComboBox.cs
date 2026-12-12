@@ -78,6 +78,7 @@ namespace MahApps.Metro.Controls
 
         private Popup? PART_Popup;
         private ListBox? PART_PopupListBox;
+        private ControlTemplate? templateOfThePopupListBox;
         private TextBox? PART_EditableTextBox;
         private ListBox? PART_SelectedItemsPresenter;
 
@@ -1203,9 +1204,16 @@ namespace MahApps.Metro.Controls
             // Init Popup
             this.PART_Popup = this.GetTemplateChild(nameof(this.PART_Popup)) as Popup ?? throw new MissingRequiredTemplatePartException(this, nameof(this.PART_Popup));
             this.PART_PopupListBox = this.GetTemplateChild(nameof(this.PART_PopupListBox)) as ListBox ?? throw new MissingRequiredTemplatePartException(this, nameof(this.PART_PopupListBox));
+            this.templateOfThePopupListBox = this.Template;
 
             if (this.PART_PopupListBox is not null)
             {
+                // a new template brings a list of its own, which has none of the items yet
+                if (this.IsLoaded)
+                {
+                    this.FillPopupListBox();
+                }
+
                 this.PART_PopupListBox.SelectionChanged += this.PART_PopupListBox_SelectionChanged;
                 this.SyncSelectedItems(this.SelectedItems, this.PART_PopupListBox.SelectedItems, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
                 this.PART_PopupListBox.SelectionChanged -= this.PART_PopupListBox_SelectionChanged;
@@ -1263,6 +1271,14 @@ namespace MahApps.Metro.Controls
         private void PART_PopupListBox_SelectedItems_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
 #endif
         {
+            // the list of a template that has just been replaced empties as it is taken down, which
+            // happens before the new template is applied and this stops listening to it, and the
+            // picks must not follow it out
+            if (!ReferenceEquals(this.Template, this.templateOfThePopupListBox))
+            {
+                return;
+            }
+
             this.SyncSelectedItems(this.PART_PopupListBox?.SelectedItems, this.SelectedItems, e);
         }
 
@@ -1278,6 +1294,14 @@ namespace MahApps.Metro.Controls
         {
             this.Loaded -= this.MultiSelectionComboBox_Loaded;
 
+            this.FillPopupListBox();
+        }
+
+        /// <summary>
+        /// Hands the items over to the list of the drop down, unless that list reads them from a source itself.
+        /// </summary>
+        private void FillPopupListBox()
+        {
             if (this.PART_PopupListBox is not null)
             {
                 // If we have the ItemsSource set, we need to exit here. 

@@ -546,7 +546,7 @@
                     <mah:PathIcon Width="{Binding RelativeSource={RelativeSource AncestorType=mah:TimePickerBase}, Path=(mah:TextBoxHelper.ButtonWidth), Mode=OneWay}"
                                   Height="{Binding RelativeSource={RelativeSource AncestorType=mah:TimePickerBase}, Path=(mah:TextBoxHelper.ButtonWidth), Mode=OneWay}"
                                   Padding="3"
-                                  Data="{Binding Mode=OneWay}" />
+                                  Data="{Binding Mode=OneWay, TargetNullValue={x:Null}}" />
                 </DataTemplate>
             </Setter.Value>
         </Setter>

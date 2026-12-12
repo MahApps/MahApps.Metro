@@ -31,7 +31,7 @@
                     </i:Interaction.Triggers>
                     <Button.ContentTemplate>
                         <DataTemplate>
-                            <mah:PathIcon Data="{Binding}"
+                            <mah:PathIcon Data="{Binding TargetNullValue={x:Null}}"
                                           FlowDirection="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:Flyout}}, Path=FlowDirection}"
                                           UseLayoutRounding="True" />
                         </DataTemplate>

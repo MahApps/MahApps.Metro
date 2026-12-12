@@ -559,8 +559,10 @@ namespace MahApps.Metro.Controls
                 return null;
             }
 
+            // the site remembered belongs to the template it was found in; once a new template has
+            // come, that one is gone and its storyboards would look for their names in it in vain
             var expandSite = GetExpandSiteControl(expander);
-            if (expandSite is null)
+            if (expandSite is null || !ReferenceEquals(expander.Template?.FindName("ExpandSite", expander), expandSite))
             {
                 expander.ApplyTemplate();
                 expandSite = expander.Template?.FindName("ExpandSite", expander) as FrameworkElement;

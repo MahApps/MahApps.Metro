@@ -207,10 +207,21 @@ namespace MahApps.Metro.Controls
         /// <inheritdoc />
         public override void OnApplyTemplate()
         {
+            this.UnsetStoryboardEvents();
+
             base.OnApplyTemplate();
 
             this.afterLoadedStoryboard = this.GetTemplateChild("AfterLoadedStoryboard") as Storyboard;
             this.afterLoadedReverseStoryboard = this.GetTemplateChild("AfterLoadedReverseStoryboard") as Storyboard;
+
+            // A template starts with its content hidden and the load brings it in. A control that is
+            // handed a new template while it is loaded, by a set of styles merged above it for
+            // instance, is not loaded again, so it does here what the load would have done.
+            if (this.IsLoaded)
+            {
+                this.transitionLoaded = false;
+                this.MetroContentControlLoaded(this, new RoutedEventArgs(LoadedEvent, this));
+            }
         }
 
         private void AfterLoadedStoryboardCurrentTimeInvalidated(object? sender, System.EventArgs e)

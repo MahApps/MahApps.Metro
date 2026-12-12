@@ -371,7 +371,7 @@
                     <mah:PathIcon Width="{Binding RelativeSource={RelativeSource AncestorType=DatePicker}, Path=(mah:TextBoxHelper.ButtonWidth), Mode=OneWay}"
                                   Height="{Binding RelativeSource={RelativeSource AncestorType=DatePicker}, Path=(mah:TextBoxHelper.ButtonWidth), Mode=OneWay}"
                                   Padding="3"
-                                  Data="{Binding Mode=OneWay}" />
+                                  Data="{Binding Mode=OneWay, TargetNullValue={x:Null}}" />
                 </DataTemplate>
             </Setter.Value>
         </Setter>
@@ -481,19 +481,25 @@
         </Setter>
         <Setter Property="mah:TextBoxHelper.IsMonitoring" Value="True" />
         <Setter Property="mah:TextBoxHelper.WatermarkWrapping" Value="{Binding RelativeSource={RelativeSource Self}, Path=TextWrapping, Mode=OneWay}" />
-    </Style>
-
-    <Style x:Key="MahApps.Styles.DatePickerTextBox.TimePickerBase"
-           BasedOn="{StaticResource MahApps.Styles.DatePickerTextBox}"
-           TargetType="{x:Type DatePickerTextBox}">
         <Style.Triggers>
+            <!--
+                The box takes its name and help from the picker whose template it is in, which is what
+                the system style does as well. That one searches for a DatePicker among the ancestors,
+                so a box out of a DatePicker, the one of a date time picker or one a new template has
+                left behind, would report a binding without its source.
+            -->
             <DataTrigger Binding="{Binding Path=(accessibility:AccessibilitySwitches.UseNetFx472CompatibleAccessibilityFeatures)}" Value="false">
-                <Setter Property="AutomationProperties.HelpText" Value="{Binding Path=(AutomationProperties.HelpText), Mode=OneWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type mah:TimePickerBase}}}" />
-                <Setter Property="AutomationProperties.LabeledBy" Value="{Binding Path=(AutomationProperties.LabeledBy), Mode=OneWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type mah:TimePickerBase}}}" />
-                <Setter Property="AutomationProperties.Name" Value="{Binding Path=(AutomationProperties.Name), Mode=OneWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type mah:TimePickerBase}}}" />
+                <Setter Property="AutomationProperties.HelpText" Value="{Binding Path=(AutomationProperties.HelpText), Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter Property="AutomationProperties.LabeledBy" Value="{Binding Path=(AutomationProperties.LabeledBy), Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter Property="AutomationProperties.Name" Value="{Binding Path=(AutomationProperties.Name), Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
             </DataTrigger>
         </Style.Triggers>
     </Style>
+
+    <!--  the box of a date time picker, which takes its name and help from the picker the way the base style does  -->
+    <Style x:Key="MahApps.Styles.DatePickerTextBox.TimePickerBase"
+           BasedOn="{StaticResource MahApps.Styles.DatePickerTextBox}"
+           TargetType="{x:Type DatePickerTextBox}" />
 
     <!--
         The Windows 10 and the WinUI set. The picker is the text box of its look with a calendar
