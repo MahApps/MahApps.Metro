@@ -297,6 +297,23 @@ namespace MahApps.Metro.Tests.Tests
                              .ToArray();
         }
 
+        [Test]
+        [Description("A large ring sends six dots round, a small one five. The Win10 ring runs in the template of the default one, so this holds for both.")]
+        public void ASmallRingSendsOneDotFewer()
+        {
+            var ring = this.Show(Win10);
+            var sixth = ring.FindChild<Canvas>("SixthCircle");
+            Assume.That(sixth, Is.Not.Null, "the ring should have a sixth dot");
+
+            ring.IsLarge = false;
+            this.window!.Settle();
+            Assert.That(sixth.Visibility, Is.EqualTo(Visibility.Collapsed), "a small ring has five dots");
+
+            ring.IsLarge = true;
+            this.window.Settle();
+            Assert.That(sixth.Visibility, Is.EqualTo(Visibility.Visible), "a large ring has six dots");
+        }
+
         private ProgressRing Show(string key, double size = double.NaN, bool isActive = true, bool isIndeterminate = true, double value = 0d)
         {
             Assert.That(this.window, Is.Not.Null);

@@ -1,4 +1,4 @@
-﻿// Licensed to the .NET Foundation under one or more agreements.
+// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -8,6 +8,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -293,7 +294,44 @@ namespace MahApps.Metro.Tests.Tests
                     Assert.That(dropper.Padding.Bottom + dropper.BorderThickness.Bottom, Is.EqualTo(dropper.Padding.Top + dropper.BorderThickness.Top), "and the same over it as under it");
                     Assert.That(ControlsHelper.GetBottomBorderBrush(dropper), Is.SameAs(ControlsHelper.GetBottomBorderBrush(reference)), "the edge along the bottom, if that set draws one");
                     Assert.That(ControlsHelper.GetDisabledVisualElementVisibility(dropper), Is.EqualTo(Visibility.Collapsed), "and no veil over one that is off");
+                    // the dropper switches the plain dotted rectangle off, so it has to take the ring its button draws instead
+                    Assert.That(FocusVisualHelper.GetFocusVisualStyle(dropper), Is.Not.Null.And.SameAs(FocusVisualHelper.GetFocusVisualStyle(reference)), "the ring around it under the keyboard focus");
                     Assert.That(onTheCanvas?.BasedOn, Is.SameAs(Application.Current.FindResource(onTheCanvasKey)), "the canvas should hand its dropper the one of its set");
+                });
+        }
+
+        [TestCase("MahApps.Styles.ColorCanvas.Win10")]
+        [TestCase("MahApps.Styles.ColorCanvas.WinUI")]
+        [Description("Brought there with the keyboard, the dropper on a canvas of the two Windows sets draws its ring, and nothing around it cuts the ring away.")]
+        public void TheDropperOnACanvasShowsItsRing(string canvasKey)
+        {
+            Assert.That(this.window, Is.Not.Null);
+
+            var canvas = new ColorCanvas
+                         {
+                             Style = (Style)Application.Current.FindResource(canvasKey),
+                             Width = 480,
+                             HorizontalAlignment = HorizontalAlignment.Left,
+                             VerticalAlignment = VerticalAlignment.Top
+                         };
+            this.window!.Content = canvas;
+            this.window.Settle();
+
+            var dropper = canvas.FindChild<ColorEyeDropper>("PART_ColorEyeDropper");
+            Assert.That(dropper, Is.Not.Null, "the canvas should carry its dropper");
+
+            FakeInput.FocusWithTheKeyboard(dropper!);
+
+            var adorner = AdornerLayer.GetAdornerLayer(dropper!)?.GetAdorners(dropper!)?.FirstOrDefault();
+            var ring = adorner is null ? null : VisualTreeHelper.GetChild(adorner, 0) as FrameworkElement;
+
+            Assert.Multiple(() =>
+                {
+                    Assert.That(FocusVisualHelper.GetIsFocusVisualShown(dropper!), Is.True, "the helper should know the keyboard brought the focus");
+                    Assert.That(ring?.FindChildren<Border>(true).Any() ?? false, Is.True, "a ring should stand around the dropper");
+                    // the ring lies three units outside the dropper, so a clip that is only the dropper's own size would leave nothing of it
+                    var clip = adorner is null ? null : VisualTreeHelper.GetClip(adorner);
+                    Assert.That(clip is null || clip.Bounds.Width > dropper!.ActualWidth, Is.True, $"the ring should not be clipped to the dropper, clip {clip?.Bounds}");
                 });
         }
 

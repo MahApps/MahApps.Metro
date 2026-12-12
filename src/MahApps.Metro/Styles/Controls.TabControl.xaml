@@ -1323,6 +1323,24 @@
                             <Setter TargetName="TabContainer" Property="Margin" Value="{DynamicResource MahApps.Thickness.TabItem.WinUI.SelectedOverlap.Top}" />
                             <Setter TargetName="TabSeparator" Property="Visibility" Value="Hidden" />
                         </Trigger>
+                        <!--
+                            the colours come from the tab control, and one of another set names none for the
+                            pointer or the selection; without these the header would be drawn in no colour at all
+                        -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True" />
+                                <Condition Property="mah:HeaderedControlHelper.HeaderForegroundMouseOver" Value="{x:Null}" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="ContentSite" Property="TextElement.Foreground" Value="{DynamicResource MahApps.Brushes.TabItem.WinUI.HeaderForegroundPointerOver}" />
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsSelected" Value="True" />
+                                <Condition Property="mah:HeaderedControlHelper.HeaderForegroundSelected" Value="{x:Null}" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="ContentSite" Property="TextElement.Foreground" Value="{DynamicResource MahApps.Brushes.TabItem.WinUI.HeaderForegroundSelected}" />
+                        </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsSelected" Value="True" />

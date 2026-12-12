@@ -236,6 +236,8 @@
                                         <!--  R  -->
                                         <ContentPresenter Grid.Row="0"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelRedChannel}" />
                                         <Slider Grid.Row="0"
@@ -256,6 +258,8 @@
                                         <!--  G  -->
                                         <ContentPresenter Grid.Row="1"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelGreenChannel}" />
                                         <Slider Grid.Row="1"
@@ -276,6 +280,8 @@
                                         <!--  B  -->
                                         <ContentPresenter Grid.Row="2"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelBlueChannel}" />
                                         <Slider Grid.Row="2"
@@ -315,6 +321,8 @@
                                         <!--  H  -->
                                         <ContentPresenter Grid.Row="0"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelHueChannel}" />
                                         <Slider Grid.Row="0"
@@ -335,6 +343,8 @@
                                         <!--  S  -->
                                         <ContentPresenter Grid.Row="1"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelSaturationChannel}" />
                                         <Slider Grid.Row="1"
@@ -357,6 +367,8 @@
                                         <!--  Value  -->
                                         <ContentPresenter Grid.Row="2"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelValueChannel}" />
                                         <Slider Grid.Row="2"
@@ -392,6 +404,8 @@
                                         <!--  A  -->
                                         <ContentPresenter Grid.Row="0"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelAlphaChannel}" />
                                         <Slider Grid.Row="0"
@@ -427,6 +441,8 @@
                                 </Grid.ColumnDefinitions>
 
                                 <ContentPresenter Grid.Column="0"
+                                                  Margin="0 0 5 0"
+                                                  HorizontalAlignment="Right"
                                                   VerticalAlignment="Center"
                                                   Content="{TemplateBinding LabelColorName}" />
 

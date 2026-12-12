@@ -528,6 +528,16 @@
         <Setter Property="mah:ControlsHelper.DisabledVisualElementVisibility" Value="Collapsed" />
         <Setter Property="mah:ControlsHelper.FocusBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.BorderBrushFocused}" />
         <Setter Property="mah:ControlsHelper.MouseOverBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.BorderBrushPointerOver}" />
+        <!--  the glyph of the drop down button at the 12 Windows draws it at, rather than as wide as the button  -->
+        <Setter Property="mah:DatePickerHelper.DropDownButtonContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <mah:PathIcon Width="12"
+                                  Height="12"
+                                  Data="{Binding Mode=OneWay, TargetNullValue={x:Null}}" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
         <Setter Property="mah:TextBoxHelper.ButtonWidth" Value="34" />
         <Setter Property="mah:TextBoxHelper.ClearTextButtonFollowsFocus" Value="True" />
         <Setter Property="mah:TextBoxHelper.Watermark" Value="Select a date" />
