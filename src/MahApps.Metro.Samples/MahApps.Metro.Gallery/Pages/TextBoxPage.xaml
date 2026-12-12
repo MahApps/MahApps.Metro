@@ -15,7 +15,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="PlainExample"
-                                     Description="Every text box is styled without any markup on your side, and everything beyond that comes from TextBoxHelper: the watermark that stands in the empty box, the floating one that moves above the text and stays there, and the button. The button is there when the clear button is switched on or when a command of your own is set, and it is 22 units wide unless told otherwise."
+                                     Description="Every text box is styled without any markup on your side, and everything beyond that comes from TextBoxHelper: the watermark that stands in the empty box, the floating one that moves above the text and stays there, and the button. The button is there when the clear button is switched on or when a command of your own is set, and it is 22 units wide in Metro unless told otherwise. The set decides the rest. Windows 10 gives the box a fill darker than the page and a two-unit frame all the way round, and turns it white with the accent around it once the caret is in. WinUI is nearly the opposite: a light translucent fill, a border you have to look for that is a touch stronger along its bottom edge, and with the caret a solid fill, a line of accent underneath and rounded corners. In both the clear button behaves the way the UWP box does, there only while the caret is in and something is written."
                                      Header="The box you get">
                 <smtx:XamlDisplay UniqueKey="TextBox.Plain">
                     <TextBox x:Name="Plain"
@@ -27,7 +27,7 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="SearchExample"
-                                     Description="The search variant is the base style with a magnifier in the button and the library's own search command behind it. The command carries the box as its parameter, so a handler of your own gets the control without anything being passed to it."
+                                     Description="The search box is the text box with a magnifier in the button and the library's own search command behind it. The command carries the box as its parameter, so a handler of your own gets the control without anything being passed to it. It is asked for as MahApps.Styles.TextBox.Search, and the two Windows sets hand over their own under that key, with the query button of the UWP AutoSuggestBox: the Find glyph of the symbol font, there all the time rather than only while something is written."
                                      Header="The search box">
                 <smtx:XamlDisplay UniqueKey="TextBox.Search">
                     <TextBox x:Name="Search"
@@ -39,122 +39,35 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="ButtonsExample"
-                                     Description="Beside the clear button the box takes buttons of your own, written into TextBoxHelper.Buttons. Each one is a MahApps TextBoxButton, which is a Button and nothing else, so it carries the content, the command and the tool tip a button carries, and what it looks like comes from the box it stands in: the three below are the same markup with the Metro, the Windows 10 and the WinUI style on the box, and the options drive all three at once. ButtonsPlacement says which side of the clear button they stand on, and ButtonsAlignment moves the whole row to the other side of the text and keeps that order while it does. The lower two draw their clear button only while the caret is in the box, the way a UWP box does, so put it there before you look for what the first two options did to them."
+                                     Description="Beside the clear button the box takes buttons of your own, written into TextBoxHelper.Buttons. Each one is a MahApps TextBoxButton, which is a Button and nothing else, so it carries the content, the command and the tool tip a button carries, and what it looks like comes from the box it stands in. ButtonsPlacement says which side of the clear button they stand on, and ButtonsAlignment moves the whole row to the other side of the text and keeps that order while it does. In the two Windows sets the clear button is drawn only while the caret is in the box, so put it there before you look for what the first two options did to it."
                                      Header="Buttons of your own">
                 <smtx:XamlDisplay UniqueKey="TextBox.Buttons">
-                    <StackPanel smtx:XamlDisplay.Ignore="This">
-                        <TextBox x:Name="Buttons"
-                                 Width="260"
-                                 HorizontalAlignment="Left"
-                                 mah:TextBoxHelper.ClearTextButton="True"
-                                 mah:TextBoxHelper.Watermark="Where the files are"
-                                 Text="C:\Reports\42">
-                            <mah:TextBoxHelper.Buttons>
-                                <mah:TextBoxButtonCollection>
-                                    <mah:TextBoxButton ToolTip="Pick a folder">
-                                        <iconPacks:PackIconMaterial Width="14"
-                                                                    Height="14"
-                                                                    Kind="FolderOpenOutline" />
-                                    </mah:TextBoxButton>
-                                    <mah:TextBoxButton ToolTip="Look inside it">
-                                        <iconPacks:PackIconMaterial Width="14"
-                                                                    Height="14"
-                                                                    Kind="Magnify" />
-                                    </mah:TextBoxButton>
-                                </mah:TextBoxButtonCollection>
-                            </mah:TextBoxHelper.Buttons>
-                        </TextBox>
-
-                        <TextBox x:Name="ButtonsWin10"
-                                 Width="260"
-                                 Margin="0 8 0 0"
-                                 HorizontalAlignment="Left"
-                                 mah:ControlsHelper.CornerRadius="{Binding ElementName=Buttons, Path=(mah:ControlsHelper.CornerRadius)}"
-                                 mah:TextBoxHelper.ButtonsAlignment="{Binding ElementName=Buttons, Path=(mah:TextBoxHelper.ButtonsAlignment)}"
-                                 mah:TextBoxHelper.ButtonsPlacement="{Binding ElementName=Buttons, Path=(mah:TextBoxHelper.ButtonsPlacement)}"
-                                 mah:TextBoxHelper.ClearTextButton="{Binding ElementName=Buttons, Path=(mah:TextBoxHelper.ClearTextButton)}"
-                                 mah:TextBoxHelper.Watermark="Where the files are"
-                                 smtx:XamlDisplay.Ignore="ThisAndChildren"
-                                 IsEnabled="{Binding ElementName=Buttons, Path=IsEnabled}"
-                                 Style="{DynamicResource MahApps.Styles.TextBox.Win10}"
-                                 Text="{Binding ElementName=Buttons, Path=Text}">
-                            <mah:TextBoxHelper.Buttons>
-                                <mah:TextBoxButtonCollection>
-                                    <mah:TextBoxButton ToolTip="Pick a folder">
-                                        <iconPacks:PackIconMaterial Width="14"
-                                                                    Height="14"
-                                                                    Kind="FolderOpenOutline" />
-                                    </mah:TextBoxButton>
-                                    <mah:TextBoxButton ToolTip="Look inside it">
-                                        <iconPacks:PackIconMaterial Width="14"
-                                                                    Height="14"
-                                                                    Kind="Magnify" />
-                                    </mah:TextBoxButton>
-                                </mah:TextBoxButtonCollection>
-                            </mah:TextBoxHelper.Buttons>
-                        </TextBox>
-
-                        <TextBox x:Name="ButtonsWinUI"
-                                 Width="260"
-                                 Margin="0 8 0 0"
-                                 HorizontalAlignment="Left"
-                                 mah:ControlsHelper.CornerRadius="{Binding ElementName=Buttons, Path=(mah:ControlsHelper.CornerRadius)}"
-                                 mah:TextBoxHelper.ButtonsAlignment="{Binding ElementName=Buttons, Path=(mah:TextBoxHelper.ButtonsAlignment)}"
-                                 mah:TextBoxHelper.ButtonsPlacement="{Binding ElementName=Buttons, Path=(mah:TextBoxHelper.ButtonsPlacement)}"
-                                 mah:TextBoxHelper.ClearTextButton="{Binding ElementName=Buttons, Path=(mah:TextBoxHelper.ClearTextButton)}"
-                                 mah:TextBoxHelper.Watermark="Where the files are"
-                                 smtx:XamlDisplay.Ignore="ThisAndChildren"
-                                 IsEnabled="{Binding ElementName=Buttons, Path=IsEnabled}"
-                                 Style="{DynamicResource MahApps.Styles.TextBox.WinUI}"
-                                 Text="{Binding ElementName=Buttons, Path=Text}">
-                            <mah:TextBoxHelper.Buttons>
-                                <mah:TextBoxButtonCollection>
-                                    <mah:TextBoxButton ToolTip="Pick a folder">
-                                        <iconPacks:PackIconMaterial Width="14"
-                                                                    Height="14"
-                                                                    Kind="FolderOpenOutline" />
-                                    </mah:TextBoxButton>
-                                    <mah:TextBoxButton ToolTip="Look inside it">
-                                        <iconPacks:PackIconMaterial Width="14"
-                                                                    Height="14"
-                                                                    Kind="Magnify" />
-                                    </mah:TextBoxButton>
-                                </mah:TextBoxButtonCollection>
-                            </mah:TextBoxHelper.Buttons>
-                        </TextBox>
-
-                    </StackPanel>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The Windows 10 box: a fill darker than the page, a two-unit frame all the way round, and the box turning white with the accent around it once the caret is in. The thicknesses and the padding are resources rather than part of the template, so a style of your own can answer them differently. The clear button of this one and of the WinUI box below behaves the way the UWP box does, there only while the caret is in and something is written, rather than standing there all the time."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="TextBox.Win10">
-                    <TextBox x:Name="Win10"
+                    <TextBox x:Name="Buttons"
                              Width="260"
                              HorizontalAlignment="Left"
                              mah:TextBoxHelper.ClearTextButton="True"
-                             mah:TextBoxHelper.Watermark="What are you looking for"
-                             Style="{DynamicResource MahApps.Styles.TextBox.Win10}" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="And the WinUI one, which is nearly the opposite: a light translucent fill, a border you have to look for that is a touch stronger along its bottom edge, and with the caret a solid fill, a line of accent underneath and rounded corners. That bottom edge is two units thick either way on purpose, since a border that grows with the caret would move everything standing under it."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="TextBox.WinUI">
-                    <TextBox x:Name="WinUI"
-                             Width="260"
-                             HorizontalAlignment="Left"
-                             mah:TextBoxHelper.ClearTextButton="True"
-                             mah:TextBoxHelper.Watermark="What are you looking for"
-                             Style="{DynamicResource MahApps.Styles.TextBox.WinUI}" />
+                             mah:TextBoxHelper.Watermark="Where the files are"
+                             Text="C:\Reports\42">
+                        <mah:TextBoxHelper.Buttons>
+                            <mah:TextBoxButtonCollection>
+                                <mah:TextBoxButton ToolTip="Pick a folder">
+                                    <iconPacks:PackIconMaterial Width="14"
+                                                                Height="14"
+                                                                Kind="FolderOpenOutline" />
+                                </mah:TextBoxButton>
+                                <mah:TextBoxButton ToolTip="Look inside it">
+                                    <iconPacks:PackIconMaterial Width="14"
+                                                                Height="14"
+                                                                Kind="Magnify" />
+                                </mah:TextBoxButton>
+                            </mah:TextBoxButtonCollection>
+                        </mah:TextBoxHelper.Buttons>
+                    </TextBox>
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="RichExample"
-                                     Description="A RichTextBox is styled to match, watermark and button and all. It used to be the odd one out, with a button that was always there and never cleared anything; since the clearing moved to the library&apos;s own command it works here the way it works on a text box, and the command parameter is the control itself."
+                                     Description="A RichTextBox is styled to match, watermark and button and all, in the look of the chosen set. The clearing goes through the library&apos;s own command, so it works here the way it works on a text box, and the command parameter is the control itself. In the Windows 10 set it is the text box of that set with room for as many lines as you give it, and since UWP draws no button on its rich box at all, the one here is the clear button of the library. In WinUI it has the translucent fill, the stronger line along the bottom edge and the rounded corners, with the text clipped to those corners rather than running over them."
                                      Header="The rich one">
                 <smtx:XamlDisplay UniqueKey="TextBox.Rich">
                     <RichTextBox x:Name="Rich"
@@ -163,42 +76,6 @@
                                  HorizontalAlignment="Left"
                                  mah:TextBoxHelper.ClearTextButton="True"
                                  mah:TextBoxHelper.Watermark="Write something here">
-                        <FlowDocument>
-                            <Paragraph>42 ways to say the same thing, and this is one of them.</Paragraph>
-                        </FlowDocument>
-                    </RichTextBox>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="RichWin10Example"
-                                     Description="The rich box in the Windows 10 look, which is the text box of that set with room for as many lines as you give it. UWP draws no button on its rich box at all, so the one here is the clear button of the library, and it follows the rule the Windows 10 text box follows."
-                                     Header="The rich one in the Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="TextBox.Rich.Win10">
-                    <RichTextBox x:Name="RichWin10"
-                                 Width="260"
-                                 Height="80"
-                                 HorizontalAlignment="Left"
-                                 mah:TextBoxHelper.ClearTextButton="True"
-                                 mah:TextBoxHelper.Watermark="Write something here"
-                                 Style="{DynamicResource MahApps.Styles.RichTextBox.Win10}">
-                        <FlowDocument>
-                            <Paragraph>42 ways to say the same thing, and this is one of them.</Paragraph>
-                        </FlowDocument>
-                    </RichTextBox>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="RichWinUIExample"
-                                     Description="And the same box in the WinUI look: the translucent fill, the stronger line along the bottom edge and the rounded corners, with the text clipped to those corners rather than running over them."
-                                     Header="The rich one in the WinUI look">
-                <smtx:XamlDisplay UniqueKey="TextBox.Rich.WinUI">
-                    <RichTextBox x:Name="RichWinUI"
-                                 Width="260"
-                                 Height="80"
-                                 HorizontalAlignment="Left"
-                                 mah:TextBoxHelper.ClearTextButton="True"
-                                 mah:TextBoxHelper.Watermark="Write something here"
-                                 Style="{DynamicResource MahApps.Styles.RichTextBox.WinUI}">
                         <FlowDocument>
                             <Paragraph>42 ways to say the same thing, and this is one of them.</Paragraph>
                         </FlowDocument>

@@ -14,7 +14,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="TreeExample"
-                                     Description="Two implicit styles, one for the tree and one for its nodes. The highlight behind a selected node runs the full width of the tree, indent and all, because the node template wraps the whole row in the border that carries the background. As with a list box the tree has no frame of its own, and its BorderBrush is the theme foreground, so switching the thickness on without also setting the brush gives a black box. A node with no children hides its triangle rather than drawing a disabled one, which is why Music has none."
+                                     Description="A tree in the look of the chosen set, from one implicit style for the tree and one for its nodes. In Metro the highlight behind a selected node runs the full width of the tree, indent and all, and the tree has no frame of its own while its BorderBrush is the theme foreground, so switching the thickness on without also setting the brush gives a black box. Windows 10 follows the TreeView of UWP: nodes 32 high, a chevron that points right or down, 16 units of indent a level, and the selected node filled with the accent a few shades towards the ground. WinUI follows the TreeView of WinUI 3: each node a rounded tile a little in from the edge, a neutral fill whether it is selected or only under the pointer, and a short bar of the accent along the left of the one that is selected. In every set a node with no children hides its button rather than drawing a disabled one, which is why Music has none."
                                      Header="A tree of nodes">
                 <smtx:XamlDisplay UniqueKey="TreeView.Tree">
                     <TreeView x:Name="Tree"
@@ -36,7 +36,7 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="ColoursExample"
-                                     Description="The colours of a node are the same ItemHelper brushes a list box uses, and they are read from the node rather than from the tree. Here they sit on one node so that the options reach it; in an application they belong in an ItemContainerStyle based on MahApps.Styles.TreeViewItem, where they reach every node at once. Two of them look alike until the tree loses the focus: the active pair is what a selected node wears while the keyboard is in the tree, the plain pair what it falls back to once the focus has gone elsewhere."
+                                     Description="The colours of a node are the same ItemHelper brushes a list box uses, and every set reads them, so they change the node whichever set is chosen above. They are read from the node rather than from the tree. Here they sit on one node so that the options reach it; in an application they belong in an ItemContainerStyle based on the node style of the set, where they reach every node at once. Two of them look alike until the tree loses the focus: the active pair is what a selected node wears while the keyboard is in the tree, the plain pair what it falls back to once the focus has gone elsewhere."
                                      Header="The colours of a node">
                 <smtx:XamlDisplay UniqueKey="TreeView.Colours">
                     <TreeView Width="280" HorizontalAlignment="Left">
@@ -57,7 +57,7 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="ExpanderExample"
-                                     Description="The little triangle is a ToggleButton bound both ways to IsExpanded, and the style it wears comes from an attached property, so it can be replaced without touching the node template. This one swaps the triangle for a plus and a minus. Background=&quot;Transparent&quot; on the border is what makes the whole button answer a click rather than only the character drawn on it, and the style it replaces does the same thing: a 16 unit grid with a transparent background around an arrow of 6."
+                                     Description="The button that opens a node is a ToggleButton bound both ways to IsExpanded, and the style it wears comes from an attached property, so it can be replaced without touching the node template, in every set. This one swaps the triangle of Metro and the chevron of the two Windows sets for a plus and a minus. Background=&quot;Transparent&quot; on the border is what makes the whole button answer a click rather than only the character drawn on it, and the styles it replaces do the same thing."
                                      Header="The button that opens a node">
                 <smtx:XamlDisplay UniqueKey="TreeView.Expander">
                     <TreeView Width="280" HorizontalAlignment="Left">
@@ -99,14 +99,14 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="BigExample"
-                                     Description="A tree is where virtualisation matters most, because every branch that opens adds nodes. The variant sets IsVirtualizing and the recycling mode, and the base style watches the first of those and swaps its panel for a VirtualizingStackPanel. The node style carries the same trigger for its own children, because a tree has to virtualise at every level rather than only at the root. The items for this one come from the code behind, 400 folders with 42 files each."
+                                     Description="A tree is where virtualisation matters most, because every branch that opens adds nodes. The variant sets IsVirtualizing and the recycling mode, and the base style watches the first of those and swaps its panel for a VirtualizingStackPanel. The node style carries the same trigger for its own children, because a tree has to virtualise at every level rather than only at the root. It is asked for as MahApps.Styles.TreeView.Virtualized, and each set hands its own over under that key. The items for this one come from the code behind, 400 folders with 42 files each."
                                      Header="A tree with more in it than fits">
                 <smtx:XamlDisplay UniqueKey="TreeView.Virtualized">
                     <TreeView x:Name="Big"
                               Width="280"
                               Height="220"
                               HorizontalAlignment="Left"
-                              Style="{StaticResource MahApps.Styles.TreeView.Virtualized}">
+                              Style="{DynamicResource MahApps.Styles.TreeView.Virtualized}">
                         <TreeView.ItemTemplate>
                             <HierarchicalDataTemplate ItemsSource="{Binding Value}">
                                 <TextBlock Text="{Binding Key}" />

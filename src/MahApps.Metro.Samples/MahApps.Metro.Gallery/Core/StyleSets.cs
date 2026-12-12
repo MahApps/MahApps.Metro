@@ -3,12 +3,14 @@
 // See the LICENSE file in the project root for more information.
 
 using System;
+using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace MahApps.Metro.Gallery.Core
 {
     /// <summary>
-    /// The three sets of styles the library comes with.
+    /// The sets of styles the library comes with, and the WinUI one in its compact density.
     /// </summary>
     public enum GalleryStyleSet
     {
@@ -19,17 +21,21 @@ namespace MahApps.Metro.Gallery.Core
         Win10,
 
         /// <summary>The set of WinUI, Styles/WinUI/Controls.xaml.</summary>
-        WinUI
+        WinUI,
+
+        /// <summary>The set of WinUI with Styles/WinUI/Compact.xaml merged after it.</summary>
+        WinUICompact
     }
 
     /// <summary>
-    /// Puts a sample into one of the three sets, so that a card can show the same markup in each of them.
+    /// Puts a sample into one of the sets, so that a card can show the same markup in each of them.
     /// Like <see cref="DefaultStyleSet"/> every set is loaded once and shared by all the samples in it.
     /// </summary>
     public static class StyleSets
     {
         private static ResourceDictionary? win10;
         private static ResourceDictionary? winUI;
+        private static ResourceDictionary? winUICompact;
 
         /// <summary>Identifies the StyleSet attached property.</summary>
         public static readonly DependencyProperty StyleSetProperty
@@ -61,6 +67,9 @@ namespace MahApps.Metro.Gallery.Core
         private static ResourceDictionary WinUI
             => winUI ??= new ResourceDictionary { Source = new Uri("pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Controls.xaml", UriKind.Absolute) };
 
+        private static ResourceDictionary WinUICompact
+            => winUICompact ??= CreateWinUICompact();
+
         /// <summary>
         /// The dictionary of the given set.
         /// </summary>
@@ -70,6 +79,7 @@ namespace MahApps.Metro.Gallery.Core
             {
                 GalleryStyleSet.Win10 => Win10,
                 GalleryStyleSet.WinUI => WinUI,
+                GalleryStyleSet.WinUICompact => WinUICompact,
                 _ => DefaultStyleSet.Dictionary
             };
         }
@@ -83,8 +93,46 @@ namespace MahApps.Metro.Gallery.Core
             {
                 GalleryStyleSet.Win10 => "Windows 10",
                 GalleryStyleSet.WinUI => "WinUI",
+                GalleryStyleSet.WinUICompact => "WinUI Compact",
                 _ => "Metro"
             };
+        }
+
+        /// <summary>
+        /// Hands every item that is its own container back to the implicit style of whatever set
+        /// comes next. A tab written into the markup takes the ItemContainerStyle of its tab control
+        /// as a local value, and WPF leaves it there when the tab control turns into one of a set
+        /// without such a style, so the tab would stay in the look of the set before.
+        /// </summary>
+        private static void ReleaseContainerStyles(DependencyObject root)
+        {
+            foreach (var child in LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>())
+            {
+                if (child is ItemsControl itemsControl && itemsControl.ItemContainerStyle is { } containerStyle)
+                {
+                    foreach (var item in itemsControl.Items.OfType<FrameworkElement>())
+                    {
+                        if (ReferenceEquals(item.Style, containerStyle))
+                        {
+                            item.ClearValue(FrameworkElement.StyleProperty);
+                        }
+                    }
+                }
+
+                ReleaseContainerStyles(child);
+            }
+        }
+
+        /// <summary>
+        /// The WinUI set with its compact density after it, the way an application merges the two.
+        /// The set itself is the shared one, so switching between the two loads nothing twice.
+        /// </summary>
+        private static ResourceDictionary CreateWinUICompact()
+        {
+            var dictionary = new ResourceDictionary();
+            dictionary.MergedDictionaries.Add(WinUI);
+            dictionary.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Compact.xaml", UriKind.Absolute) });
+            return dictionary;
         }
 
         /// <summary>
@@ -96,8 +144,10 @@ namespace MahApps.Metro.Gallery.Core
             var merged = element.Resources.MergedDictionaries;
             var wanted = Get(set);
 
+            ReleaseContainerStyles(element);
+
             // only the sets already loaded can be in there, so asking for the others would load them for nothing
-            foreach (var other in new[] { DefaultStyleSet.Dictionary, win10, winUI })
+            foreach (var other in new[] { DefaultStyleSet.Dictionary, win10, winUI, winUICompact })
             {
                 if (other is not null && !ReferenceEquals(other, wanted))
                 {

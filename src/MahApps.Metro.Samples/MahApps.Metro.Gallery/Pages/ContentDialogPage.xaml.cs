@@ -4,13 +4,13 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using MahApps.Metro.Controls;
+using MahApps.Metro.Gallery.Controls;
 using MahApps.Metro.Gallery.Core;
 using MahApps.Metro.Gallery.Pages.ContentDialogExamples;
 using ShowMeTheXAML;
@@ -23,9 +23,9 @@ namespace MahApps.Metro.Gallery.Pages
     public partial class ContentDialogPage : UserControl
     {
         /// <summary>
-        /// The dialogs by card and look, ThreeButtons0 the Metro one, ThreeButtons1 the Windows 10 one, ThreeButtons2 the WinUI one.
+        /// The dialogs declared in the markup, by the card that shows them.
         /// </summary>
-        private readonly Dictionary<string, ContentDialog> dialogs = new();
+        private readonly Dictionary<string, (ContentDialog Dialog, ControlExample Example)> dialogs = new();
 
         public ContentDialogPage()
         {
@@ -41,21 +41,9 @@ namespace MahApps.Metro.Gallery.Pages
                 return;
             }
 
-            var texts = new[]
-                        {
-                            ContentDialog.TitleProperty,
-                            ContentDialog.PrimaryButtonTextProperty,
-                            ContentDialog.SecondaryButtonTextProperty,
-                            ContentDialog.CloseButtonTextProperty,
-                            ContentDialog.DefaultButtonProperty
-                        };
-            var enabled = new[] { ContentDialog.IsPrimaryButtonEnabledProperty, ContentDialog.IsSecondaryButtonEnabledProperty };
-            var titleBar = new[] { ChildWindow.ShowTitleBarProperty, ChildWindow.AllowMoveProperty, ChildWindow.ShowTitleBarCloseButtonProperty };
-
-            var threeButtons = this.TakeDialogs("ThreeButtons", "ThreeButtonsDisplay", texts.Concat(enabled));
-            this.TakeDialogs("Result", "ResultDisplay", texts);
-            this.TakeDialogs("Input", "InputDisplay", texts);
-            var withTitleBar = this.TakeDialogs("TitleBar", "TitleBarDisplay", texts.Concat(titleBar));
+            var threeButtons = this.TakeDialog("ThreeButtons", "ThreeButtonsDisplay", this.ThreeButtonsExample);
+            this.TakeDialog("Result", "ResultDisplay", this.ResultExample);
+            this.TakeDialog("Input", "InputDisplay", this.InputExample);
 
             this.ThreeButtonsExample.Watch(threeButtons,
                                            ContentDialog.TitleProperty,
@@ -65,59 +53,54 @@ namespace MahApps.Metro.Gallery.Pages
                                            ContentDialog.DefaultButtonProperty,
                                            ContentDialog.IsPrimaryButtonEnabledProperty,
                                            ContentDialog.IsSecondaryButtonEnabledProperty);
-
-            this.TitleBarExample.Watch(withTitleBar,
-                                       ChildWindow.ShowTitleBarProperty,
-                                       ChildWindow.AllowMoveProperty,
-                                       ChildWindow.ShowTitleBarCloseButtonProperty);
+            this.ThreeButtonsExample.Watch("Title bar",
+                                           threeButtons,
+                                           ChildWindow.ShowTitleBarProperty,
+                                           ChildWindow.AllowMoveProperty,
+                                           ChildWindow.ShowTitleBarCloseButtonProperty);
+            this.ThreeButtonsExample.Watch("Closing",
+                                           threeButtons,
+                                           ChildWindow.CloseByEscapeProperty,
+                                           ChildWindow.CloseOnOverlayProperty);
         }
 
         /// <summary>
-        /// Takes the three dialogs out of the display, binds the Windows 10 and the WinUI one to the Metro one
-        /// for the given properties, and returns the Metro one. They are samples, so they wear the default set,
-        /// not the one of the gallery, apart from the style each of the two copies names.
+        /// Takes the dialog out of the display, so the window can put it into its dialog container.
         /// </summary>
-        private ContentDialog TakeDialogs(string name, string displayKey, IEnumerable<DependencyProperty> followed)
+        private ContentDialog TakeDialog(string name, string displayKey, ControlExample example)
         {
             var display = (XamlDisplay)this.FindResource(displayKey);
-            var panel = (Panel)display.Content;
-            var three = panel.Children.OfType<ContentDialog>().ToList();
-            panel.Children.Clear();
+            var dialog = (ContentDialog)display.Content;
+            display.Content = null;
 
-            var first = three[0];
-            foreach (var property in followed)
-            {
-                foreach (var copy in three.Skip(1))
-                {
-                    BindingOperations.SetBinding(copy, property, new Binding(property.Name) { Source = first });
-                }
-            }
+            this.dialogs[name] = (dialog, example);
 
-            // the Metro one wears the default set; the two copies name the style of their look on
-            // the dialog and on whatever control is in it, the way the other pages show a look
-            DefaultStyleSet.Apply(three[0]);
-
-            for (var i = 0; i < three.Count; i++)
-            {
-                this.dialogs[name + i] = three[i];
-            }
-
-            return first;
+            return dialog;
         }
 
         private async void OnShow(object sender, RoutedEventArgs e)
         {
             if (sender is FrameworkElement { Tag: string name }
-                && this.dialogs.TryGetValue(name, out var dialog)
-                && dialog is { IsOpen: false, Parent: null }
-                && System.Windows.Window.GetWindow(this) is MetroWindow window)
+                && this.dialogs.TryGetValue(name, out var entry)
+                && entry.Dialog is { IsOpen: false, Parent: null } dialog)
             {
-                var result = await dialog.ShowAsync(window);
-                if (name.StartsWith("Result", StringComparison.Ordinal))
+                var result = await InSet(dialog, entry.Example).ShowAsync(this.Window);
+                if (name == "Result")
                 {
                     this.ResultText.Text = $"The dialog handed back: {result}";
                 }
             }
+        }
+
+        /// <summary>
+        /// Puts the dialog into the style set chosen above the page. It opens in the window, which
+        /// wears the set of the gallery, so the card cannot hand its set down to it. An application
+        /// has nothing of the kind to do: there the dialog takes the set the application merged.
+        /// </summary>
+        private static ContentDialog InSet(ContentDialog dialog, ControlExample example)
+        {
+            StyleSets.Apply(dialog, example.StyleSet);
+            return dialog;
         }
 
         private void OnAnswerTextChanged(object sender, TextChangedEventArgs e)
@@ -130,43 +113,16 @@ namespace MahApps.Metro.Gallery.Pages
 
         private MetroWindow Window => (MetroWindow)System.Windows.Window.GetWindow(this)!;
 
-        #region Look
-        // The style names the look of the dialog. The controls in the content take the set the
-        // application merged, which is the WinUI one in this gallery, so the other two looks put
-        // their own set into the resources of the dialog. A set is large: load it once and share it.
-        private static ResourceDictionary? win10Set;
-
-        private static ContentDialog InLook(ContentDialog dialog, object sender)
-        {
-            switch (((FrameworkElement)sender).Tag)
-            {
-                case "Win10":
-                    dialog.Style = (Style)Application.Current.FindResource("MahApps.Styles.ContentDialog.Win10");
-                    win10Set ??= new ResourceDictionary { Source = new Uri("pack://application:,,,/MahApps.Metro;component/Styles/Win10/Controls.xaml") };
-                    dialog.Resources.MergedDictionaries.Add(win10Set);
-                    break;
-                case "WinUI":
-                    dialog.Style = (Style)Application.Current.FindResource("MahApps.Styles.ContentDialog.WinUI");
-                    break;
-                default:
-                    DefaultStyleSet.Apply(dialog);
-                    break;
-            }
-
-            return dialog;
-        }
-        #endregion
-
         #region Message
         private async void OnCodeMessage(object sender, RoutedEventArgs e)
         {
-            var dialog = InLook(new ContentDialog
+            var dialog = InSet(new ContentDialog
                                 {
                                     Title = "Deep Thought",
                                     Content = "Come back in seven and a half million years.",
                                     CloseButtonText = "OK"
                                 },
-                                sender);
+                                this.CodeMessageExample);
 
             await dialog.ShowAsync(this.Window);
 
@@ -179,7 +135,7 @@ namespace MahApps.Metro.Gallery.Pages
         {
             var model = new LoginViewModel();
             var content = new LoginContent { DataContext = model };
-            var dialog = InLook(new ContentDialog
+            var dialog = InSet(new ContentDialog
                                 {
                                     Title = "Sign in",
                                     Content = content,
@@ -187,7 +143,7 @@ namespace MahApps.Metro.Gallery.Pages
                                     CloseButtonText = "Cancel",
                                     DefaultButton = ContentDialogButton.Primary
                                 },
-                                sender);
+                                this.CodeLoginExample);
             dialog.SetBinding(ContentDialog.IsPrimaryButtonEnabledProperty, new Binding(nameof(LoginViewModel.CanSignIn)) { Source = model });
 
             var result = await dialog.ShowAsync(this.Window);
@@ -202,7 +158,7 @@ namespace MahApps.Metro.Gallery.Pages
         private async void OnCodeInput(object sender, RoutedEventArgs e)
         {
             var model = new InputViewModel { Question = "What is the answer to everything?" };
-            var dialog = InLook(new ContentDialog
+            var dialog = InSet(new ContentDialog
                                 {
                                     Title = "Deep Thought",
                                     Content = new InputContent { DataContext = model },
@@ -210,7 +166,7 @@ namespace MahApps.Metro.Gallery.Pages
                                     CloseButtonText = "Cancel",
                                     DefaultButton = ContentDialogButton.Primary
                                 },
-                                sender);
+                                this.CodeInputExample);
             dialog.SetBinding(ContentDialog.IsPrimaryButtonEnabledProperty, new Binding(nameof(InputViewModel.HasText)) { Source = model });
 
             var result = await dialog.ShowAsync(this.Window);
@@ -224,13 +180,13 @@ namespace MahApps.Metro.Gallery.Pages
         {
             var model = new ProgressViewModel();
             using var cancel = new CancellationTokenSource();
-            var dialog = InLook(new ContentDialog
+            var dialog = InSet(new ContentDialog
                                 {
                                     Title = "Please wait...",
                                     Content = new ProgressContent { DataContext = model },
                                     CloseButtonText = "Cancel"
                                 },
-                                sender);
+                                this.CodeProgressExample);
 
             // the close button, Escape and the X all come through here; Hide does not
             dialog.CloseButtonClick += (_, _) => cancel.Cancel();
@@ -263,7 +219,7 @@ namespace MahApps.Metro.Gallery.Pages
         private async void OnCodeSelection(object sender, RoutedEventArgs e)
         {
             var model = new SelectionViewModel { People = SamplePeople.All };
-            var dialog = InLook(new ContentDialog
+            var dialog = InSet(new ContentDialog
                                 {
                                     Title = "Who goes first?",
                                     Content = new SelectionContent { DataContext = model },
@@ -271,7 +227,7 @@ namespace MahApps.Metro.Gallery.Pages
                                     CloseButtonText = "Cancel",
                                     DefaultButton = ContentDialogButton.Primary
                                 },
-                                sender);
+                                this.CodeSelectionExample);
             dialog.SetBinding(ContentDialog.IsPrimaryButtonEnabledProperty, new Binding(nameof(SelectionViewModel.HasSelection)) { Source = model });
 
             var result = await dialog.ShowAsync(this.Window);

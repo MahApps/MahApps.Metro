@@ -14,7 +14,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="RangeExample"
-                                     Description="A slider with two thumbs, for a from and a to rather than a single number. Pull the middle and the whole range moves, which is what MoveWholeRange is for."
+                                     Description="A slider with two thumbs, for a from and a to rather than a single number. Pull the middle and the whole range moves, which is what MoveWholeRange is for, and MinRange keeps the two thumbs apart. With a TickFrequency, TickPlacement draws the marks, IsSnapToTickEnabled holds the thumbs to them and AutoToolTipPlacement shows the numbers while dragging. WinUI has no range slider of its own, so its look is the WinUI slider with a second thumb on it: the same ring with the accent inside it, and the part between the two thumbs drawn as the same rounded line in the accent."
                                      Header="A range instead of a value">
                 <smtx:XamlDisplay UniqueKey="RangeSlider.Range">
                     <mah:RangeSlider x:Name="Range"
@@ -24,40 +24,8 @@
                                      Maximum="100"
                                      MinRange="5"
                                      Minimum="0"
+                                     TickFrequency="10"
                                      UpperValue="60" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="The Windows 11 look, which WinUI itself has no range slider for, so it is the WinUI slider with a second thumb on it: the same ring with the accent inside it, and the part between the two thumbs drawn as the same rounded line in the accent."
-                                     Header="The Windows 11 one">
-                <smtx:XamlDisplay UniqueKey="RangeSlider.WinUI">
-                    <mah:RangeSlider x:Name="WinUI"
-                                     Width="420"
-                                     HorizontalAlignment="Left"
-                                     LowerValue="20"
-                                     Maximum="100"
-                                     Minimum="0"
-                                     Style="{DynamicResource MahApps.Styles.RangeSlider.WinUI}"
-                                     UpperValue="60" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="TicksExample"
-                                     Description="The same slider snapping to whole steps, with the marks under it and the numbers shown while dragging."
-                                     Header="A range in steps">
-                <smtx:XamlDisplay UniqueKey="RangeSlider.Ticks">
-                    <mah:RangeSlider x:Name="Ticks"
-                                     Width="420"
-                                     HorizontalAlignment="Left"
-                                     AutoToolTipPlacement="TopLeft"
-                                     IsSnapToTickEnabled="True"
-                                     LowerValue="4"
-                                     Maximum="12"
-                                     Minimum="0"
-                                     TickFrequency="1"
-                                     TickPlacement="BottomRight"
-                                     UpperValue="8" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

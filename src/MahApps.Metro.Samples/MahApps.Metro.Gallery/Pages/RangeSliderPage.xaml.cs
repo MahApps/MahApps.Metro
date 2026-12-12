@@ -19,27 +19,22 @@ namespace MahApps.Metro.Gallery.Pages
             this.RangeExample.Watch(this.Range,
                                     RangeSlider.LowerValueProperty,
                                     RangeSlider.UpperValueProperty,
+                                    RangeSlider.MinimumProperty,
+                                    RangeSlider.MaximumProperty,
                                     RangeSlider.MinRangeProperty,
                                     RangeSlider.MoveWholeRangeProperty,
                                     RangeSlider.ExtendedModeProperty,
-                                    RangeSlider.OrientationProperty);
-            this.RangeExample.Watch("Layout", this.Range, WidthProperty);
-
-            this.WinUIExample.Watch(this.WinUI,
-                                    RangeSlider.LowerValueProperty,
-                                    RangeSlider.UpperValueProperty,
-                                    RangeSlider.MinRangeProperty,
-                                    RangeSlider.MoveWholeRangeProperty,
-                                    RangeSlider.OrientationProperty);
-            this.WinUIExample.Watch("Layout", this.WinUI, WidthProperty);
-
-            this.TicksExample.Watch(this.Ticks,
-                                    RangeSlider.LowerValueProperty,
-                                    RangeSlider.UpperValueProperty,
+                                    RangeSlider.IsMoveToPointEnabledProperty,
+                                    RangeSlider.OrientationProperty,
+                                    IsEnabledProperty);
+            this.RangeExample.Watch("Ticks",
+                                    this.Range,
                                     RangeSlider.TickFrequencyProperty,
                                     RangeSlider.TickPlacementProperty,
                                     RangeSlider.IsSnapToTickEnabledProperty,
-                                    RangeSlider.AutoToolTipPlacementProperty);
+                                    RangeSlider.IntervalProperty);
+            this.RangeExample.Watch("Tool tip", this.Range, RangeSlider.AutoToolTipPlacementProperty, RangeSlider.AutoToolTipPrecisionProperty);
+            this.RangeExample.Watch("Layout", this.Range, WidthProperty, HeightProperty);
         }
     }
 }

@@ -17,36 +17,31 @@ namespace MahApps.Metro.Gallery.Pages
             this.InitializeComponent();
 
             this.TimeExample.Watch(this.Time,
-                                   TimePicker.SelectedDateTimeProperty,
-                                   TimePicker.SelectedTimeFormatProperty,
-                                   TimePicker.IsClockVisibleProperty,
-                                   TimePicker.IsNowButtonVisibleProperty,
-                                   TimePicker.NowButtonContentProperty,
-                                   TimePicker.IsReadOnlyProperty);
+                                   TimePickerBase.SelectedDateTimeProperty,
+                                   TimePickerBase.IsReadOnlyProperty,
+                                   TimePickerBase.CultureProperty,
+                                   IsEnabledProperty);
+            this.TimeExample.Watch("Formats",
+                                   this.Time,
+                                   TimePickerBase.SelectedTimeFormatProperty,
+                                   TimePickerBase.HoursItemStringFormatProperty,
+                                   TimePickerBase.MinutesItemStringFormatProperty,
+                                   TimePickerBase.SecondsItemStringFormatProperty);
+            this.TimeExample.Watch("Time",
+                                   this.Time,
+                                   TimePickerBase.PickerVisibilityProperty,
+                                   TimePickerBase.IsClockVisibleProperty,
+                                   TimePickerBase.HandVisibilityProperty,
+                                   TimePickerBase.ClockSizeProperty,
+                                   TimePickerBase.IsNowButtonVisibleProperty,
+                                   TimePickerBase.NowButtonContentProperty);
+            this.TimeExample.Watch("Attached",
+                                   this.Time,
+                                   TextBoxHelper.WatermarkProperty,
+                                   TextBoxHelper.UseFloatingWatermarkProperty,
+                                   TextBoxHelper.ClearTextButtonProperty,
+                                   ControlsHelper.CornerRadiusProperty);
             this.TimeExample.Watch("Layout", this.Time, WidthProperty);
-
-            this.PartsExample.Watch(this.Parts,
-                                    TimePicker.PickerVisibilityProperty,
-                                    TimePicker.HandVisibilityProperty,
-                                    TimePicker.SelectedTimeFormatProperty,
-                                    TimePicker.SelectedDateTimeProperty);
-
-            this.ClockExample.Watch(this.BigClock,
-                                    TimePicker.ClockSizeProperty,
-                                    TimePicker.HandVisibilityProperty,
-                                    TimePicker.IsClockVisibleProperty);
-
-            this.Win10Example.Watch(this.Win10,
-                                    TimePicker.SelectedDateTimeProperty,
-                                    TimePicker.IsClockVisibleProperty,
-                                    TimePicker.PickerVisibilityProperty,
-                                    IsEnabledProperty);
-
-            this.WinUIExample.Watch(this.WinUI,
-                                    TimePicker.SelectedDateTimeProperty,
-                                    TimePicker.IsClockVisibleProperty,
-                                    TimePicker.PickerVisibilityProperty,
-                                    IsEnabledProperty);
         }
     }
 }

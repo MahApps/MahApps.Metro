@@ -18,15 +18,23 @@ namespace MahApps.Metro.Gallery.Pages
 
             this.DropDownExample.Watch(this.DropDown,
                                        DropDownButton.ContentProperty,
+                                       DropDownButton.IsExpandedProperty,
+                                       DropDownButton.OrientationProperty,
                                        DropDownButton.ArrowVisibilityProperty,
                                        IsEnabledProperty);
-            this.DropDownExample.Watch("Layout", this.DropDown, WidthProperty);
+            this.DropDownExample.Watch("Arrow",
+                                       this.DropDown,
+                                       DropDownButton.ArrowBrushProperty,
+                                       DropDownButton.ArrowMouseOverBrushProperty,
+                                       DropDownButton.ArrowPressedBrushProperty);
+            this.DropDownExample.Watch("Layout",
+                                       this.DropDown,
+                                       WidthProperty,
+                                       HorizontalContentAlignmentProperty);
 
-            this.Win10Example.Watch(this.Win10DropDown, DropDownButton.ContentProperty, DropDownButton.ArrowVisibilityProperty, IsEnabledProperty);
-            this.Win10Example.Watch("Bound", this.Win10Bound, DropDownButton.ContentProperty, IsEnabledProperty);
-
-            this.WinUIExample.Watch(this.WinUIDropDown, DropDownButton.ContentProperty, DropDownButton.ArrowVisibilityProperty, IsEnabledProperty);
-            this.WinUIExample.Watch("Bound", this.WinUIBound, DropDownButton.ContentProperty, IsEnabledProperty);
+            this.BoundExample.Watch(this.Bound,
+                                    DropDownButton.ContentProperty,
+                                    IsEnabledProperty);
         }
     }
 }

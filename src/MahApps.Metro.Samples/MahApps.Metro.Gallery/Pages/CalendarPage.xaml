@@ -13,40 +13,10 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="MonthExample"
-                                     Description="The calendar WPF ships with, wearing the MahApps style. Today is marked, the accent colour says what is selected, and the header steps out to the year and the decade above it."
+                                     Description="The calendar WPF ships with, in the look of the chosen set. Today is marked, the accent says what is selected, and the header steps out to the year and the decade above it. SelectionMode lets it take more than one day at a time. The weekend after next is struck through: days nobody may pick go into BlackoutDates, which this page fills in from its code behind, since a date written into markup is stale the day after. Windows 10 drops the accent bar across the top, puts the month button and the two chevrons on the calendar itself, marks today with a filled square and the picked day with a ring, and keeps hover and pressed to plain greys. WinUI is the same calendar rounded: round day cells, rounded corners on the frame and on the months of the year view, which DisplayMode steps into."
                                      Header="A month at a time">
                 <smtx:XamlDisplay UniqueKey="Calendar.Month">
                     <Calendar x:Name="Month" HorizontalAlignment="Left" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="RangeExample"
-                                     Description="More than one day at a time, which is what SelectionMode is for. The weekend after next is struck through: days nobody may pick go into BlackoutDates, which this page fills in from its code behind, since a date written into markup is stale the day after."
-                                     Header="A range of days">
-                <smtx:XamlDisplay UniqueKey="Calendar.Range">
-                    <Calendar x:Name="Range"
-                              HorizontalAlignment="Left"
-                              SelectionMode="MultipleRange" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The Windows 10 calendar. No accent bar across the top, the month button and the two chevrons sit on the calendar itself, today is a filled square and the day you picked a ring around one. Hover and pressed are plain greys, so the accent on this one only ever says today or selected."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="Calendar.Win10">
-                    <Calendar x:Name="Win10"
-                              HorizontalAlignment="Left"
-                              Style="{DynamicResource MahApps.Styles.Calendar.Win10}" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="The WinUI one is the same calendar rounded: round day cells on a grid of forty, rounded corners on the frame and on the months in the year view. That is the whole difference between the two, since Windows 10 was square throughout and the rounding came with Fluent 2. Step into the year with DisplayMode to see it."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="Calendar.WinUI">
-                    <Calendar x:Name="WinUI"
-                              HorizontalAlignment="Left"
-                              Style="{DynamicResource MahApps.Styles.Calendar.WinUI}" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

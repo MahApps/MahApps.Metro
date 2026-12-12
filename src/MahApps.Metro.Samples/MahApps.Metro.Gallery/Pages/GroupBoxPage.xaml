@@ -13,7 +13,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="PlainExample"
-                                     Description="A header band in the accent colour over a bordered body. The header is not part of a template you have to replace: it is reachable through the HeaderedControlHelper properties, the same ones the Expander and the tab items use."
+                                     Description="A box around what belongs together, in the look of the chosen set. Metro draws a header band in the accent over a bordered body. Neither UWP nor WinUI has a group box, so the two Windows sets draw a section of the Windows settings instead: the header as strong text with no band, and what belongs to it below, in a thin frame on Windows 10 and on a card with rounded corners on WinUI. The header is not part of a template you have to replace: it is reachable through the HeaderedControlHelper properties, the same ones the Expander and the tab items use."
                                      Header="A box around a group">
                 <smtx:XamlDisplay UniqueKey="GroupBox.Plain">
                     <GroupBox x:Name="Plain"
@@ -28,7 +28,7 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="CleanExample"
-                                     Description="The clean variant drops the band and leaves the header as plain text, with a hairline down either side of the body rather than a frame around the whole of it. Controls.xaml does not merge it, so the dictionary it lives in comes in on the box itself."
+                                     Description="The clean variant drops the band and leaves the header as plain text, with a hairline down either side of the body rather than a frame around the whole of it. Controls.xaml does not merge it, so the dictionary it lives in comes in on the box itself. It is a style of its own rather than the look of a set, so it looks the same whichever set is chosen above."
                                      Header="The clean look">
                 <smtx:XamlDisplay UniqueKey="GroupBox.Clean">
                     <GroupBox x:Name="Clean"
@@ -45,7 +45,7 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="StudioExample"
-                                     Description="And the Visual Studio variant, the tool window look. It is drawn for the dark Visual Studio theme, which is why it sits on a dark strip here, and it needs the colours of that theme alongside the styles."
+                                     Description="And the Visual Studio variant, the tool window look. It is drawn for the dark Visual Studio theme, which is why it sits on a dark strip here, and it needs the colours of that theme alongside the styles. It is a style of its own rather than the look of a set, so it looks the same whichever set is chosen above."
                                      Header="The Visual Studio look">
                 <smtx:XamlDisplay UniqueKey="GroupBox.VisualStudio">
                     <Border Width="360"

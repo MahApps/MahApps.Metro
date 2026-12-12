@@ -13,7 +13,7 @@
     <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
         <StackPanel>
             <controls:ControlExample x:Name="TextExample"
-                                     Description="NavigateUri opens in the browser unless a handler takes RequestNavigate first. A string is underlined where the set wants it."
+                                     Description="NavigateUri opens in the browser unless a handler takes RequestNavigate first. A string is underlined where the style set you picked wants it, and a link that is off keeps its place and greys out."
                                      Header="A link that opens a page">
                 <smtx:XamlDisplay UniqueKey="HyperlinkButton.Text">
                     <mah:HyperlinkButton x:Name="TextHyperlinkButton"
@@ -39,13 +39,6 @@
                                    VerticalAlignment="Center"
                                    smtx:XamlDisplay.Ignore="ThisAndChildren" />
                     </StackPanel>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-            <controls:ControlExample Description="A link that is off keeps its place and greys out." Header="A link that is off">
-                <smtx:XamlDisplay UniqueKey="HyperlinkButton.Disabled">
-                    <mah:HyperlinkButton Content="Not yet"
-                                         IsEnabled="False"
-                                         NavigateUri="https://github.com/MahApps/MahApps.Metro" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
         </StackPanel>

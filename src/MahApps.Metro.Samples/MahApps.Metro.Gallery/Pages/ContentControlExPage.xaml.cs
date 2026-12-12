@@ -18,15 +18,12 @@ namespace MahApps.Metro.Gallery.Pages
 
             this.CasingExample.Watch(this.Cased,
                                      ContentControl.ContentProperty,
-                                     ContentControlEx.ContentCharacterCasingProperty);
+                                     ContentControlEx.ContentCharacterCasingProperty,
+                                     ContentControlEx.RecognizesAccessKeyProperty);
 
             this.InheritExample.Watch("The first one", this.Outer, ContentControlEx.ContentCharacterCasingProperty);
             this.InheritExample.Watch("The one it holds", this.Inner, ContentControlEx.ContentCharacterCasingProperty);
             this.InheritExample.Watch("The one with the panel", this.Blocked, ContentControlEx.ContentCharacterCasingProperty);
-
-            this.AccessExample.Watch(this.Access,
-                                     ContentControl.ContentProperty,
-                                     ContentControlEx.RecognizesAccessKeyProperty);
 
             this.ChromeExample.Watch(this.Chrome, ControlzEx.WindowChrome.IsHitTestVisibleInChromeProperty);
         }

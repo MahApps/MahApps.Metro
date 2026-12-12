@@ -14,7 +14,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="PickExample"
-                                     Description="A date picker is three controls at once: the picker, the text box inside it and the calendar in the drop down, each with a style of its own. Along with the look the style sets three habits worth knowing about, the short date format, today highlighted, and the calendar it drops out."
+                                     Description="A date picker is three controls at once: the picker, the text box inside it and the calendar in the drop down, each with a style of its own, and the chosen set hands over all three. Along with the look the style sets three habits worth knowing about, the short date format, today highlighted, and the calendar it drops out. Windows 10 makes it the text box of that set with a calendar behind the button, the accent round the frame once the caret is in and square cells in the drop down. WinUI draws the translucent fill, rounded corners and a bottom edge a touch stronger that turns into the accent while the caret is in, with round day cells in the drop down. In both of them the delete button keeps the rule of their text box: it is there while the caret is in a field with a date in it, and gone again once the field is left."
                                      Header="A date out of a calendar">
                 <smtx:XamlDisplay UniqueKey="DatePicker.Pick">
                     <DatePicker x:Name="Pick"
@@ -22,30 +22,6 @@
                                 HorizontalAlignment="Left"
                                 mah:TextBoxHelper.ClearTextButton="True"
                                 mah:TextBoxHelper.Watermark="When it is due" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The picker in the Windows 10 look, which is the text box of that set with a calendar behind the button: the same fill, the same two-unit frame and the accent around it once the caret is in. The drop down is the calendar of that set as well, square cells and all."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="DatePicker.Win10">
-                    <DatePicker x:Name="Win10"
-                                Width="280"
-                                HorizontalAlignment="Left"
-                                mah:TextBoxHelper.ClearTextButton="True"
-                                Style="{DynamicResource MahApps.Styles.DatePicker.Win10}" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="And the WinUI one: the translucent fill, rounded corners, a border that is a touch stronger along its bottom edge and turns into the accent there while the caret is in, and round day cells in the drop down. That edge is a border of its own, two units thick either way, so the picker stays as tall as it was and nothing under it moves."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="DatePicker.WinUI">
-                    <DatePicker x:Name="WinUI"
-                                Width="280"
-                                HorizontalAlignment="Left"
-                                mah:TextBoxHelper.ClearTextButton="True"
-                                Style="{DynamicResource MahApps.Styles.DatePicker.WinUI}" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

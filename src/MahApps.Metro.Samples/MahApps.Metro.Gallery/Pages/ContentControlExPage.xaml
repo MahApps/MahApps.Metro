@@ -15,13 +15,14 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="CasingExample"
-                                     Description="The presenter inside most of the MahApps templates, and the reason a button reads SAVE when you wrote Save. Three template triggers do the work, each handing the presenter the same content through a converter, so what changes is the string rather than the way it is drawn."
-                                     Header="Content with its case changed">
+                                     Description="The presenter inside most of the MahApps templates, and the reason a button reads SAVE when you wrote Save. Three template triggers do the work, each handing the presenter the same content through a converter, so what changes is the string rather than the way it is drawn. RecognizesAccessKey goes straight through to the inner presenter: on, the underscore marks the character behind it, Windows underlines it while Alt is held and sends the shortcut to the control; off, which is the default here, an underscore is an underscore. A button template has it the other way round, so a template that wants access keys has to ask for them."
+                                     Header="Content with its case changed and an access key">
                 <smtx:XamlDisplay UniqueKey="ContentControlEx.Casing">
                     <mah:ContentControlEx x:Name="Cased"
                                           HorizontalAlignment="Left"
-                                          Content="Save the document"
-                                          ContentCharacterCasing="Upper" />
+                                          Content="_Save the document"
+                                          ContentCharacterCasing="Upper"
+                                          RecognizesAccessKey="True" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
@@ -42,16 +43,6 @@
                             </StackPanel>
                         </mah:ContentControlEx>
                     </StackPanel>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="AccessExample"
-                                     Description="RecognizesAccessKey goes straight through to the inner presenter. Off, which is what it is here unless somebody says otherwise, an underscore is an underscore. On, it marks the character behind it, Windows underlines it while Alt is held and sends the shortcut to the control. A button template has it the other way round, so a template that wants access keys has to ask for them."
-                                     Header="An underscore that means something">
-                <smtx:XamlDisplay UniqueKey="ContentControlEx.AccessKey">
-                    <mah:ContentControlEx x:Name="Access"
-                                          HorizontalAlignment="Left"
-                                          Content="_Save the document" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

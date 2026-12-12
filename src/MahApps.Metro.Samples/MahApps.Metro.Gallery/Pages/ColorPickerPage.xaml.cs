@@ -17,17 +17,41 @@ namespace MahApps.Metro.Gallery.Pages
         {
             this.InitializeComponent();
 
-            Options(this.PickerExample, this.Picker);
-            Options(this.Win10Example, this.Win10);
-            Options(this.WinUIExample, this.WinUI);
+            this.PickerExample.Watch(this.Picker,
+                                     ColorPickerBase.SelectedColorProperty,
+                                     ColorPickerBase.DefaultColorProperty,
+                                     ColorPicker.CloseOnSelectedColorChangedProperty,
+                                     ColorPicker.AddToRecentColorsTriggerProperty,
+                                     IsEnabledProperty);
+            this.PickerExample.Watch("Palettes",
+                                     this.Picker,
+                                     ColorPicker.IsColorPalettesTabVisibleProperty,
+                                     ColorPicker.IsAvailableColorPaletteVisibleProperty,
+                                     ColorPicker.IsStandardColorPaletteVisibleProperty,
+                                     ColorPicker.IsRecentColorPaletteVisibleProperty,
+                                     ColorPicker.IsAdvancedTabVisibleProperty);
+            WatchTheParts(this.PickerExample, this.Picker);
+            this.PickerExample.Watch("Attached",
+                                     this.Picker,
+                                     TextBoxHelper.WatermarkProperty,
+                                     TextBoxHelper.ClearTextButtonProperty);
+            this.PickerExample.Watch("Layout",
+                                     this.Picker,
+                                     WidthProperty,
+                                     ColorPicker.DropDownWidthProperty,
+                                     ColorPicker.DropDownHeightProperty);
 
-            this.CanvasExample.Watch(this.Canvas, ColorCanvas.SelectedColorProperty);
-            this.CanvasWin10Example.Watch(this.CanvasWin10, ColorCanvas.SelectedColorProperty);
-            this.CanvasWinUIExample.Watch(this.CanvasWinUI, ColorCanvas.SelectedColorProperty);
+            this.CanvasExample.Watch(this.Canvas,
+                                     ColorPickerBase.SelectedColorProperty,
+                                     IsEnabledProperty);
+            WatchTheParts(this.CanvasExample, this.Canvas);
+            this.CanvasExample.Watch("Layout", this.Canvas, WidthProperty);
 
-            Options(this.DropperExample, this.Dropper);
-            Options(this.DropperWin10Example, this.DropperWin10);
-            Options(this.DropperWinUIExample, this.DropperWinUI);
+            this.DropperExample.Watch(this.Dropper,
+                                      ColorEyeDropper.SelectedColorProperty,
+                                      ContentControl.ContentProperty,
+                                      ColorEyeDropper.PreviewImageOuterPixelCountProperty,
+                                      IsEnabledProperty);
 
             // the content of this one is the sample, so it is not an option to type over
             this.DropperContentExample.Watch(this.DropperWithContent,
@@ -35,24 +59,18 @@ namespace MahApps.Metro.Gallery.Pages
                                              IsEnabledProperty);
         }
 
-        private static void Options(ControlExample example, ColorEyeDropper dropper)
+        /// <summary>
+        /// The parts of the canvas, which the picker shows behind its second tab.
+        /// </summary>
+        private static void WatchTheParts(ControlExample example, ColorPickerBase picker)
         {
-            example.Watch(dropper,
-                          ColorEyeDropper.SelectedColorProperty,
-                          ColorEyeDropper.ContentProperty,
-                          IsEnabledProperty);
-        }
-
-        private static void Options(ControlExample example, ColorPicker picker)
-        {
-            example.Watch(picker,
-                          ColorPicker.SelectedColorProperty,
-                          ColorPicker.DefaultColorProperty,
-                          ColorPicker.IsAvailableColorPaletteVisibleProperty,
-                          ColorPicker.IsStandardColorPaletteVisibleProperty,
-                          ColorPicker.IsRecentColorPaletteVisibleProperty);
-            example.Watch("Attached", picker, TextBoxHelper.WatermarkProperty);
-            example.Watch("Layout", picker, WidthProperty);
+            example.Watch("Parts",
+                          picker,
+                          ColorPickerBase.AreRgbChannelsVisibleProperty,
+                          ColorPickerBase.AreHsvChannelsVisibleProperty,
+                          ColorPickerBase.IsAlphaChannelVisibleProperty,
+                          ColorPickerBase.IsColorNameVisibleProperty,
+                          ColorPickerBase.IsEyeDropperVisibleProperty);
         }
     }
 }

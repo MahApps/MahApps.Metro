@@ -13,12 +13,6 @@ namespace MahApps.Metro.Gallery.Pages
     /// <summary>
     /// Interaction logic for MetroTabItemPage.xaml
     /// </summary>
-    /// <remarks>
-    /// A card holds the same tabs three times over, once per set the library draws. Only the first
-    /// of the three is watched; the other two read those properties off it, so one option moves all
-    /// three. The four brushes of TabControlHelper are the exception: each set picks its own and a
-    /// card is there to show which, so those stay with the control they are turned on.
-    /// </remarks>
     public partial class MetroTabItemPage : UserControl
     {
         public MetroTabItemPage()
@@ -60,7 +54,8 @@ namespace MahApps.Metro.Gallery.Pages
                                                        new MetroDialogSettings
                                                        {
                                                            AffirmativeButtonText = "Close it",
-                                                           NegativeButtonText = "Keep it"
+                                                           NegativeButtonText = "Keep it",
+                                                           CustomResourceDictionary = StyleSets.Get(this.AskExample.StyleSet)
                                                        });
 
             e.Cancel = answer != MessageDialogResult.Affirmative;

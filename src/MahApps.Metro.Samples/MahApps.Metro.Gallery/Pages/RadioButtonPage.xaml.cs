@@ -25,25 +25,11 @@ namespace MahApps.Metro.Gallery.Pages
             this.GroupExample.Watch("Attached",
                                     this.First,
                                     RadioButtonHelper.RadioSizeProperty,
-                                    RadioButtonHelper.RadioCheckSizeProperty);
-
-            this.TenExample.Watch(this.Ten,
-                                  ToggleButton.IsCheckedProperty,
-                                  ContentControl.ContentProperty,
-                                  IsEnabledProperty);
-            this.TenExample.Watch("Attached",
-                                  this.Ten,
-                                  RadioButtonHelper.RadioSizeProperty,
-                                  RadioButtonHelper.RadioCheckSizeProperty);
-
-            this.WinUIExample.Watch(this.WinUI,
-                                    ToggleButton.IsCheckedProperty,
-                                    ContentControl.ContentProperty,
-                                    IsEnabledProperty);
-            this.WinUIExample.Watch("Attached",
-                                    this.WinUI,
-                                    RadioButtonHelper.RadioSizeProperty,
-                                    RadioButtonHelper.RadioCheckSizeProperty);
+                                    RadioButtonHelper.RadioCheckSizeProperty,
+                                    RadioButtonHelper.RadioStrokeThicknessProperty,
+                                    RadioButtonHelper.OuterEllipseCheckedFillProperty,
+                                    RadioButtonHelper.OuterEllipseCheckedStrokeProperty,
+                                    RadioButtonHelper.CheckGlyphFillProperty);
         }
     }
 }

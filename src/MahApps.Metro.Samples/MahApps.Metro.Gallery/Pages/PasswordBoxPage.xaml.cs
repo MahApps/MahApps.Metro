@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -34,22 +34,6 @@ namespace MahApps.Metro.Gallery.Pages
                                      this.Reveal,
                                      TextBoxHelper.WatermarkProperty,
                                      PasswordBoxHelper.RevealButtonContentProperty);
-
-            this.Win10Example.Watch(this.Win10, PasswordBox.PasswordCharProperty, IsEnabledProperty);
-            this.Win10Example.Watch("Attached",
-                                    this.Win10,
-                                    TextBoxHelper.WatermarkProperty,
-                                    TextBoxHelper.ClearTextButtonProperty,
-                                    TextBoxHelper.UseFloatingWatermarkProperty,
-                                    ControlsHelper.CornerRadiusProperty);
-
-            this.WinUIExample.Watch(this.WinUI, PasswordBox.PasswordCharProperty, IsEnabledProperty);
-            this.WinUIExample.Watch("Attached",
-                                    this.WinUI,
-                                    TextBoxHelper.WatermarkProperty,
-                                    TextBoxHelper.ClearTextButtonProperty,
-                                    TextBoxHelper.UseFloatingWatermarkProperty,
-                                    ControlsHelper.CornerRadiusProperty);
         }
     }
 }

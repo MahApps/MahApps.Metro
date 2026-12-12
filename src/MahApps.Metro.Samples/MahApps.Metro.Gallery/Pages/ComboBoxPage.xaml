@@ -14,77 +14,33 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="PickExample"
-                                     Description="The combo box WPF ships with, wearing the MahApps style. The pages of this gallery are what it offers, so it has something to say without carrying data of its own. The prefix for that list is declared on the box itself, so what is shown below can be read on its own."
+                                     Description="The combo box WPF ships with, in the look of the chosen set. The pages of this gallery are what it offers, so it has something to say without carrying data of its own; the prefix for that list is declared on the box itself, so what is shown can be read on its own. Made editable, what the reader types counts as well, and the watermark, the floating one and the button that clears the text again come from TextBoxHelper, the same as on a plain text box. Windows 10 draws it as the text box of that set with a list behind a chevron, a frame that turns into the accent once the caret is in, and rows that say which one is picked with the accent turned right down behind them. WinUI rounds the corners, draws the bottom edge a touch stronger and in the accent while the caret is in, and marks the picked row with a short bar of accent along its left edge."
                                      Header="One out of a list">
                 <smtx:XamlDisplay UniqueKey="ComboBox.Pick">
                     <ComboBox xmlns:core="clr-namespace:MahApps.Metro.Gallery.Core"
                               x:Name="Pick"
                               Width="280"
                               HorizontalAlignment="Left"
-                              DisplayMemberPath="Title"
-                              ItemsSource="{x:Static core:GalleryPages.All}"
-                              SelectedIndex="0" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="TypeExample"
-                                     Description="An editable one, where what the reader types counts as well. The watermark, the floating one and the button that clears the text again all come from TextBoxHelper, the same as on a plain text box."
-                                     Header="A box you can type into">
-                <smtx:XamlDisplay UniqueKey="ComboBox.Type">
-                    <ComboBox xmlns:core="clr-namespace:MahApps.Metro.Gallery.Core"
-                              x:Name="Typed"
-                              Width="280"
-                              HorizontalAlignment="Left"
                               mah:TextBoxHelper.ClearTextButton="True"
                               mah:TextBoxHelper.UseFloatingWatermark="True"
                               mah:TextBoxHelper.Watermark="Which control"
                               DisplayMemberPath="Title"
-                              IsEditable="True"
                               IsTextSearchEnabled="True"
                               ItemsSource="{x:Static core:GalleryPages.All}"
+                              SelectedIndex="0"
                               TextSearch.TextPath="Title" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="LongExample"
-                                     Description="A box with a few thousand entries behind it, which is where the keyed style earns its keep. The drop down virtualises either way, so only what is visible in it exists, but without this style every line scrolled past leaves its container behind and the next one is built new. VirtualizationMode Recycling hands the container on instead, and IsVirtualizingWhenGrouping keeps that up once the list is grouped. Open it and scroll: the same handful of rows carries the whole list. The entries come from the code behind, 4200 of them."
+                                     Description="A box with a few thousand entries behind it, which is where the keyed style earns its keep. The drop down virtualises either way, so only what is visible in it exists, but without this style every line scrolled past leaves its container behind and the next one is built new. VirtualizationMode Recycling hands the container on instead, and IsVirtualizingWhenGrouping keeps that up once the list is grouped. Open it and scroll: the same handful of rows carries the whole list. The entries come from the code behind, 4200 of them. Each set hands its own version over under that key."
                                      Header="A list too long to build in one go">
                 <smtx:XamlDisplay UniqueKey="ComboBox.Virtualized">
                     <ComboBox x:Name="LongList"
                               Width="280"
                               HorizontalAlignment="Left"
                               SelectedIndex="0"
-                              Style="{StaticResource MahApps.Styles.ComboBox.Virtualized}" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The box in the Windows 10 look, which is the text box of that set with a list behind a chevron: the same fill, the same two units of frame, the same padding and the same delete button, a frame that turns into the accent once the caret is in, and rows that say which one is picked with the accent turned right down behind them. Switched off it says so with its colours rather than with a veil over it."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="ComboBox.Win10">
-                    <ComboBox xmlns:core="clr-namespace:MahApps.Metro.Gallery.Core"
-                              x:Name="Win10"
-                              Width="280"
-                              HorizontalAlignment="Left"
-                              DisplayMemberPath="Title"
-                              ItemsSource="{x:Static core:GalleryPages.All}"
-                              SelectedIndex="0"
-                              Style="{DynamicResource MahApps.Styles.ComboBox.Win10}" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="And the WinUI one: rounded corners, a border a touch stronger along its bottom edge that turns into the accent there while the caret is in, and a list of rounded tiles where the row that is picked carries the accent as a short bar along its left edge. That edge is a border of its own, two units thick either way, so the box stays as tall as it was and nothing under it moves."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="ComboBox.WinUI">
-                    <ComboBox xmlns:core="clr-namespace:MahApps.Metro.Gallery.Core"
-                              x:Name="WinUI"
-                              Width="280"
-                              HorizontalAlignment="Left"
-                              DisplayMemberPath="Title"
-                              ItemsSource="{x:Static core:GalleryPages.All}"
-                              SelectedIndex="0"
-                              Style="{DynamicResource MahApps.Styles.ComboBox.WinUI}" />
+                              Style="{DynamicResource MahApps.Styles.ComboBox.Virtualized}" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

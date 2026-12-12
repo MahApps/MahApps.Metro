@@ -21,7 +21,7 @@ namespace MahApps.Metro.Gallery.Core
         /// card, beside the other attached ones.
         /// </summary>
         /// <param name="example">The card the options belong to.</param>
-        /// <param name="tabControl">The tab control of that card, the first of the three it shows.</param>
+        /// <param name="tabControl">The tab control of that card.</param>
         /// <param name="theCloseButtonToo">
         /// Whether the switch for the close button belongs on the control of this card. That one is
         /// an inherited property, so an answer on the control reaches every tab under it, but only

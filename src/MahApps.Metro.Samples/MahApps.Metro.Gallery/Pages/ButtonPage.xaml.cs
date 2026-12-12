@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -21,6 +21,7 @@ namespace MahApps.Metro.Gallery.Pages
                                     this.Plain,
                                     ControlsHelper.ContentCharacterCasingProperty,
                                     ControlsHelper.CornerRadiusProperty);
+            this.PlainExample.Watch("Look", this.Plain, BackgroundProperty, ForegroundProperty, BorderBrushProperty, BorderThicknessProperty, PaddingProperty);
             this.PlainExample.Watch("Layout", this.Plain, WidthProperty, HeightProperty);
 
             this.SquareExample.Watch(this.Square, ContentControl.ContentProperty, IsEnabledProperty);
@@ -37,12 +38,6 @@ namespace MahApps.Metro.Gallery.Pages
 
             this.ChromelessExample.Watch(this.Chromeless, ContentControl.ContentProperty, IsEnabledProperty);
 
-            this.Win10Example.Watch("The one on the left", this.Win10, ContentControl.ContentProperty, IsEnabledProperty);
-            this.Win10Example.Watch("The one on the right", this.AccentWin10, ContentControl.ContentProperty, IsEnabledProperty);
-
-            this.WinUIExample.Watch("The one on the left", this.WinUI, ContentControl.ContentProperty, IsEnabledProperty);
-            this.WinUIExample.Watch("The one in the middle", this.AccentWinUI, ContentControl.ContentProperty, IsEnabledProperty);
-            this.WinUIExample.Watch("The one on the right", this.GlyphWinUI, IsEnabledProperty);
 
             this.FlatAccentExample.Watch(this.FlatAccent, ContentControl.ContentProperty, IsEnabledProperty);
         }

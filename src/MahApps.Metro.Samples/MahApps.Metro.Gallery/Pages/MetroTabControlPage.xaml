@@ -14,149 +14,67 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="TabsExample"
-                                     Description="The tab control every WPF application knows, with the MahApps look and a line under the row of headers. Under it the same control in the two WinUI sets, MahApps.Styles.MetroTabControl.WinUI and the SelectorBar beside it. Every option here moves all three at once."
+                                     Description="The tab control every WPF application knows, here with a line under the row of headers. UWP had no tab strip of its own, so Windows 10 keeps the look MahApps has always drawn, while WinUI draws the tab strip of the Windows 11 TabView. TabStripMargin moves the row of headers away from the edge without touching the content."
                                      Header="Tabs">
                 <smtx:XamlDisplay UniqueKey="MetroTabControl.Tabs">
-                    <StackPanel smtx:XamlDisplay.Ignore="This">
-                        <mah:MetroTabControl x:Name="Tabs"
-                                             Width="480"
-                                             Height="150"
-                                             HorizontalAlignment="Left"
-                                             mah:TabControlHelper.Underlined="TabPanel">
-                            <TabItem Header="first">
-                                <TextBlock Margin="12" Text="What the first tab holds" />
-                            </TabItem>
-                            <TabItem Header="second">
-                                <TextBlock Margin="12" Text="And the second" />
-                            </TabItem>
-                            <TabItem Header="third">
-                                <TextBlock Margin="12" Text="42" />
-                            </TabItem>
-                        </mah:MetroTabControl>
-                        <mah:MetroTabControl x:Name="TabsWinUI"
-                                             Width="480"
-                                             Height="150"
-                                             Margin="0 16 0 0"
-                                             HorizontalAlignment="Left"
-                                             mah:TabControlHelper.CloseButtonEnabled="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.CloseButtonEnabled)}"
-                                             mah:TabControlHelper.TabWidthMode="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.TabWidthMode)}"
-                                             mah:TabControlHelper.Transition="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.Transition)}"
-                                             mah:TabControlHelper.UnderlineMargin="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.UnderlineMargin)}"
-                                             mah:TabControlHelper.UnderlinePlacement="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.UnderlinePlacement)}"
-                                             mah:TabControlHelper.Underlined="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.Underlined)}"
-                                             smtx:XamlDisplay.Ignore="ThisAndChildren"
-                                             SelectedIndex="{Binding ElementName=Tabs, Path=SelectedIndex}"
-                                             Style="{DynamicResource MahApps.Styles.MetroTabControl.WinUI}"
-                                             TabStripPlacement="{Binding ElementName=Tabs, Path=TabStripPlacement}">
-                            <TabItem Header="first">
-                                <TextBlock Margin="12" Text="What the first tab holds" />
-                            </TabItem>
-                            <TabItem Header="second">
-                                <TextBlock Margin="12" Text="And the second" />
-                            </TabItem>
-                            <TabItem Header="third">
-                                <TextBlock Margin="12" Text="42" />
-                            </TabItem>
-                        </mah:MetroTabControl>
-                        <mah:MetroTabControl x:Name="TabsSelectorBar"
-                                             Width="480"
-                                             Height="150"
-                                             Margin="0 16 0 0"
-                                             HorizontalAlignment="Left"
-                                             mah:TabControlHelper.CloseButtonEnabled="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.CloseButtonEnabled)}"
-                                             mah:TabControlHelper.TabWidthMode="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.TabWidthMode)}"
-                                             mah:TabControlHelper.Transition="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.Transition)}"
-                                             mah:TabControlHelper.UnderlineMargin="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.UnderlineMargin)}"
-                                             mah:TabControlHelper.UnderlinePlacement="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.UnderlinePlacement)}"
-                                             mah:TabControlHelper.Underlined="{Binding ElementName=Tabs, Path=(mah:TabControlHelper.Underlined)}"
-                                             smtx:XamlDisplay.Ignore="ThisAndChildren"
-                                             SelectedIndex="{Binding ElementName=Tabs, Path=SelectedIndex}"
-                                             Style="{DynamicResource MahApps.Styles.MetroTabControl.WinUI.SelectorBar}"
-                                             TabStripPlacement="{Binding ElementName=Tabs, Path=TabStripPlacement}">
-                            <TabItem Header="first">
-                                <TextBlock Margin="12" Text="What the first tab holds" />
-                            </TabItem>
-                            <TabItem Header="second">
-                                <TextBlock Margin="12" Text="And the second" />
-                            </TabItem>
-                            <TabItem Header="third">
-                                <TextBlock Margin="12" Text="42" />
-                            </TabItem>
-                        </mah:MetroTabControl>
-                    </StackPanel>
+                    <mah:MetroTabControl x:Name="Tabs"
+                                         Width="480"
+                                         Height="150"
+                                         HorizontalAlignment="Left"
+                                         mah:TabControlHelper.Underlined="TabPanel">
+                        <TabItem Header="first">
+                            <TextBlock Margin="12" Text="What the first tab holds" />
+                        </TabItem>
+                        <TabItem Header="second">
+                            <TextBlock Margin="12" Text="And the second" />
+                        </TabItem>
+                        <TabItem Header="third">
+                            <TextBlock Margin="12" Text="42" />
+                        </TabItem>
+                    </mah:MetroTabControl>
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="SelectorBarExample"
+                                     Description="The SelectorBar of WinUI: headers without a frame and a short pill under the one that is selected. It is a style of its own, MahApps.Styles.MetroTabControl.WinUI.SelectorBar, rather than the look of a set, so it looks the same whichever set is chosen above."
+                                     Header="A selector bar">
+                <smtx:XamlDisplay UniqueKey="MetroTabControl.SelectorBar">
+                    <mah:MetroTabControl x:Name="SelectorBar"
+                                         Width="480"
+                                         Height="150"
+                                         HorizontalAlignment="Left"
+                                         Style="{DynamicResource MahApps.Styles.MetroTabControl.WinUI.SelectorBar}">
+                        <TabItem Header="first">
+                            <TextBlock Margin="12" Text="What the first tab holds" />
+                        </TabItem>
+                        <TabItem Header="second">
+                            <TextBlock Margin="12" Text="And the second" />
+                        </TabItem>
+                        <TabItem Header="third">
+                            <TextBlock Margin="12" Text="42" />
+                        </TabItem>
+                    </mah:MetroTabControl>
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="AnimatedExample"
-                                     Description="The same tabs with the content sliding in as it changes. There are two of these: this one keeps the headers in a single row, its sibling MetroAnimatedTabControl lets them wrap. Both carry the two WinUI sets as well, under the key of the control with .WinUI or .WinUI.SelectorBar after it."
+                                     Description="The same tabs with the content sliding in as it changes. There are two of these: this one keeps the headers in a single row, its sibling MetroAnimatedTabControl lets them wrap. Both have a selector bar as well, under the key of the control with .WinUI.SelectorBar after it."
                                      Header="Tabs that slide">
                 <smtx:XamlDisplay UniqueKey="MetroTabControl.Animated">
-                    <StackPanel smtx:XamlDisplay.Ignore="This">
-                        <mah:MetroAnimatedSingleRowTabControl x:Name="Animated"
-                                                              Width="480"
-                                                              Height="150"
-                                                              HorizontalAlignment="Left">
-                            <TabItem Header="first">
-                                <TextBlock Margin="12" Text="Click the next one and watch this move" />
-                            </TabItem>
-                            <TabItem Header="second">
-                                <TextBlock Margin="12" Text="Here it is" />
-                            </TabItem>
-                            <TabItem Header="third">
-                                <TextBlock Margin="12" Text="42" />
-                            </TabItem>
-                        </mah:MetroAnimatedSingleRowTabControl>
-                        <mah:MetroAnimatedSingleRowTabControl x:Name="AnimatedWinUI"
-                                                              Width="480"
-                                                              Height="150"
-                                                              Margin="0 16 0 0"
-                                                              HorizontalAlignment="Left"
-                                                              mah:TabControlHelper.CloseButtonEnabled="{Binding ElementName=Animated, Path=(mah:TabControlHelper.CloseButtonEnabled)}"
-                                                              mah:TabControlHelper.TabWidthMode="{Binding ElementName=Animated, Path=(mah:TabControlHelper.TabWidthMode)}"
-                                                              mah:TabControlHelper.Transition="{Binding ElementName=Animated, Path=(mah:TabControlHelper.Transition)}"
-                                                              mah:TabControlHelper.UnderlineMargin="{Binding ElementName=Animated, Path=(mah:TabControlHelper.UnderlineMargin)}"
-                                                              mah:TabControlHelper.UnderlinePlacement="{Binding ElementName=Animated, Path=(mah:TabControlHelper.UnderlinePlacement)}"
-                                                              mah:TabControlHelper.Underlined="{Binding ElementName=Animated, Path=(mah:TabControlHelper.Underlined)}"
-                                                              smtx:XamlDisplay.Ignore="ThisAndChildren"
-                                                              SelectedIndex="{Binding ElementName=Animated, Path=SelectedIndex}"
-                                                              Style="{DynamicResource MahApps.Styles.MetroAnimatedSingleRowTabControl.WinUI}"
-                                                              TabStripPlacement="{Binding ElementName=Animated, Path=TabStripPlacement}">
-                            <TabItem Header="first">
-                                <TextBlock Margin="12" Text="Click the next one and watch this move" />
-                            </TabItem>
-                            <TabItem Header="second">
-                                <TextBlock Margin="12" Text="Here it is" />
-                            </TabItem>
-                            <TabItem Header="third">
-                                <TextBlock Margin="12" Text="42" />
-                            </TabItem>
-                        </mah:MetroAnimatedSingleRowTabControl>
-                        <mah:MetroAnimatedSingleRowTabControl x:Name="AnimatedSelectorBar"
-                                                              Width="480"
-                                                              Height="150"
-                                                              Margin="0 16 0 0"
-                                                              HorizontalAlignment="Left"
-                                                              mah:TabControlHelper.CloseButtonEnabled="{Binding ElementName=Animated, Path=(mah:TabControlHelper.CloseButtonEnabled)}"
-                                                              mah:TabControlHelper.TabWidthMode="{Binding ElementName=Animated, Path=(mah:TabControlHelper.TabWidthMode)}"
-                                                              mah:TabControlHelper.Transition="{Binding ElementName=Animated, Path=(mah:TabControlHelper.Transition)}"
-                                                              mah:TabControlHelper.UnderlineMargin="{Binding ElementName=Animated, Path=(mah:TabControlHelper.UnderlineMargin)}"
-                                                              mah:TabControlHelper.UnderlinePlacement="{Binding ElementName=Animated, Path=(mah:TabControlHelper.UnderlinePlacement)}"
-                                                              mah:TabControlHelper.Underlined="{Binding ElementName=Animated, Path=(mah:TabControlHelper.Underlined)}"
-                                                              smtx:XamlDisplay.Ignore="ThisAndChildren"
-                                                              SelectedIndex="{Binding ElementName=Animated, Path=SelectedIndex}"
-                                                              Style="{DynamicResource MahApps.Styles.MetroAnimatedSingleRowTabControl.WinUI.SelectorBar}"
-                                                              TabStripPlacement="{Binding ElementName=Animated, Path=TabStripPlacement}">
-                            <TabItem Header="first">
-                                <TextBlock Margin="12" Text="Click the next one and watch this move" />
-                            </TabItem>
-                            <TabItem Header="second">
-                                <TextBlock Margin="12" Text="Here it is" />
-                            </TabItem>
-                            <TabItem Header="third">
-                                <TextBlock Margin="12" Text="42" />
-                            </TabItem>
-                        </mah:MetroAnimatedSingleRowTabControl>
-                    </StackPanel>
+                    <mah:MetroAnimatedSingleRowTabControl x:Name="Animated"
+                                                          Width="480"
+                                                          Height="150"
+                                                          HorizontalAlignment="Left">
+                        <TabItem Header="first">
+                            <TextBlock Margin="12" Text="Click the next one and watch this move" />
+                        </TabItem>
+                        <TabItem Header="second">
+                            <TextBlock Margin="12" Text="Here it is" />
+                        </TabItem>
+                        <TabItem Header="third">
+                            <TextBlock Margin="12" Text="42" />
+                        </TabItem>
+                    </mah:MetroAnimatedSingleRowTabControl>
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

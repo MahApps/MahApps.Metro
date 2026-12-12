@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
@@ -14,15 +15,64 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="BadgeExample"
-                                     Description="Anything can wear a badge, and where the badge sits is up to BadgePlacementMode."
-                                     Header="A count on top of a control">
-                <smtx:XamlDisplay UniqueKey="Badged.Button">
+                                     Description="Anything can carry a badge, since what it is put on is simply its content. BadgePlacementMode puts it on one of eight spots around that content, where it hangs over the edge by half its own size, so leave room for it. The badge takes brushes, a border and a format string of its own; without them it is the accent with the foreground that reads on it."
+                                     Header="A badge on a control">
+                <smtx:XamlDisplay Margin="16" UniqueKey="Badged.Button">
                     <mah:Badged x:Name="Badge"
                                 HorizontalAlignment="Left"
                                 Badge="42"
                                 BadgePlacementMode="TopRight">
                         <Button Width="140" Content="Mail" />
                     </mah:Badged>
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample Description="A number that changes is swelled up and let go again, so the eye catches it. A badge set to nothing, or to a text that is empty or only blanks, is not drawn at all, so clearing the count takes the badge away."
+                                     Header="A count that changes"
+                                     UniqueKey="Badged.Count">
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                    <smtx:XamlDisplay Margin="16" UniqueKey="Badged.Count">
+                        <mah:Badged x:Name="Count" Badge="3">
+                            <iconPacks:PackIconMaterial Width="28"
+                                                        Height="28"
+                                                        Kind="BellOutline" />
+                        </mah:Badged>
+                    </smtx:XamlDisplay>
+                    <StackPanel Margin="24 0 0 0"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                        <Button Margin="0 0 8 0"
+                                Click="OnAddOne"
+                                Content="One more" />
+                        <Button Click="OnClear" Content="Nothing" />
+                    </StackPanel>
+                </StackPanel>
+            </controls:ControlExample>
+
+            <controls:ControlExample Description="A badge in a tab header counts what waits behind that tab. It sits inside the header, so the strip of the style set you picked draws around it, and it is never cut off by the header next to it. The badge comes from one header template, which takes the count from the tab's Tag, so the header keeps the font of the strip, and a tab with nothing waiting simply sets no Tag." Header="On a tab">
+                <smtx:XamlDisplay UniqueKey="Badged.Tabs">
+                    <TabControl Width="420" HorizontalAlignment="Left">
+                        <TabControl.Resources>
+                            <DataTemplate x:Key="BadgedHeader">
+                                <mah:Badged Margin="0 0 12 0" Badge="{Binding Tag, RelativeSource={RelativeSource AncestorType=TabItem}}">
+                                    <TextBlock Text="{Binding}" />
+                                </mah:Badged>
+                            </DataTemplate>
+                        </TabControl.Resources>
+                        <TabItem Header="Inbox"
+                                 HeaderTemplate="{StaticResource BadgedHeader}"
+                                 Tag="12">
+                            <TextBlock Margin="12" Text="Twelve messages nobody has read yet." />
+                        </TabItem>
+                        <TabItem Header="Drafts"
+                                 HeaderTemplate="{StaticResource BadgedHeader}"
+                                 Tag="3">
+                            <TextBlock Margin="12" Text="Three answers half written." />
+                        </TabItem>
+                        <TabItem Header="Archive" HeaderTemplate="{StaticResource BadgedHeader}">
+                            <TextBlock Margin="12" Text="Everything that is done, and no badge for it." />
+                        </TabItem>
+                    </TabControl>
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

@@ -15,27 +15,18 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="TileExample"
-                                     Description="A button the size of a start screen tile, with a title in one corner and whatever you put in it in the middle. Since it is a Button, it has a Command and a Click like any other."
-                                     Header="A tile with a title">
+                                     Description="A button the size of a start screen tile, with a title in one corner, whatever you put in it in the middle and a Count beside that, the number that says why the tile is worth a look. Since it is a Button, it has a Command and a Click like any other. Windows 10 draws the medium tile of its start menu, a square of 150 in the accent with the name small in the lower left corner, a line round it under the pointer and a little sinking when pressed. Windows 11 has no tiles any more, so WinUI draws a card instead, the surface its settings and its gallery put a thing to click on, with rounded corners and a fill that darkens under the pointer."
+                                     Header="A tile">
                 <smtx:XamlDisplay UniqueKey="Tile.Title">
                     <mah:Tile x:Name="Simple"
                               Title="Downloads"
-                              HorizontalAlignment="Left">
+                              HorizontalAlignment="Left"
+                              Count="42">
                         <iconPacks:PackIconMaterial Width="42"
                                                     Height="42"
+                                                    Margin="0 0 8 0"
                                                     Kind="DownloadOutline" />
                     </mah:Tile>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="CountExample"
-                                     Description="Count is the second line, meant for the number that says why the tile is worth a look. It has a font size of its own, so it can be the loud part."
-                                     Header="A tile with a count">
-                <smtx:XamlDisplay UniqueKey="Tile.Count">
-                    <mah:Tile x:Name="Counted"
-                              Title="Unread"
-                              HorizontalAlignment="Left"
-                              Count="42" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

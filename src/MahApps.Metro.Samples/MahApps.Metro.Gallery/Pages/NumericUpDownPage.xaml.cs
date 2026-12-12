@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -10,11 +10,6 @@ namespace MahApps.Metro.Gallery.Pages
     /// <summary>
     /// Interaction logic for NumericUpDownPage.xaml
     /// </summary>
-    /// <remarks>
-    /// Every card holds the same sample three times, once per style set, and only the first of the
-    /// three is watched. The other two follow it through bindings written into the markup, so one
-    /// option turns all three and the shown XAML stays the one box it was.
-    /// </remarks>
     public partial class NumericUpDownPage : UserControl
     {
         public NumericUpDownPage()
@@ -26,31 +21,36 @@ namespace MahApps.Metro.Gallery.Pages
                                      NumericUpDown.MinimumProperty,
                                      NumericUpDown.MaximumProperty,
                                      NumericUpDown.IntervalProperty,
+                                     NumericUpDown.StringFormatProperty,
+                                     NumericUpDown.SnapToMultipleOfIntervalProperty,
                                      NumericUpDown.NumericInputModeProperty,
-                                     NumericUpDown.HideUpDownButtonsProperty);
+                                     NumericUpDown.DecimalPointCorrectionProperty,
+                                     IsEnabledProperty);
+            this.NumberExample.Watch("Buttons",
+                                     this.Number,
+                                     NumericUpDown.HideUpDownButtonsProperty,
+                                     NumericUpDown.ButtonsAlignmentProperty,
+                                     NumericUpDown.SwitchUpDownButtonsProperty,
+                                     NumericUpDown.UpDownButtonsWidthProperty,
+                                     NumericUpDown.UpDownButtonsFocusableProperty);
+            this.NumberExample.Watch("Input",
+                                     this.Number,
+                                     NumericUpDown.InterceptArrowKeysProperty,
+                                     NumericUpDown.InterceptMouseWheelProperty,
+                                     NumericUpDown.TrackMouseWheelWhenMouseOverProperty,
+                                     NumericUpDown.InterceptManualEnterProperty,
+                                     NumericUpDown.DelayProperty,
+                                     NumericUpDown.SpeedupProperty);
+            this.NumberExample.Watch("Attached", this.Number, TextBoxHelper.WatermarkProperty, TextBoxHelper.ClearTextButtonProperty);
             this.NumberExample.Watch("Layout", this.Number, WidthProperty);
-
-            this.FormattedExample.Watch(this.Formatted,
-                                        NumericUpDown.ValueProperty,
-                                        NumericUpDown.StringFormatProperty,
-                                        NumericUpDown.IntervalProperty,
-                                        NumericUpDown.SnapToMultipleOfIntervalProperty);
-            this.FormattedExample.Watch("Attached", this.Formatted, TextBoxHelper.ClearTextButtonProperty);
-
-            this.ButtonsExample.Watch(this.Buttons,
-                                      NumericUpDown.ValueProperty,
-                                      NumericUpDown.HideUpDownButtonsProperty,
-                                      NumericUpDown.ButtonsAlignmentProperty,
-                                      NumericUpDown.SwitchUpDownButtonsProperty,
-                                      IsEnabledProperty);
-            this.ButtonsExample.Watch("Attached", this.Buttons, TextBoxHelper.WatermarkProperty, TextBoxHelper.ClearTextButtonProperty);
 
             this.TimeSpanExample.Watch(this.Duration,
                                        TimeSpanUpDown.ValueProperty,
                                        TimeSpanUpDown.IntervalProperty,
                                        TimeSpanUpDown.MinimumProperty,
                                        TimeSpanUpDown.MaximumProperty,
-                                       TimeSpanUpDown.HideUpDownButtonsProperty);
+                                       TimeSpanUpDown.HideUpDownButtonsProperty,
+                                       IsEnabledProperty);
             this.TimeSpanExample.Watch("Attached", this.Duration, TextBoxHelper.ClearTextButtonProperty);
         }
     }

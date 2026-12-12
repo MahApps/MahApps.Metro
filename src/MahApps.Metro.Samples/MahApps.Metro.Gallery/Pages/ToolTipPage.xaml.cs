@@ -32,9 +32,6 @@ namespace MahApps.Metro.Gallery.Pages
                                   ControlsHelper.CornerRadiusProperty,
                                   ControlsHelper.ContentCharacterCasingProperty);
 
-            this.Win10Example.Watch(this.Win10Tip, ContentControl.ContentProperty, PaddingProperty, FontSizeProperty);
-            this.WinUIExample.Watch(this.WinUITip, ContentControl.ContentProperty, PaddingProperty, FontSizeProperty);
-
             this.ContentExample.Watch("The text", this.Detail, TextBlock.TextWrappingProperty);
             this.ContentExample.Watch("Layout", this.Panel, MaxWidthProperty);
 

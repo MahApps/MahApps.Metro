@@ -7,11 +7,6 @@
         The default set of the library, the one an application gets that merges Styles/Controls.xaml.
         The gallery itself wears the WinUI set, and this is what a sample stands in instead, so that
         a control written without a style of its own shows the look a reader would get by copying it.
-        
-        The WinUI scroll bar comes along all the same, since the gallery has always shown its samples
-        with that one: a thin line at the edge that grows into a bar under the pointer. The pages that
-        show a bar of another kind pin the style they mean. The thumb of the panning indicator follows
-        the bar, because the hamburger menu draws that line itself while the pointer is elsewhere.
     -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
@@ -68,12 +63,4 @@
     <Style BasedOn="{StaticResource MahApps.Styles.LoginDialog}" TargetType="{x:Type dialogs:LoginDialog}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ProgressDialog}" TargetType="{x:Type dialogs:ProgressDialog}" />
     <!--#endregion-->
-
-    <Style BasedOn="{StaticResource MahApps.Styles.ScrollBar.WinUI}" TargetType="{x:Type ScrollBar}" />
-    <Style x:Key="MahApps.Styles.Thumb.ScrollBar.PanningIndicator"
-           BasedOn="{StaticResource MahApps.Styles.Thumb.ScrollBar.WinUI.Vertical}"
-           TargetType="{x:Type Thumb}" />
-    <Thickness x:Key="MahApps.Thickness.ScrollBar.PanningIndicator">0 12 0 12</Thickness>
-    <Style BasedOn="{StaticResource MahApps.Styles.ScrollViewer.WinUI}" TargetType="{x:Type ScrollViewer}" />
-
 </ResourceDictionary>

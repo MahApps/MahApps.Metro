@@ -14,64 +14,13 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="TimeExample"
-                                     Description="A time of day, with a clock behind the drop down and a list per part. The clock is there to read, the lists are there to pick from, and typing into the box works as well."
+                                     Description="A time of day, with a clock behind the drop down and a list per part. The clock is there to read, the lists are there to pick from, and typing into the box works as well. Which parts are asked for is up to PickerVisibility, and HandVisibility does the same for the hands of the clock; ClockSize says how large the face is drawn and the drop down grows with it. Windows 10 has no clock face, so in that set the drop down is the columns alone until IsClockVisible brings the face back, and the field wears the chrome of a UWP text box. WinUI rounds the corners, which the drop down follows, and draws the selected row of an open column as a rounded pill."
                                      Header="A time of day">
                 <smtx:XamlDisplay UniqueKey="TimePicker.Time">
                     <mah:TimePicker x:Name="Time"
                                     Width="280"
                                     HorizontalAlignment="Left"
                                     mah:TextBoxHelper.Watermark="At" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="PartsExample"
-                                     Description="Which parts are asked for is up to PickerVisibility, and HandVisibility does the same for the hands of the clock. Here it is hours and minutes, without the seconds nobody wanted."
-                                     Header="Only the parts you need">
-                <smtx:XamlDisplay UniqueKey="TimePicker.Parts">
-                    <mah:TimePicker x:Name="Parts"
-                                    Width="280"
-                                    HorizontalAlignment="Left"
-                                    mah:TextBoxHelper.Watermark="At"
-                                    HandVisibility="HourMinute"
-                                    PickerVisibility="HourMinute"
-                                    SelectedTimeFormat="Short" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="ClockExample"
-                                     Description="The clock behind the drop down is a control of its own, so it can be turned without a copy of the picker around it. ClockSize says how large the face is drawn and the drop down grows with it; ClockStyle takes its look and PopupStyle the placement of the drop down."
-                                     Header="A clock the size you want it">
-                <smtx:XamlDisplay UniqueKey="TimePicker.Clock">
-                    <mah:TimePicker x:Name="BigClock"
-                                    Width="280"
-                                    HorizontalAlignment="Left"
-                                    mah:TextBoxHelper.Watermark="At"
-                                    ClockSize="200"
-                                    HandVisibility="All" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The Windows 10 look. The field wears the chrome of a UWP text box, two units of frame all the way round and the accent once the caret is in, and the drop down is three columns with no clock behind them, because Windows 10 has no clock face either. Open it to see them. Turning IsClockVisible back on brings the face along with the columns."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="TimePicker.Win10">
-                    <mah:TimePicker x:Name="Win10"
-                                    Width="280"
-                                    HorizontalAlignment="Left"
-                                    mah:TextBoxHelper.Watermark="At"
-                                    Style="{DynamicResource MahApps.Styles.TimePicker.Win10}" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="And the WinUI one, which stands on it: rounded corners that the drop down follows, a border a touch stronger along its bottom edge, and the selected row of an open column drawn as a rounded pill instead of a square band."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="TimePicker.WinUI">
-                    <mah:TimePicker x:Name="WinUI"
-                                    Width="280"
-                                    HorizontalAlignment="Left"
-                                    mah:TextBoxHelper.Watermark="At"
-                                    Style="{DynamicResource MahApps.Styles.TimePicker.WinUI}" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -16,17 +16,24 @@ namespace MahApps.Metro.Gallery.Pages
         {
             this.InitializeComponent();
 
-            this.AboveExample.Watch(this.Above, MetroHeader.HeaderProperty, MetroHeader.OrientationProperty);
-            this.AboveExample.Watch("Attached",
+            this.AboveExample.Watch(this.Above,
+                                    MetroHeader.HeaderProperty,
+                                    MetroHeader.OrientationProperty,
+                                    IsEnabledProperty);
+            this.AboveExample.Watch("Header",
                                     this.Above,
+                                    HeaderedControlHelper.HeaderMarginProperty,
+                                    HeaderedControlHelper.HeaderHorizontalContentAlignmentProperty,
+                                    HeaderedControlHelper.HeaderVerticalContentAlignmentProperty,
+                                    HeaderedControlHelper.HeaderBackgroundProperty,
+                                    HeaderedControlHelper.HeaderForegroundProperty);
+            this.AboveExample.Watch("Header font",
+                                    this.Above,
+                                    HeaderedControlHelper.HeaderFontFamilyProperty,
                                     HeaderedControlHelper.HeaderFontSizeProperty,
-                                    HeaderedControlHelper.HeaderMarginProperty);
-
-            this.BesideExample.Watch(this.Beside, MetroHeader.HeaderProperty, MetroHeader.OrientationProperty);
-            this.BesideExample.Watch("Attached",
-                                     this.Beside,
-                                     HeaderedControlHelper.HeaderMarginProperty,
-                                     HeaderedControlHelper.HeaderVerticalContentAlignmentProperty);
+                                    HeaderedControlHelper.HeaderFontWeightProperty,
+                                    HeaderedControlHelper.HeaderFontStretchProperty);
+            this.AboveExample.Watch("Layout", this.Above, WidthProperty);
         }
     }
 }

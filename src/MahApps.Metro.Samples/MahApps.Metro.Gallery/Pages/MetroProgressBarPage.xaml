@@ -14,7 +14,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="ProgressExample"
-                                     Description="A bar for something that knows how far it has got."
+                                     Description="A bar for something that knows how far it has got, or with IsIndeterminate for something that only knows it is not finished. Metro and Windows 10 draw that as running dots, which EllipseDiameter and EllipseOffset size and space, the one thing this control has that a plain ProgressBar has not. WinUI has no dots and sends two bars along a line at a stagger instead, so the two say nothing there. Work that has been held up or has gone wrong is said through ProgressBarHelper.ShowPaused and ShowError, in the sets that have a look for it."
                                      Header="How far along something is">
                 <smtx:XamlDisplay UniqueKey="MetroProgressBar.Value">
                     <mah:MetroProgressBar x:Name="Bar"
@@ -23,63 +23,6 @@
                                           Maximum="100"
                                           Minimum="0"
                                           Value="42" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WaitingExample"
-                                     Description="And the same bar for something that only knows it is not finished, which is what IsIndeterminate says."
-                                     Header="Something is happening">
-                <smtx:XamlDisplay UniqueKey="MetroProgressBar.Waiting">
-                    <mah:MetroProgressBar x:Name="Waiting"
-                                          Width="360"
-                                          HorizontalAlignment="Left"
-                                          IsIndeterminate="True" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The bar this control already draws is the Windows 10 one, dots and all, so MahApps.Styles.MetroProgressBar.Win10 only hands it that set's colours and the height Windows gives it. EllipseDiameter and EllipseOffset still say how big the dots are and how much room is between them, which is the one thing this control has that a plain ProgressBar has not. It is on develop and not in 2.4.11."
-                                     Header="The one in the Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="MetroProgressBar.Win10">
-                    <StackPanel HorizontalAlignment="Left">
-                        <mah:MetroProgressBar x:Name="Win10"
-                                              Width="360"
-                                              Style="{DynamicResource MahApps.Styles.MetroProgressBar.Win10}"
-                                              Value="42" />
-                        <mah:MetroProgressBar Width="360"
-                                              Margin="0 20 0 0"
-                                              EllipseDiameter="8"
-                                              EllipseOffset="12"
-                                              IsIndeterminate="True"
-                                              Style="{DynamicResource MahApps.Styles.MetroProgressBar.Win10}" />
-                        <mah:MetroProgressBar Width="360"
-                                              Margin="0 20 0 0"
-                                              mah:ProgressBarHelper.ShowError="True"
-                                              Style="{DynamicResource MahApps.Styles.MetroProgressBar.Win10}"
-                                              Value="42" />
-                    </StackPanel>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="WinUI has no dots, so MahApps.Styles.MetroProgressBar.WinUI brings a template of its own: two bars travelling along a line at a stagger. EllipseDiameter and EllipseOffset say nothing here, since there is nothing left for them to size. Work that has been held up or has gone wrong is said through ProgressBarHelper.ShowPaused and ShowError, the same two properties the plain bar takes. It is on develop and not in 2.4.11."
-                                     Header="The one in the WinUI look">
-                <smtx:XamlDisplay UniqueKey="MetroProgressBar.WinUI">
-                    <StackPanel HorizontalAlignment="Left">
-                        <mah:MetroProgressBar x:Name="WinUI"
-                                              Width="360"
-                                              Style="{DynamicResource MahApps.Styles.MetroProgressBar.WinUI}"
-                                              Value="42" />
-                        <mah:MetroProgressBar Width="360"
-                                              Margin="0 20 0 0"
-                                              IsIndeterminate="True"
-                                              Style="{DynamicResource MahApps.Styles.MetroProgressBar.WinUI}" />
-                        <mah:MetroProgressBar Width="360"
-                                              Margin="0 20 0 0"
-                                              mah:ProgressBarHelper.ShowPaused="True"
-                                              Style="{DynamicResource MahApps.Styles.MetroProgressBar.WinUI}"
-                                              Value="42" />
-                    </StackPanel>
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
