@@ -7,6 +7,12 @@
 
     <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 
+    <!--
+        How far the text of the WinUI box sits from the frame, as a key Styles/WinUI/Compact.xaml
+        can hand another value over for. The height is the one of the combo box.
+    -->
+    <Thickness x:Key="MahApps.Thickness.MultiSelectionComboBox.Padding.WinUI">10,4,6,3</Thickness>
+
     <!--#region DataTemplates-->
 
     <DataTemplate x:Key="MahApps.DataTemplates.MultiSelectionComboBox.DisabledPopupOverlay">
@@ -991,6 +997,8 @@
         <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ComboBox.WinUI.Foreground}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource MahApps.Styles.MultiSelectionComboBoxItem.WinUI}" />
+        <Setter Property="MinHeight" Value="{DynamicResource MahApps.Sizes.ComboBox.MinHeight.WinUI}" />
+        <Setter Property="Padding" Value="{DynamicResource MahApps.Thickness.MultiSelectionComboBox.Padding.WinUI}" />
         <Setter Property="SelectedItemContainerStyle" Value="{StaticResource MahApps.Styles.MultiSelectionComboBoxSelectedItem.WinUI}" />
         <Setter Property="mah:ComboBoxHelper.DropDownBackground" Value="{DynamicResource MahApps.Brushes.ComboBox.WinUI.DropDownBackground}" />
         <Setter Property="mah:ComboBoxHelper.DropDownBorderBrush" Value="{DynamicResource MahApps.Brushes.ComboBox.WinUI.DropDownBorderBrush}" />

@@ -666,11 +666,17 @@
         the tile running on past the edge and its far corners cut away. While the pane is closed the
         tile is therefore only as wide as the strip, on whichever side of the pane the strip shows.
     -->
+    <!--
+        How high an item of the WinUI menu is, as a key Styles/WinUI/Compact.xaml can hand another
+        value over for.
+    -->
+    <system:Double x:Key="MahApps.Sizes.HamburgerMenu.ItemHeight.WinUI">40</system:Double>
+
     <Style x:Key="MahApps.Styles.ListBoxItem.HamburgerMenuItem.WinUI"
            BasedOn="{StaticResource MahApps.Styles.ListBoxItem.HamburgerMenuItem}"
            TargetType="{x:Type ListBoxItem}">
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.HamburgerMenu.WinUI.ItemForeground}" />
-        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="MinHeight" Value="{DynamicResource MahApps.Sizes.HamburgerMenu.ItemHeight.WinUI}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBoxItem}">

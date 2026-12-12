@@ -650,7 +650,6 @@
             -->
             <Thickness x:Key="TextControlBorderThemeThickness">1,1,1,2</Thickness>
             <Thickness x:Key="TextControlBorderThemeThicknessFocused">1,1,1,2</Thickness>
-            <Thickness x:Key="TextControlThemePadding">10,6,6,5</Thickness>
             <Thickness x:Key="TextControlPlaceholderMargin">0,0,0,0</Thickness>
         </Style.Resources>
 
@@ -660,6 +659,8 @@
         <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
         <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.Foreground}" />
+        <Setter Property="MinHeight" Value="{DynamicResource MahApps.Sizes.TextControl.MinHeight.WinUI}" />
+        <Setter Property="Padding" Value="{DynamicResource MahApps.Thickness.TextControl.Padding.WinUI}" />
 
         <Setter Property="Template">
             <Setter.Value>

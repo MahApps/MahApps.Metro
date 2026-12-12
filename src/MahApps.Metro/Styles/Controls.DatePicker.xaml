@@ -6,7 +6,15 @@
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
                     xmlns:lang="clr-namespace:MahApps.Metro.Lang"
                     xmlns:mah="clr-namespace:MahApps.Metro.Controls"
-                    xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters">
+                    xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        How high the pickers of the WinUI set are and how far their text sits from the frame, as keys
+        Styles/WinUI/Compact.xaml can hand other values over for. The time pickers read them too.
+    -->
+    <system:Double x:Key="MahApps.Sizes.DatePicker.MinHeight.WinUI">32</system:Double>
+    <Thickness x:Key="MahApps.Thickness.DatePicker.Padding.WinUI">8,4,8,4</Thickness>
 
     <Style x:Key="MahApps.Styles.DatePicker" TargetType="{x:Type DatePicker}">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Control.Background}" />
@@ -546,6 +554,8 @@
         <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
         <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.Foreground}" />
+        <Setter Property="MinHeight" Value="{DynamicResource MahApps.Sizes.DatePicker.MinHeight.WinUI}" />
+        <Setter Property="Padding" Value="{DynamicResource MahApps.Thickness.DatePicker.Padding.WinUI}" />
         <Setter Property="mah:ControlsHelper.BottomBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.BorderBrushBottom}" />
         <Setter Property="mah:ControlsHelper.CornerRadius" Value="{DynamicResource MahApps.CornerRadius.WinUI.Control}" />
         <Setter Property="mah:ControlsHelper.DisabledBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.BorderBrushDisabled}" />

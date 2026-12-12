@@ -2,12 +2,21 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:lang="clr-namespace:MahApps.Metro.Lang"
                     xmlns:mah="clr-namespace:MahApps.Metro.Controls"
-                    xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters">
+                    xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
 
     <Thickness x:Key="TextControlBorderThemeThickness">1,1,1,1</Thickness>
     <Thickness x:Key="TextControlThemePadding">4,4,4,4</Thickness>
     <Thickness x:Key="TextControlBorderThemeThicknessFocused">1,1,1,1</Thickness>
     <Thickness x:Key="TextControlPlaceholderMargin">4,0,4,0</Thickness>
+
+    <!--
+        How high the text controls of the WinUI set are and how far their text sits from the frame.
+        They are keys of their own rather than numbers in the styles, so that Styles/WinUI/Compact.xaml
+        can hand over other values for whatever part of a window it is merged into.
+    -->
+    <system:Double x:Key="MahApps.Sizes.TextControl.MinHeight.WinUI">32</system:Double>
+    <Thickness x:Key="MahApps.Thickness.TextControl.Padding.WinUI">10,6,6,5</Thickness>
 
     <mahConverters:CornerRadiusFilterConverter x:Key="CornerRadiusLeftConverter" Filter="Left" />
     <mahConverters:CornerRadiusFilterConverter x:Key="CornerRadiusRightConverter" Filter="Right" />
@@ -660,7 +669,6 @@
                 below it belongs to the control around it and runs the whole width.
             -->
             <Thickness x:Key="TextControlBottomEdgeThemeThickness">0,0,0,2</Thickness>
-            <Thickness x:Key="TextControlThemePadding">10,6,6,5</Thickness>
             <Thickness x:Key="TextControlPlaceholderMargin">0,0,0,0</Thickness>
 
         </Style.Resources>
@@ -671,6 +679,8 @@
         <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
         <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.Foreground}" />
+        <Setter Property="MinHeight" Value="{DynamicResource MahApps.Sizes.TextControl.MinHeight.WinUI}" />
+        <Setter Property="Padding" Value="{DynamicResource MahApps.Thickness.TextControl.Padding.WinUI}" />
 
         <Setter Property="Template">
             <Setter.Value>
