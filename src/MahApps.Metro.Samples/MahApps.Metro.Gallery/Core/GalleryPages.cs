@@ -14,6 +14,15 @@ namespace MahApps.Metro.Gallery.Core
     /// </summary>
     public static class GalleryPages
     {
+        /// <summary>
+        /// The page the gallery opens on. It stands above the categories rather than in one of them,
+        /// so it is not part of <see cref="All"/>, which the search and the count of pages read.
+        /// </summary>
+        public static GalleryPage Home { get; } = new GalleryPage("Home",
+                                                                 "Gallery",
+                                                                 typeof(HomePage),
+                                                                 PackIconMaterialKind.HomeOutline) { HasOwnHeading = true };
+
         public static IReadOnlyList<GalleryPage> All { get; } = new[]
                                                                {
                                                                    new GalleryPage("AnalogClock",
