@@ -1455,6 +1455,33 @@
     </Style>
 
     <!--
+        The same two variants in the Windows 10 set, so that a set can hand them over under the keys
+        an application already asks for.
+    -->
+    <Style x:Key="MahApps.Styles.TabControl.Animated.Win10"
+           BasedOn="{StaticResource MahApps.Styles.TabControl.Win10}"
+           TargetType="{x:Type TabControl}">
+        <Setter Property="Template" Value="{StaticResource MahApps.Templates.TabControl.Animated}" />
+        <Setter Property="mah:TabControlHelper.Transition" Value="Left" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.TabControl.AnimatedSingleRow.Win10"
+           BasedOn="{StaticResource MahApps.Styles.TabControl.Win10}"
+           TargetType="{x:Type TabControl}">
+        <Setter Property="Template" Value="{StaticResource MahApps.Templates.TabControl.AnimatedSingleRow.Horizontal}" />
+        <Setter Property="mah:ScrollViewerHelper.IsHorizontalScrollWheelEnabled" Value="True" />
+        <Setter Property="mah:TabControlHelper.Transition" Value="Left" />
+        <Style.Triggers>
+            <Trigger Property="TabStripPlacement" Value="Left">
+                <Setter Property="Template" Value="{StaticResource MahApps.Templates.TabControl.AnimatedSingleRow.Vertical}" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Right">
+                <Setter Property="Template" Value="{StaticResource MahApps.Templates.TabControl.AnimatedSingleRow.Vertical}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
         The two variants of the tab control in both WinUI sets. Each keeps the template its variant
         is about, the one that slides the page in or the one that holds the strip on a single line,
         and takes everything else from the set it belongs to.

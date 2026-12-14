@@ -1041,4 +1041,33 @@
         </Style.Triggers>
     </Style>
 
+    <!--  the boxes of the two Windows sets that keep their picks in one line, the way the Horizontal one does it for the default look  -->
+    <Style x:Key="MahApps.Styles.MultiSelectionComboBox.Horizontal.Win10"
+           BasedOn="{StaticResource MahApps.Styles.MultiSelectionComboBox.Win10}"
+           TargetType="mah:MultiSelectionComboBox">
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="SelectedItemsPanelTemplate">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Margin="0 -2" Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="mah:ScrollViewerHelper.IsHorizontalScrollWheelEnabled" Value="True" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.MultiSelectionComboBox.Horizontal.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.MultiSelectionComboBox.WinUI}"
+           TargetType="mah:MultiSelectionComboBox">
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="SelectedItemsPanelTemplate">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Margin="0 -2" Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="mah:ScrollViewerHelper.IsHorizontalScrollWheelEnabled" Value="True" />
+    </Style>
+
 </ResourceDictionary>

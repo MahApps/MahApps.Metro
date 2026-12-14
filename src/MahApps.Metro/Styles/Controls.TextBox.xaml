@@ -965,4 +965,23 @@
         <Setter Property="mah:TextBoxHelper.ButtonTemplate" Value="{DynamicResource MahApps.Templates.Button.TextControl.WinUI}" />
     </Style>
 
+    <!--
+        The search box of the two Windows sets, the text box of the set with the query button of the
+        UWP AutoSuggestBox: the Find glyph of the symbol font, there all the time, with the search
+        command of the library behind it.
+    -->
+    <Style x:Key="MahApps.Styles.TextBox.Search.Win10"
+           BasedOn="{StaticResource MahApps.Styles.TextBox.Win10}"
+           TargetType="{x:Type TextBox}">
+        <Setter Property="mah:TextBoxHelper.ButtonCommand" Value="{x:Static mah:MahAppsCommands.SearchCommand}" />
+        <Setter Property="mah:TextBoxHelper.ButtonContent" Value="&#xE721;" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.TextBox.Search.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.TextBox.WinUI}"
+           TargetType="{x:Type TextBox}">
+        <Setter Property="mah:TextBoxHelper.ButtonCommand" Value="{x:Static mah:MahAppsCommands.SearchCommand}" />
+        <Setter Property="mah:TextBoxHelper.ButtonContent" Value="&#xE721;" />
+    </Style>
+
 </ResourceDictionary>

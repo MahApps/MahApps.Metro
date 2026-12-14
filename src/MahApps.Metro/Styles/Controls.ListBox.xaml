@@ -468,4 +468,25 @@
         <Setter Property="ItemContainerStyle" Value="{StaticResource MahApps.Styles.ListBoxItem.WinUI}" />
     </Style>
 
+    <!--  the lists of the two Windows sets that recycle their rows, the way the Virtualized one does it for the default look  -->
+    <Style x:Key="MahApps.Styles.ListBox.Virtualized.Win10"
+           BasedOn="{StaticResource MahApps.Styles.ListBox.Win10}"
+           TargetType="{x:Type ListBox}">
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizingWhenGrouping" Value="True" />
+        <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.ListBox.Virtualized.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.ListBox.WinUI}"
+           TargetType="{x:Type ListBox}">
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizingWhenGrouping" Value="True" />
+        <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling" />
+    </Style>
+
 </ResourceDictionary>

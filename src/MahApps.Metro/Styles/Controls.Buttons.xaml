@@ -1137,6 +1137,15 @@
         </Setter>
     </Style>
 
+    <!--
+        The button for the one thing on a page that matters most, under a key that leaves the look
+        to the set: the default set gives the square one in the accent, and the Windows 10 and WinUI
+        sets hand their own accent button over under this same key.
+    -->
+    <Style x:Key="MahApps.Styles.Button.Accent"
+           BasedOn="{StaticResource MahApps.Styles.Button.Square.Accent}"
+           TargetType="{x:Type ButtonBase}" />
+
     <Style x:Key="MahApps.Styles.Button.Square.Highlight"
            BasedOn="{StaticResource MahApps.Styles.Button.Square}"
            TargetType="{x:Type ButtonBase}">

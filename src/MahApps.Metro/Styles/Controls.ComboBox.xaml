@@ -1458,4 +1458,23 @@
         </Style.Triggers>
     </Style>
 
+    <!--  the boxes of the two Windows sets that recycle their rows, the way the Virtualized one does it for the default look  -->
+    <Style x:Key="MahApps.Styles.ComboBox.Virtualized.Win10"
+           BasedOn="{StaticResource MahApps.Styles.ComboBox.Win10}"
+           TargetType="{x:Type ComboBox}">
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizingWhenGrouping" Value="True" />
+        <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.ComboBox.Virtualized.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.ComboBox.WinUI}"
+           TargetType="{x:Type ComboBox}">
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizingWhenGrouping" Value="True" />
+        <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling" />
+    </Style>
+
 </ResourceDictionary>
