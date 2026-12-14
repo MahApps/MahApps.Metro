@@ -17,6 +17,8 @@
     -->
     <system:Double x:Key="MahApps.Sizes.ComboBox.MinHeight.WinUI">32</system:Double>
     <Thickness x:Key="MahApps.Thickness.ComboBox.Padding.WinUI">10,6,6,5</Thickness>
+    <!--  the room around the text of a box that can be typed into, Microsoft's ComboBoxEditableTextPadding  -->
+    <Thickness x:Key="MahApps.Thickness.ComboBox.EditablePadding.WinUI">10,6,6,5</Thickness>
 
     <Geometry x:Key="ComboBoxDownArrowGeometry">M 0 0 L 3.5 4 L 7 0 Z</Geometry>
 
@@ -1422,6 +1424,9 @@
         <Setter Property="mah:FocusVisualHelper.FocusVisualStyle" Value="{DynamicResource MahApps.Styles.FocusVisualStyle.ComboBox.WinUI}" />
         <Setter Property="mah:TextBoxHelper.ButtonTemplate" Value="{DynamicResource MahApps.Templates.Button.TextControl.WinUI}" />
         <Style.Triggers>
+            <Trigger Property="IsEditable" Value="True">
+                <Setter Property="Padding" Value="{DynamicResource MahApps.Thickness.ComboBox.EditablePadding.WinUI}" />
+            </Trigger>
             <!--  the edge, like the frame, takes the accent only for the caret  -->
             <Trigger Property="IsEditable" Value="False">
                 <Setter Property="mah:ControlsHelper.FocusBorderBrush" Value="{DynamicResource MahApps.Brushes.ComboBox.WinUI.BorderBrushBottom}" />

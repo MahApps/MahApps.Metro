@@ -59,9 +59,9 @@ namespace MahApps.Metro.Tests.Tests
         }
 
         [TestCase(typeof(ComboBox), "MahApps.Styles.ComboBox.WinUI", "10,6,6,5", "10,2,6,1")]
-        [TestCase(typeof(AutoSuggestBox), "MahApps.Styles.AutoSuggestBox.WinUI", "10,6,6,5", "10,2,6,1")]
+        [TestCase(typeof(AutoSuggestBox), "MahApps.Styles.AutoSuggestBox.WinUI", "10,6,6,5", "10,0,6,0")]
         [TestCase(typeof(MultiSelectionComboBox), "MahApps.Styles.MultiSelectionComboBox.WinUI", "10,4,6,3", "10,0,6,0")]
-        [Description("The combo boxes go from 32 to 24, taking four off above and below the text the way Microsoft's does.")]
+        [Description("The combo boxes go from 32 to 24, taking four off above and below the text the way Microsoft's does, and the suggestion box, which is always typed into, leaves nothing there at all.")]
         public void CombosTurnCompact(Type type, string key, string normalPadding, string compactPadding)
         {
             var (normal, compact) = this.ShowBoth(type, key);
@@ -87,6 +87,30 @@ namespace MahApps.Metro.Tests.Tests
             this.window!.Settle();
 
             Assert.That(box.ActualHeight, Is.LessThanOrEqualTo(24));
+        }
+
+        [Test]
+        [Description("The text of a compact combo box that can be typed into stands with no room above or below it, as ComboBoxEditableTextPadding has it, so that a line of text twenty units high at 96 dpi still fits in 24; the normal one keeps its padding.")]
+        public void TheTextOfAnEditableCompactComboBoxTakesNoRoomAboveOrBelow()
+        {
+            var (normal, compact) = this.ShowBoth(typeof(ComboBox), "MahApps.Styles.ComboBox.WinUI");
+            foreach (var box in new[] { (ComboBox)normal, (ComboBox)compact })
+            {
+                box.Items.Add("Warp nine");
+                box.SelectedIndex = 0;
+                box.IsEditable = true;
+            }
+
+            this.window!.Settle();
+
+            var normalText = ((ComboBox)normal).FindChild<TextBox>("PART_EditableTextBox");
+            var compactText = ((ComboBox)compact).FindChild<TextBox>("PART_EditableTextBox");
+
+            Assert.Multiple(() =>
+                {
+                    Assert.That(normalText!.Padding, Is.EqualTo(new Thickness(10, 6, 6, 5)), "normal padding");
+                    Assert.That(compactText!.Padding, Is.EqualTo(new Thickness(10, 0, 6, 0)), "compact padding");
+                });
         }
 
         [TestCase(typeof(ListViewItem), "MahApps.Styles.ListViewItem.WinUI")]
