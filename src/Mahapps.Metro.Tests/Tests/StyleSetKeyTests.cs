@@ -41,6 +41,8 @@ namespace MahApps.Metro.Tests.Tests
         [TestCase("WinUI", "MahApps.Styles.TabControl.AnimatedSingleRow", "MahApps.Styles.TabControl.AnimatedSingleRow.WinUI")]
         [TestCase("Win10", "MahApps.Styles.TextBox.Search", "MahApps.Styles.TextBox.Search.Win10")]
         [TestCase("WinUI", "MahApps.Styles.TextBox.Search", "MahApps.Styles.TextBox.Search.WinUI")]
+        [TestCase("Win10", "MahApps.Styles.TreeView.Virtualized", "MahApps.Styles.TreeView.Win10")]
+        [TestCase("WinUI", "MahApps.Styles.TreeView.Virtualized", "MahApps.Styles.TreeView.WinUI")]
         [Description("Asked for by its plain key inside a set, a style comes in the look of that set.")]
         public void APlainKeyGivesTheStyleOfTheSet(string set, string key, string ofTheSet)
         {

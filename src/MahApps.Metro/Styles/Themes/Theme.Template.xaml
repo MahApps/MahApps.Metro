@@ -259,6 +259,10 @@
     <markup:StaticResource x:Key="MahApps.Brushes.ListView.Win10.ItemBackgroundSelectedPointerOver" ResourceKey="MahApps.Brushes.SystemControlHighlightListAccentLow" />
     <markup:StaticResource x:Key="MahApps.Brushes.ListView.Win10.ItemBackgroundSelectedPressed" ResourceKey="MahApps.Brushes.SystemControlHighlightListAccentVeryHigh" />
     <markup:StaticResource x:Key="MahApps.Brushes.ListView.WinUI.ItemPillFill" ResourceKey="MahApps.Brushes.WinUI.AccentFillDefault" />
+    <!--  the shades of the accent the TreeView of UWP puts behind a picked node and behind one under the pointer, three and two steps off it towards the ground  -->
+    <SolidColorBrush x:Key="MahApps.Brushes.TreeView.Win10.ItemBackgroundSelected" Color="{StaticResource {{MahApps.Keys.Win10.TreeViewItemSelected}}}" options:Freeze="True" />
+    <SolidColorBrush x:Key="MahApps.Brushes.TreeView.Win10.ItemBackgroundSelectedPointerOver" Color="{StaticResource {{MahApps.Keys.Win10.TreeViewItemSelectedPointerOver}}}" options:Freeze="True" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.SelectionIndicator" ResourceKey="MahApps.Brushes.WinUI.AccentFillDefault" />
     <markup:StaticResource x:Key="MahApps.Brushes.NumericUpDown.Win10.BorderBrushFocused" ResourceKey="MahApps.Brushes.TextControl.BorderBrushFocused" />
     <markup:StaticResource x:Key="MahApps.Brushes.NumericUpDown.WinUI.BorderBrushBottomFocused" ResourceKey="MahApps.Brushes.TextControl.WinUI.BorderBrushBottomFocused" />
     <markup:StaticResource x:Key="MahApps.Brushes.ProgressBar.Win10.Foreground" ResourceKey="MahApps.Brushes.SystemControlHighlightAccent" />

@@ -1130,16 +1130,51 @@
         the two keys below are here so that a set can hand a style over by name the way the others
         in it do.
     -->
-    <Style x:Key="MahApps.Styles.TabControl.Win10"
-           BasedOn="{StaticResource MahApps.Styles.TabControl}"
-           TargetType="{x:Type TabControl}">
-        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
-        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.Win10}" />
-    </Style>
+    <!--
+        UWP has no tab strip, so the Windows 10 tabs take the headers of the Pivot, with the values of
+        PivotHeaderItem in the UWP generic.xaml: Segoe UI at 24 in SemiLight, 48 high, 12 on either side,
+        the tab showing in the full text colour, the others dimmed, and the selected pipe of two units of
+        the accent under the one showing.
+    -->
+    <system:Double x:Key="MahApps.Font.Size.TabItem.Win10">24</system:Double>
 
     <Style x:Key="MahApps.Styles.TabItem.Win10"
            BasedOn="{StaticResource MahApps.Styles.TabItem}"
-           TargetType="{x:Type TabItem}" />
+           TargetType="{x:Type TabItem}">
+        <Setter Property="MinHeight" Value="48" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderVerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.TabControl.Win10"
+           BasedOn="{StaticResource MahApps.Styles.TabControl}"
+           TargetType="{x:Type TabControl}">
+        <Style.Resources>
+            <!--  the Pivot draws nothing under a header the pointer is only over  -->
+            <system:Double x:Key="TabItemMouseOverUnderlineThicknessSelectedTabItem">0</system:Double>
+        </Style.Resources>
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.Win10}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource MahApps.Styles.TabItem.Win10}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderFontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderFontSize" Value="{DynamicResource MahApps.Font.Size.TabItem.Win10}" />
+        <!--  SemiLight, which WPF has no name for  -->
+        <Setter Property="mah:HeaderedControlHelper.HeaderFontWeight" Value="350" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderForeground" Value="{DynamicResource MahApps.Brushes.SystemControlForegroundBaseMedium}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderForegroundMouseOver" Value="{DynamicResource MahApps.Brushes.SystemControlHighlightAltBaseMediumHigh}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderForegroundSelected" Value="{DynamicResource MahApps.Brushes.SystemControlHighlightAltBaseHigh}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderMargin" Value="12 0" />
+        <Setter Property="mah:TabControlHelper.UnderlineMargin" Value="0 0 0 2" />
+        <Setter Property="mah:TabControlHelper.UnderlineMouseOverSelectedBrush" Value="{DynamicResource MahApps.Brushes.SystemControlHighlightAltAccent}" />
+        <Setter Property="mah:TabControlHelper.UnderlineSelectedBrush" Value="{DynamicResource MahApps.Brushes.SystemControlHighlightAltAccent}" />
+        <Setter Property="mah:TabControlHelper.Underlined" Value="SelectedTabItem" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="mah:HeaderedControlHelper.HeaderForeground" Value="{DynamicResource MahApps.Brushes.SystemControlDisabledBaseMediumLow}" />
+                <Setter Property="mah:HeaderedControlHelper.HeaderForegroundMouseOver" Value="{DynamicResource MahApps.Brushes.SystemControlDisabledBaseMediumLow}" />
+                <Setter Property="mah:HeaderedControlHelper.HeaderForegroundSelected" Value="{DynamicResource MahApps.Brushes.SystemControlDisabledBaseMediumLow}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 
     <!--  MahApps.Styles.TabControl.WinUI  -->
 

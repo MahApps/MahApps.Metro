@@ -1070,6 +1070,28 @@
     <markup:StaticResource x:Key="MahApps.Brushes.ListBox.WinUI.ItemBackgroundPressed" ResourceKey="MahApps.Brushes.WinUI.SubtleFillTertiary" />
 
     <!--
+        Resources for MahApps.Styles.TreeView.Win10 and .WinUI. The Windows 10 node takes the fills of
+        the TreeView of UWP, which are the ones of its list for everything but being picked; the
+        shades of the accent for that are in the theme, since they move with it. The WinUI node takes
+        the neutrals of WinUI 3, the same fill whether it is picked or only under the pointer, and
+        leaves the accent to the bar along its left edge.
+    -->
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.Win10.ItemForeground" ResourceKey="MahApps.Brushes.SystemControlForegroundBaseHigh" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.Win10.ItemForegroundDisabled" ResourceKey="MahApps.Brushes.SystemControlDisabledBaseMediumLow" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.Win10.ItemBackgroundPointerOver" ResourceKey="MahApps.Brushes.SystemControlHighlightListLow" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.Win10.ItemBackgroundPressed" ResourceKey="MahApps.Brushes.SystemControlHighlightListMedium" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.Win10.ItemBackgroundSelectedDisabled" ResourceKey="MahApps.Brushes.SystemControlDisabledBaseMediumLow" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.ItemForeground" ResourceKey="MahApps.Brushes.WinUI.TextPrimary" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.ItemForegroundPressed" ResourceKey="MahApps.Brushes.WinUI.TextSecondary" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.ItemForegroundDisabled" ResourceKey="MahApps.Brushes.WinUI.TextDisabled" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.ItemBackgroundPointerOver" ResourceKey="MahApps.Brushes.WinUI.SubtleFillSecondary" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.ItemBackgroundPressed" ResourceKey="MahApps.Brushes.WinUI.SubtleFillTertiary" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.ItemBackgroundSelected" ResourceKey="MahApps.Brushes.WinUI.SubtleFillSecondary" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.ItemBackgroundSelectedPointerOver" ResourceKey="MahApps.Brushes.WinUI.SubtleFillTertiary" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.ItemBackgroundSelectedPressed" ResourceKey="MahApps.Brushes.WinUI.SubtleFillSecondary" />
+    <markup:StaticResource x:Key="MahApps.Brushes.TreeView.WinUI.SelectionIndicatorDisabled" ResourceKey="MahApps.Brushes.WinUI.TextDisabled" />
+
+    <!--
         Resources for MahApps.Styles.ListView.Win10. A row of a list view is the row of a list box,
         since UWP draws the two alike, so the colours are read off the same places. They get keys of
         their own all the same, so that an application can move one of the two without the other.

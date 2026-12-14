@@ -46,6 +46,7 @@
     <Style BasedOn="{StaticResource MahApps.Styles.MenuItem.WinUI}" TargetType="MenuItem" />
     <Style BasedOn="{StaticResource MahApps.Styles.ContextMenu.WinUI}" TargetType="ContextMenu" />
     <Style BasedOn="{StaticResource MahApps.Styles.Expander.WinUI}" TargetType="Expander" />
+    <Style BasedOn="{StaticResource MahApps.Styles.GroupBox.WinUI}" TargetType="GroupBox" />
     <Style BasedOn="{StaticResource MahApps.Styles.HamburgerMenu.WinUI}" TargetType="{x:Type mah:HamburgerMenu}" />
     <!--
         The tab strip Windows 11 draws, read off the TabView. MahApps.Styles.TabControl.WinUI.SelectorBar
@@ -73,7 +74,14 @@
     <Style BasedOn="{StaticResource MahApps.Styles.ProgressBar.WinUI}" TargetType="ProgressBar" />
     <Style BasedOn="{StaticResource MahApps.Styles.MetroProgressBar.WinUI}" TargetType="{x:Type mah:MetroProgressBar}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ProgressRing.WinUI}" TargetType="{x:Type mah:ProgressRing}" />
+    <Style BasedOn="{StaticResource MahApps.Styles.Tile.WinUI}" TargetType="{x:Type mah:Tile}" />
     <Style BasedOn="{StaticResource MahApps.Styles.Slider.WinUI}" TargetType="Slider" />
+    <Style BasedOn="{StaticResource MahApps.Styles.StatusBar.WinUI}" TargetType="StatusBar" />
+    <Style BasedOn="{StaticResource MahApps.Styles.StatusBarItem.WinUI}" TargetType="StatusBarItem" />
+    <!--  a status bar hands its separators a reference to this key, which beats an implicit style  -->
+    <Style x:Key="{x:Static StatusBar.SeparatorStyleKey}"
+           BasedOn="{StaticResource MahApps.Styles.Separator.StatusBar.WinUI}"
+           TargetType="{x:Type Separator}" />
     <Style BasedOn="{StaticResource MahApps.Styles.RangeSlider.WinUI}" TargetType="{x:Type mah:RangeSlider}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ContentDialog.WinUI}" TargetType="{x:Type mah:ContentDialog}" />
     <Style BasedOn="{StaticResource MahApps.Styles.InfoBar.WinUI}" TargetType="{x:Type mah:InfoBar}" />
@@ -83,6 +91,12 @@
     <Style BasedOn="{StaticResource MahApps.Styles.HyperlinkButton.WinUI}" TargetType="{x:Type mah:HyperlinkButton}" />
     <Style BasedOn="{StaticResource MahApps.Styles.MetroWindow.WinUI}" TargetType="{x:Type mah:MetroWindow}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ToolTip.WinUI}" TargetType="ToolTip" />
+    <Style BasedOn="{StaticResource MahApps.Styles.TreeView.WinUI}" TargetType="TreeView" />
+    <Style BasedOn="{StaticResource MahApps.Styles.TreeViewItem.WinUI}" TargetType="TreeViewItem" />
+    <!--  the tree that recycles its nodes is asked for by key, so the set hands its own over under the plain one  -->
+    <Style x:Key="MahApps.Styles.TreeView.Virtualized"
+           BasedOn="{StaticResource MahApps.Styles.TreeView.Virtualized.WinUI}"
+           TargetType="{x:Type TreeView}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ToolBar.WinUI}" TargetType="ToolBar" />
     <Style BasedOn="{StaticResource MahApps.Styles.ToolBarTray.WinUI}" TargetType="ToolBarTray" />
     <!--  the old dialogs; Dialogs.xaml holds the same six for a single call  -->

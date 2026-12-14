@@ -89,4 +89,117 @@
         </Style.Triggers>
     </Style>
 
+    <!--
+        The two Windows status bars. Neither UWP nor WinUI has the control, so they are drawn after
+        the strip at the bottom of Notepad and the Explorer: a neutral band with a line along its top,
+        caption text and thin dividers. Unlike the Metro bar they do not take the title brush of the
+        window, so the strip stays quiet whatever window it is in.
+    -->
+    <Style x:Key="MahApps.Styles.StatusBarItem.Win10" TargetType="{x:Type StatusBarItem}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{x:Null}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Padding" Value="8 4" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type StatusBarItem}">
+                    <Border Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.SystemControlDisabledBaseMediumLow}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="MahApps.Styles.StatusBarItem.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.StatusBarItem.Win10}"
+           TargetType="{x:Type StatusBarItem}">
+        <Setter Property="Padding" Value="12 4" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextDisabled}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="MahApps.Styles.Separator.StatusBar.Win10" TargetType="{x:Type Separator}">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.SystemControlForegroundBaseLow}" />
+        <Setter Property="Margin" Value="0 6" />
+        <Setter Property="MinHeight" Value="1" />
+        <Setter Property="MinWidth" Value="1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Separator}">
+                    <Border Width="1"
+                            Background="{TemplateBinding Background}"
+                            SnapsToDevicePixels="True"
+                            UseLayoutRounding="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MahApps.Styles.Separator.StatusBar.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.Separator.StatusBar.Win10}"
+           TargetType="{x:Type Separator}">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.DividerStrokeDefault}" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.StatusBar.Win10" TargetType="{x:Type StatusBar}">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.SystemControlBackgroundChromeMediumLow}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.SystemControlForegroundBaseLow}" />
+        <Setter Property="BorderThickness" Value="0 1 0 0" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Caption.Win10}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.SystemControlForegroundBaseHigh}" />
+        <Setter Property="Padding" Value="4 0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type StatusBar}">
+                    <Border Name="Border"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            SnapsToDevicePixels="True">
+                        <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.SystemControlDisabledBaseMediumLow}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="MahApps.Styles.StatusBar.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.StatusBar.Win10}"
+           TargetType="{x:Type StatusBar}">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.LayerOnMicaBaseAltFillDefault}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.WinUI.DividerStrokeDefault}" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Caption.WinUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Caption.WinUI}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextSecondary}" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextDisabled}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
 </ResourceDictionary>

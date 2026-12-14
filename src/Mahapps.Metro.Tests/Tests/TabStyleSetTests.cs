@@ -457,6 +457,64 @@ namespace MahApps.Metro.Tests.Tests
                         "a tab was left without a button");
         }
 
+        [Test]
+        [Description("UWP has no tab strip, so the Windows 10 tabs take the headers of the Pivot: Segoe UI at 24 in SemiLight, the tab showing in the full text colour and the others dimmed.")]
+        public void TheWin10HeadersAreThoseOfThePivot()
+        {
+            var tabs = this.Show(ARowOfTabs("MahApps.Styles.TabControl.Win10"));
+
+            var showing = ((TabItem)tabs.Items[0]!).FindChild<ContentControlEx>("ContentSite");
+            var other = ((TabItem)tabs.Items[1]!).FindChild<ContentControlEx>("ContentSite");
+
+            Assert.That(showing, Is.Not.Null);
+            Assert.That(other, Is.Not.Null);
+            Assert.Multiple(() =>
+                {
+                    Assert.That(showing!.FontSize, Is.EqualTo(24d));
+                    Assert.That(showing.FontWeight, Is.EqualTo(FontWeight.FromOpenTypeWeight(350)));
+                    Assert.That(showing.FontFamily.Source, Is.EqualTo("Segoe UI"));
+                    Assert.That(showing.Foreground, Is.SameAs(tabs.FindResource("MahApps.Brushes.SystemControlHighlightAltBaseHigh")), "the tab showing");
+                    Assert.That(other!.Foreground, Is.SameAs(tabs.FindResource("MahApps.Brushes.SystemControlForegroundBaseMedium")), "the tabs that are not");
+                });
+        }
+
+        [Test]
+        [Description("A Pivot header is 48 high and has the selected pipe under it, two units of the accent, while the headers that are not showing have none.")]
+        public void TheWin10TabShowingHasThePipeOfThePivot()
+        {
+            var tabs = this.Show(ARowOfTabs("MahApps.Styles.TabControl.Win10"));
+
+            var showing = (TabItem)tabs.Items[0]!;
+            var pipe = showing.FindChild<Underline>("Underline");
+            var otherPipe = ((TabItem)tabs.Items[1]!).FindChild<Underline>("Underline");
+
+            Assert.That(pipe, Is.Not.Null);
+            Assert.That(otherPipe, Is.Not.Null);
+            Assert.Multiple(() =>
+                {
+                    Assert.That(showing.ActualHeight, Is.EqualTo(48d).Within(0.5d));
+                    Assert.That(pipe!.Visibility, Is.EqualTo(Visibility.Visible));
+                    Assert.That(pipe.LineThickness, Is.EqualTo(2d));
+                    Assert.That(pipe.BorderBrush, Is.SameAs(tabs.FindResource("MahApps.Brushes.SystemControlHighlightAltAccent")));
+                    Assert.That(otherPipe!.LineThickness, Is.EqualTo(0d));
+                });
+        }
+
+        [Test]
+        [Description("A disabled Pivot greys every header out alike, the one showing as well.")]
+        public void ADisabledWin10StripGreysEveryHeaderOut()
+        {
+            var tabs = ARowOfTabs("MahApps.Styles.TabControl.Win10");
+            tabs.IsEnabled = false;
+
+            this.Show(tabs);
+
+            var disabled = tabs.FindResource("MahApps.Brushes.SystemControlDisabledBaseMediumLow");
+
+            Assert.That(tabs.Items.OfType<TabItem>().Select(item => item.FindChild<ContentControlEx>("ContentSite")?.Foreground),
+                        Is.All.SameAs(disabled));
+        }
+
         [TestCase("MahApps.Styles.MetroTabControl.WinUI")]
         [TestCase("MahApps.Styles.MetroTabControl.WinUI.SelectorBar")]
         [Description("A tab that can be closed says so on itself rather than through TabControlHelper, so it hands its answer over, and the button of the WinUI tab is drawn from that.")]

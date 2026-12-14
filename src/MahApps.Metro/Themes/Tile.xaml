@@ -3,7 +3,7 @@
                     xmlns:mah="clr-namespace:MahApps.Metro.Controls"
                     xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters">
 
-    <Style TargetType="mah:Tile">
+    <Style x:Key="MahApps.Styles.Tile" TargetType="mah:Tile">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}" />
         <Setter Property="CountFontSize" Value="28" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.IdealForeground}" />
@@ -72,6 +72,118 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Width" Value="140" />
         <Setter Property="mah:ControlsHelper.MouseOverBorderBrush" Value="{x:Null}" />
+    </Style>
+
+    <Style BasedOn="{StaticResource MahApps.Styles.Tile}" TargetType="mah:Tile" />
+
+    <!--
+        The template of the two Windows tiles. The title is inset by the padding, as the name on a
+        start tile is, the corners come from ControlsHelper.CornerRadius, and the line under the
+        pointer is drawn inside the tile rather than over its edge.
+    -->
+    <ControlTemplate x:Key="MahApps.Templates.Tile.Windows" TargetType="mah:Tile">
+        <Grid>
+            <Border x:Name="PART_Border"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                <Grid Margin="{TemplateBinding Padding}">
+                    <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Orientation="Horizontal">
+                        <ContentPresenter RecognizesAccessKey="True" />
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="{TemplateBinding CountFontSize}"
+                                   Text="{TemplateBinding Count}" />
+                    </StackPanel>
+                    <AccessText HorizontalAlignment="{TemplateBinding HorizontalTitleAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalTitleAlignment}"
+                                FontSize="{TemplateBinding TitleFontSize}"
+                                Text="{TemplateBinding Title}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="Wrap" />
+                </Grid>
+            </Border>
+            <Border x:Name="PART_HoverBorder"
+                    BorderBrush="{TemplateBinding mah:ControlsHelper.MouseOverBorderBrush}"
+                    BorderThickness="2"
+                    CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                    Opacity="0"
+                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="PART_HoverBorder" Property="Opacity" Value="1" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--
+        The Windows 10 tile, the medium tile of its start menu: a square of 150 in the accent with the
+        name at the size of a caption in its lower left corner, eight units in. The pointer draws a
+        line round it and a press lets it sink a little.
+    -->
+    <Style x:Key="MahApps.Styles.Tile.Win10"
+           BasedOn="{StaticResource MahApps.Styles.Tile}"
+           TargetType="mah:Tile">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.Win10}" />
+        <Setter Property="Height" Value="150" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="Template" Value="{StaticResource MahApps.Templates.Tile.Windows}" />
+        <Setter Property="TitleFontSize" Value="{DynamicResource MahApps.Font.Size.Caption.Win10}" />
+        <Setter Property="Width" Value="150" />
+        <Setter Property="mah:ControlsHelper.MouseOverBorderBrush" Value="{DynamicResource MahApps.Brushes.SystemControlHighlightBaseMediumLow}" />
+        <Style.Triggers>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="0.97" ScaleY="0.97" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.SystemControlBackgroundBaseLow}" />
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.SystemControlDisabledBaseMediumLow}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--
+        The WinUI tile. Windows 11 has no tiles, so it is the card its settings and its gallery put a
+        thing to click on: the card fill with a line round it and the rounder corners of a surface.
+        The pointer and a press darken the fill the way a settings card does, and switched off it
+        says so with its colours rather than with a veil over it.
+    -->
+    <Style x:Key="MahApps.Styles.Tile.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.Tile.Win10}"
+           TargetType="mah:Tile">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.CardBackgroundFillDefault}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.WinUI.CardStrokeDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="TitleFontSize" Value="{DynamicResource MahApps.Font.Size.Control.Win10}" />
+        <Setter Property="mah:ControlsHelper.CornerRadius" Value="{DynamicResource MahApps.CornerRadius.WinUI.Overlay}" />
+        <Setter Property="mah:ControlsHelper.MouseOverBorderBrush" Value="{x:Null}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.ControlFillSecondary}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.ControlFillTertiary}" />
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextSecondary}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.ControlFillDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextDisabled}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
 </ResourceDictionary>

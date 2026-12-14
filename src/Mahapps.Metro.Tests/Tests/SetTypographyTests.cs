@@ -24,7 +24,7 @@ namespace MahApps.Metro.Tests.Tests
     /// smaller, as the 12 of the TabView header, that part has a size of its own through
     /// HeaderedControlHelper, so the control itself stays at 14.
     ///
-    /// A scroll viewer and the items of a list take their font from what they sit in, in the default
+    /// A scroll viewer and the items of a list, a tree or a status bar take their font from what they sit in, in the default
     /// set as in a Windows one: the list gives them the font of the set, and a FontSize set on a
     /// combo box, a menu or a tab control still reaches its items and whatever is in a scroll viewer.
     /// </summary>
@@ -49,7 +49,9 @@ namespace MahApps.Metro.Tests.Tests
             typeof(ListBoxItem),
             typeof(ListViewItem),
             typeof(MenuItem),
-            typeof(TabItem)
+            typeof(StatusBarItem),
+            typeof(TabItem),
+            typeof(TreeViewItem)
         };
 
         /// <summary>
@@ -57,6 +59,7 @@ namespace MahApps.Metro.Tests.Tests
         /// </summary>
         private static readonly Type[] Captions =
         {
+            typeof(StatusBar),
             typeof(ToolTip)
         };
 
