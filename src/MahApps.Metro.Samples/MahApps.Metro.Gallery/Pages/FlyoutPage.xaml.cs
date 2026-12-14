@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -15,8 +15,7 @@ namespace MahApps.Metro.Gallery.Pages
     /// </summary>
     public partial class FlyoutPage : UserControl
     {
-        private Flyout? side;
-        private Flyout? top;
+        private Flyout? flyout;
 
         public FlyoutPage()
         {
@@ -27,7 +26,7 @@ namespace MahApps.Metro.Gallery.Pages
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            if (this.side is not null)
+            if (this.flyout is not null)
             {
                 return;
             }
@@ -39,62 +38,44 @@ namespace MahApps.Metro.Gallery.Pages
                 return;
             }
 
-            this.side = this.TakeFlyout("SideFlyout");
-            this.top = this.TakeFlyout("TopFlyout");
+            var display = (XamlDisplay)this.FindResource("SideFlyout");
+            this.flyout = (Flyout)display.Content;
 
-            window.Flyouts.Items.Add(this.side);
-            window.Flyouts.Items.Add(this.top);
-
-            this.SideExample.Watch(this.side,
-                                   Flyout.IsOpenProperty,
-                                   Flyout.PositionProperty,
-                                   Flyout.HeaderProperty,
-                                   Flyout.ThemeProperty,
-                                   Flyout.IsPinnedProperty,
-                                   Flyout.IsModalProperty,
-                                   Flyout.CloseButtonVisibilityProperty,
-                                   Flyout.TitleVisibilityProperty);
-            this.SideExample.Watch("Layout", this.side, WidthProperty);
-
-            this.TopExample.Watch(this.top,
-                                  Flyout.IsOpenProperty,
-                                  Flyout.PositionProperty,
-                                  Flyout.HeaderProperty,
-                                  Flyout.ThemeProperty);
-            this.TopExample.Watch("Layout", this.top, HeightProperty);
-        }
-
-        /// <summary>
-        /// Takes the flyout out of the display that holds it, so that it can be a child of the
-        /// window instead. The display has done its job by then: the build has written the markup
-        /// down and the card looks it up by its key.
-        /// </summary>
-        private Flyout TakeFlyout(string key)
-        {
-            var display = (XamlDisplay)this.FindResource(key);
-            var flyout = (Flyout)display.Content;
-
+            // the display has done its job by then: the build has written the markup down and
+            // the card looks it up by its key, so the flyout can be a child of the window instead
             display.Content = null;
+            window.Flyouts.Items.Add(this.flyout);
 
-            // the window it goes into wears the set of the gallery, and the flyout is a sample
-            DefaultStyleSet.Apply(flyout);
-
-            return flyout;
+            this.FlyoutExample.Watch(this.flyout,
+                                     Flyout.IsOpenProperty,
+                                     Flyout.HeaderProperty,
+                                     Flyout.PositionProperty,
+                                     Flyout.ThemeProperty,
+                                     Flyout.IsPinnedProperty,
+                                     Flyout.IsModalProperty,
+                                     Flyout.IsAutoCloseEnabledProperty,
+                                     Flyout.AutoCloseIntervalProperty);
+            this.FlyoutExample.Watch("Close button",
+                                     this.flyout,
+                                     Flyout.CloseButtonVisibilityProperty,
+                                     Flyout.CloseButtonIsCancelProperty,
+                                     Flyout.ExternalCloseButtonProperty,
+                                     Flyout.TitleVisibilityProperty);
+            this.FlyoutExample.Watch("Animation",
+                                     this.flyout,
+                                     Flyout.AreAnimationsEnabledProperty,
+                                     Flyout.AnimateOpacityProperty,
+                                     Flyout.AnimateOnPositionChangeProperty);
+            this.FlyoutExample.Watch("Layout", this.flyout, WidthProperty, HeightProperty);
         }
 
-        private void OnShowSide(object sender, RoutedEventArgs e)
+        private void OnShow(object sender, RoutedEventArgs e)
         {
-            if (this.side is not null)
+            if (this.flyout is not null)
             {
-                this.side.SetCurrentValue(Flyout.IsOpenProperty, true);
-            }
-        }
-
-        private void OnShowTop(object sender, RoutedEventArgs e)
-        {
-            if (this.top is not null)
-            {
-                this.top.SetCurrentValue(Flyout.IsOpenProperty, true);
+                // the window it hangs in wears the set of the gallery, and the flyout is a sample
+                StyleSets.Apply(this.flyout, this.FlyoutExample.StyleSet);
+                this.flyout.SetCurrentValue(Flyout.IsOpenProperty, true);
             }
         }
     }

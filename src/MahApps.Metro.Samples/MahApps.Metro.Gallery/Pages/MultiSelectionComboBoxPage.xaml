@@ -14,19 +14,23 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="PickExample"
-                                     Description="A combo box that keeps more than one answer. What is picked is shown in front as a row of nuggets rather than as one line of text, the drop down marks what is already in, and SelectionMode decides how much can be. OrderSelectedItemsBy says whether the nuggets stand in the order they were picked or in the order the list has them. The names come from the code behind. The control itself is new, 2.4.11 does not have it at all, and it arrives with the next release."
+                                     Description="A combo box that keeps more than one answer. What is picked is shown in front as a row of nuggets rather than as one line of text, the drop down marks what is already in, and SelectionMode decides how much can be. OrderSelectedItemsBy says whether the nuggets stand in the order they were picked or in the order the list has them. Made editable, it shows the picks as one string with the separator between them and reads that string back: the comparer decides which item a fragment means, and the delay says how long to wait before looking. Type a name that is in the list and it is picked, type something that is not and the text counts as the reader's own, HasCustomText goes true and the drop down covers itself with an overlay rather than losing what was typed. The button on the overlay puts the text back to what the picks say. The names come from the code behind. The control itself is new, 2.4.11 does not have it at all, and it arrives with the next release."
                                      Header="More than one at a time">
                 <smtx:XamlDisplay UniqueKey="MultiSelectionComboBox.Pick">
                     <mah:MultiSelectionComboBox x:Name="Picked"
                                                 Width="320"
                                                 HorizontalAlignment="Left"
+                                                EditableTextStringComparision="CurrentCultureIgnoreCase"
                                                 ItemsSource="{Binding Names}"
-                                                SelectionMode="Multiple" />
+                                                ObjectToStringComparer="{mah:DefaultObjectToStringComparer}"
+                                                SelectItemsFromTextInputDelay="500"
+                                                SelectionMode="Multiple"
+                                                Separator=", " />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="StyleExample"
-                                     Description="Two styles for the control itself, and the difference is what happens when the nuggets outgrow the line. The upper one is the default and wraps them, so the control grows downwards. The lower one is MahApps.Styles.MultiSelectionComboBox.Horizontal and keeps them in one line with a scroll bar under them, so the control keeps its height and the row scrolls."
+                                     Description="Two styles for the control itself, and the difference is what happens when the nuggets outgrow the line. The upper one is the default and wraps them, so the control grows downwards. The lower one is MahApps.Styles.MultiSelectionComboBox.Horizontal and keeps them in one line with a scroll bar under them, so the control keeps its height and the row scrolls. Each set hands its own version over under that key."
                                      Header="Wrapped or in one line">
                 <smtx:XamlDisplay UniqueKey="MultiSelectionComboBox.Styles">
                     <StackPanel HorizontalAlignment="Left">
@@ -39,77 +43,34 @@
                                                     Margin="0 12 0 0"
                                                     ItemsSource="{Binding Names}"
                                                     SelectionMode="Multiple"
-                                                    Style="{StaticResource MahApps.Styles.MultiSelectionComboBox.Horizontal}" />
+                                                    Style="{DynamicResource MahApps.Styles.MultiSelectionComboBox.Horizontal}" />
                     </StackPanel>
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="TickExample"
-                                     Description="The items in the drop down take a style of their own. The default one looks like the items of an ordinary combo box and marks what is selected with the accent; MahApps.Styles.MultiSelectionComboBoxItem.CheckBox puts a tick box in front of each one instead, which says more plainly that this is a list one picks several from. Open the drop down with the option below to see it."
+                                     Description="The items in the drop down take a style of their own. The default one looks like the items of an ordinary combo box and marks what is selected with the accent; MahApps.Styles.MultiSelectionComboBoxItem.CheckBox puts a tick box in front of each one instead, which says more plainly that this is a list one picks several from. Open the drop down with the option below to see it. Each set hands its own version over under that key."
                                      Header="Tick boxes in the list">
                 <smtx:XamlDisplay UniqueKey="MultiSelectionComboBox.Ticks">
                     <mah:MultiSelectionComboBox x:Name="Ticks"
                                                 Width="320"
                                                 HorizontalAlignment="Left"
-                                                ItemContainerStyle="{StaticResource MahApps.Styles.MultiSelectionComboBoxItem.CheckBox}"
+                                                ItemContainerStyle="{DynamicResource MahApps.Styles.MultiSelectionComboBoxItem.CheckBox}"
                                                 ItemsSource="{Binding Names}"
                                                 SelectionMode="Multiple" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="RemoveExample"
-                                     Description="And the nuggets in front take one too. MahApps.Styles.MultiSelectionComboBoxSelectedItem.Removable puts a cross on each of them, so a pick can be taken back without opening the drop down again. Both of these only apply while the control is not editable, because an editable one shows text rather than nuggets."
+                                     Description="And the nuggets in front take one too. MahApps.Styles.MultiSelectionComboBoxSelectedItem.Removable puts a cross on each of them, so a pick can be taken back without opening the drop down again. Both of these only apply while the control is not editable, because an editable one shows text rather than nuggets. Each set hands its own version over under that key."
                                      Header="A cross on every pick">
                 <smtx:XamlDisplay UniqueKey="MultiSelectionComboBox.Remove">
                     <mah:MultiSelectionComboBox x:Name="Removable"
                                                 Width="320"
                                                 HorizontalAlignment="Left"
                                                 ItemsSource="{Binding Names}"
-                                                SelectedItemContainerStyle="{StaticResource MahApps.Styles.MultiSelectionComboBoxSelectedItem.Removable}"
+                                                SelectedItemContainerStyle="{DynamicResource MahApps.Styles.MultiSelectionComboBoxSelectedItem.Removable}"
                                                 SelectionMode="Multiple" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="TypeExample"
-                                     Description="An editable one shows the picks as one string with the separator between them, and it reads that string back: the comparer decides which item a fragment means, and the delay says how long to wait before looking. Type a name that is in the list and it is picked, type something that is not and the text counts as the reader's own, HasCustomText goes true and the drop down covers itself with an overlay rather than losing what was typed. The button on the overlay puts the text back to what the picks say."
-                                     Header="Typing instead of picking">
-                <smtx:XamlDisplay UniqueKey="MultiSelectionComboBox.Type">
-                    <mah:MultiSelectionComboBox x:Name="Typed"
-                                                Width="320"
-                                                HorizontalAlignment="Left"
-                                                EditableTextStringComparision="CurrentCultureIgnoreCase"
-                                                IsEditable="True"
-                                                ItemsSource="{Binding Names}"
-                                                ObjectToStringComparer="{mah:DefaultObjectToStringComparer}"
-                                                SelectItemsFromTextInputDelay="500"
-                                                SelectionMode="Multiple"
-                                                Separator=", " />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The box in the Windows 10 look, which is the combo box of that set holding more than one answer: the same fill, the same two units of frame, the same padding and the same chevron, and a frame that turns into the accent once the caret is in. The list comes up with the rows that set draws."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="MultiSelectionComboBox.Win10">
-                    <mah:MultiSelectionComboBox x:Name="Win10"
-                                                Width="320"
-                                                HorizontalAlignment="Left"
-                                                ItemsSource="{Binding Names}"
-                                                SelectionMode="Multiple"
-                                                Style="{DynamicResource MahApps.Styles.MultiSelectionComboBox.Win10}" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="And the WinUI one: rounded corners and a border a touch stronger along its bottom edge, which turns into the accent there while the caret is in. That edge is a border of its own, two units thick either way, so the box stays as tall as it was and nothing under it moves. The list is rounded a little more, the way a flyout is."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="MultiSelectionComboBox.WinUI">
-                    <mah:MultiSelectionComboBox x:Name="WinUI"
-                                                Width="320"
-                                                HorizontalAlignment="Left"
-                                                ItemsSource="{Binding Names}"
-                                                SelectionMode="Multiple"
-                                                Style="{DynamicResource MahApps.Styles.MultiSelectionComboBox.WinUI}" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

@@ -47,6 +47,12 @@
   </a>
 </div>
 
+<div align="center">
+
+<img alt="The MahApps.Metro Gallery" src="./docs/gallery.png">
+
+</div>
+
 ## What it is
 
 MahApps.Metro is a UI toolkit for WPF. It takes the standard WPF controls, the ones you already use, gives them a clean and modern look, and adds the pieces WPF never shipped: a proper window chrome, a theming engine, dialogs that do not block, and a set of navigation controls.
@@ -215,25 +221,3 @@ There is no sponsoring program any more. If you still want to support the projec
 ### :pray: All OpenCollective Backers (archived) :heart:
 
 [![Backers](https://opencollective.com/mahappsmetro/backers.svg?button=false)](https://opencollective.com/mahappsmetro#section-contributors)
-
-## Screenshots
-
-<div align="center">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h26_59.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h27_24.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h27_45.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h27_55.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h28_34.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h28_56.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h30_24.png">
-
-<img alt="screenshot18" src="./docs/mahapps_v1.6.0.gif">
-
-</div>

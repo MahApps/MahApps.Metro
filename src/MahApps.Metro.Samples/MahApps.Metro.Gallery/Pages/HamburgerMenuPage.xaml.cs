@@ -26,13 +26,35 @@ namespace MahApps.Metro.Gallery.Pages
                                    HamburgerMenu.DisplayModeProperty,
                                    HamburgerMenu.PanePlacementProperty,
                                    HamburgerMenu.IsPaneOpenProperty,
+                                   HamburgerMenu.SelectedIndexProperty,
+                                   HamburgerMenu.ShowSelectionIndicatorProperty,
+                                   IsEnabledProperty);
+            this.MenuExample.Watch("Pane",
+                                   this.Menu,
                                    HamburgerMenu.OpenPaneLengthProperty,
                                    HamburgerMenu.CompactPaneLengthProperty,
-                                   HamburgerMenu.HamburgerVisibilityProperty,
-                                   HamburgerMenu.ShowSelectionIndicatorProperty,
                                    HamburgerMenu.CanResizeOpenPaneProperty,
+                                   HamburgerMenu.MinimumOpenPaneLengthProperty,
+                                   HamburgerMenu.MaximumOpenPaneLengthProperty,
+                                   HamburgerMenu.PaneBackgroundProperty,
+                                   HamburgerMenu.PaneForegroundProperty,
+                                   HamburgerMenu.PaneMarginProperty,
+                                   HamburgerMenu.PaneHeaderMarginProperty);
+            this.MenuExample.Watch("Hamburger",
+                                   this.Menu,
+                                   HamburgerMenu.HamburgerVisibilityProperty,
+                                   HamburgerMenu.HamburgerWidthProperty,
+                                   HamburgerMenu.HamburgerHeightProperty,
+                                   HamburgerMenu.HamburgerMarginProperty);
+            this.MenuExample.Watch("Scrolling",
+                                   this.Menu,
                                    HamburgerMenu.VerticalScrollBarVisibilityProperty,
-                                   HamburgerMenu.OptionsVisibilityProperty);
+                                   HamburgerMenu.VerticalScrollBarOnLeftSideProperty,
+                                   HamburgerMenu.OptionsVerticalScrollBarVisibilityProperty);
+            this.MenuExample.Watch("Options",
+                                   this.Menu,
+                                   HamburgerMenu.OptionsVisibilityProperty,
+                                   HamburgerMenu.SelectedOptionsIndexProperty);
             this.MenuExample.Watch("Layout", this.Menu, WidthProperty, HeightProperty);
 
             this.SpeakIn("en");

@@ -96,13 +96,16 @@
                             The Grid around the two is what a closed pane leaves of the menu. The
                             pane keeps its open length and is clipped to the compact strip, so a
                             line or a bar at the edge of the items is cut away along with them. The
-                            trigger below gives the Grid the width of the strip instead, and what
-                            the pointer brings in stands where what it takes away stood.
+                            menu gives the Grid the width of the strip instead, through the list it
+                            hands CompactStripWidth to, and what the pointer brings in stands where
+                            what it takes away stood.
                         -->
                         <Grid x:Name="ScrollArea"
                               Grid.Row="0"
                               Grid.Column="0"
-                              Grid.ColumnSpan="2">
+                              Grid.ColumnSpan="2"
+                              Width="{TemplateBinding mah:HamburgerMenuListBox.CompactStripWidth}"
+                              HorizontalAlignment="Left">
                             <Track x:Name="PanningIndicator"
                                    Width="{DynamicResource MahApps.Sizes.ScrollBar.PanningIndicator}"
                                    Margin="{DynamicResource MahApps.Thickness.ScrollBar.PanningIndicator}"
@@ -153,15 +156,10 @@
                             <Setter TargetName="leftColumn" Property="Width" Value="Auto" />
                             <Setter TargetName="rightColumn" Property="Width" Value="*" />
                         </Trigger>
-                        <!--  a closed pane is a strip of icons as wide as the compact length, and the line and the bar belong at the edge of that rather than at the edge of the items behind it  -->
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:SplitView}}, Path=IsPaneOpen}" Value="False" />
-                                <Condition Binding="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:SplitView}}, Path=PanePlacement}" Value="Left" />
-                            </MultiDataTrigger.Conditions>
-                            <Setter TargetName="ScrollArea" Property="HorizontalAlignment" Value="Left" />
-                            <Setter TargetName="ScrollArea" Property="Width" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:SplitView}}, Path=CompactPaneLength}" />
-                        </MultiDataTrigger>
+                        <!--  a closed pane is a strip of icons, and the line and the bar belong at the edge of that rather than at the edge of the items behind it; the strip has no width while the whole of the list is to be seen  -->
+                        <Trigger Property="mah:HamburgerMenuListBox.CompactStripWidth" Value="NaN">
+                            <Setter TargetName="ScrollArea" Property="HorizontalAlignment" Value="Stretch" />
+                        </Trigger>
                         <!--  a ScrollBar told to be Visible stays where the reader can see it, rather than waiting for the pointer, and there is nothing left for the indicator to say  -->
                         <Trigger Property="VerticalScrollBarVisibility" Value="Visible">
                             <Setter TargetName="PART_VerticalScrollBar" Property="Opacity" Value="1" />
@@ -467,6 +465,7 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
                         <ScrollViewer Padding="{TemplateBinding Padding}"
+                                      mah:HamburgerMenuListBox.CompactStripWidth="{TemplateBinding mah:HamburgerMenuListBox.CompactStripWidth}"
                                       mah:ScrollViewerHelper.VerticalScrollBarOnLeftSide="{TemplateBinding mah:ScrollViewerHelper.VerticalScrollBarOnLeftSide}"
                                       CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}"
                                       Focusable="False"
@@ -605,6 +604,15 @@
                 <Setter TargetName="HamburgerButton" Property="HorizontalAlignment" Value="Right" />
                 <Setter TargetName="HamburgerButtonSpace" Property="DockPanel.Dock" Value="Right" />
             </Trigger>
+            <!--  a closed pane at the left is a strip of icons, and the lists are told how wide it is  -->
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsPaneOpen" Value="False" />
+                    <Condition Property="PanePlacement" Value="Left" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonsListView" Property="mah:HamburgerMenuListBox.CompactStripWidth" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CompactPaneLength}" />
+                <Setter TargetName="OptionsListView" Property="mah:HamburgerMenuListBox.CompactStripWidth" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CompactPaneLength}" />
+            </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -666,11 +674,17 @@
         the tile running on past the edge and its far corners cut away. While the pane is closed the
         tile is therefore only as wide as the strip, on whichever side of the pane the strip shows.
     -->
+    <!--
+        How high an item of the WinUI menu is, as a key Styles/WinUI/Compact.xaml can hand another
+        value over for.
+    -->
+    <system:Double x:Key="MahApps.Sizes.HamburgerMenu.ItemHeight.WinUI">40</system:Double>
+
     <Style x:Key="MahApps.Styles.ListBoxItem.HamburgerMenuItem.WinUI"
            BasedOn="{StaticResource MahApps.Styles.ListBoxItem.HamburgerMenuItem}"
            TargetType="{x:Type ListBoxItem}">
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.HamburgerMenu.WinUI.ItemForeground}" />
-        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="MinHeight" Value="{DynamicResource MahApps.Sizes.HamburgerMenu.ItemHeight.WinUI}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -1016,6 +1030,15 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ContentBorder" Property="BorderThickness" Value="0 1 0 0" />
                 <Setter TargetName="ContentBorder" Property="CornerRadius" Value="0" />
+            </MultiTrigger>
+            <!--  a closed pane at the left is a strip of icons, and the lists are told how wide it is  -->
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsPaneOpen" Value="False" />
+                    <Condition Property="PanePlacement" Value="Left" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonsListView" Property="mah:HamburgerMenuListBox.CompactStripWidth" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CompactPaneLength}" />
+                <Setter TargetName="OptionsListView" Property="mah:HamburgerMenuListBox.CompactStripWidth" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CompactPaneLength}" />
             </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

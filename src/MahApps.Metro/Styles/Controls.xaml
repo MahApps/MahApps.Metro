@@ -56,6 +56,10 @@
     <Style BasedOn="{StaticResource MahApps.Styles.DataGrid}" TargetType="DataGrid" />
     <Style BasedOn="{StaticResource MahApps.Styles.StatusBar}" TargetType="StatusBar" />
     <Style BasedOn="{StaticResource MahApps.Styles.StatusBarItem}" TargetType="StatusBarItem" />
+    <!--  a status bar hands its separators a reference to this key, which beats an implicit style  -->
+    <Style x:Key="{x:Static StatusBar.SeparatorStyleKey}"
+           BasedOn="{StaticResource MahApps.Styles.Separator.StatusBar}"
+           TargetType="{x:Type Separator}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ScrollViewer}" TargetType="ScrollViewer" />
     <Style BasedOn="{StaticResource MahApps.Styles.GridSplitter}" TargetType="GridSplitter" />
     <Style BasedOn="{StaticResource MahApps.Styles.ToolBar}" TargetType="ToolBar" />

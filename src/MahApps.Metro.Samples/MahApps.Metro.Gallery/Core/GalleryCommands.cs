@@ -22,6 +22,13 @@ namespace MahApps.Metro.Gallery.Core
             parameter => !string.IsNullOrWhiteSpace(parameter?.ToString()));
 
         /// <summary>
+        /// Shows a page of the gallery, for a link on one page that leads to another.
+        /// </summary>
+        public static ICommand ShowPage { get; } = new RelayCommand(
+            parameter => (Application.Current.MainWindow as MainWindow)?.Navigate((GalleryPage)parameter!),
+            parameter => parameter is GalleryPage);
+
+        /// <summary>
         /// Puts text on the clipboard, which for the XAML of a sample is the point of showing it.
         /// </summary>
         public static ICommand CopyText { get; } = new RelayCommand(

@@ -1370,4 +1370,25 @@
         <Setter Property="mah:GroupItemHelper.GroupContainerStyleWithCheckBox" Value="{StaticResource MahApps.Styles.GroupItem.ListView.WinUI.WithCheckBox}" />
     </Style>
 
+    <!--  the lists of the two Windows sets that recycle their rows, the way the Virtualized one does it for the default look  -->
+    <Style x:Key="MahApps.Styles.ListView.Virtualized.Win10"
+           BasedOn="{StaticResource MahApps.Styles.ListView.Win10}"
+           TargetType="{x:Type ListView}">
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizingWhenGrouping" Value="True" />
+        <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.ListView.Virtualized.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.ListView.WinUI}"
+           TargetType="{x:Type ListView}">
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizingWhenGrouping" Value="True" />
+        <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling" />
+    </Style>
+
 </ResourceDictionary>

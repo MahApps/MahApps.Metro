@@ -44,20 +44,6 @@ namespace MahApps.Metro.Gallery.Pages
                                       TextBoxHelper.ButtonsAlignmentProperty,
                                       ControlsHelper.CornerRadiusProperty);
 
-            this.Win10Example.Watch(this.Win10, TextBox.TextProperty, IsEnabledProperty);
-            this.Win10Example.Watch("Attached",
-                                    this.Win10,
-                                    TextBoxHelper.WatermarkProperty,
-                                    TextBoxHelper.UseFloatingWatermarkProperty,
-                                    TextBoxHelper.ClearTextButtonProperty);
-
-            this.WinUIExample.Watch(this.WinUI, TextBox.TextProperty, IsEnabledProperty);
-            this.WinUIExample.Watch("Attached",
-                                    this.WinUI,
-                                    TextBoxHelper.WatermarkProperty,
-                                    TextBoxHelper.UseFloatingWatermarkProperty,
-                                    TextBoxHelper.ClearTextButtonProperty);
-
             this.RichExample.Watch(this.Rich, IsEnabledProperty, PaddingProperty);
             this.RichExample.Watch("Attached",
                                    this.Rich,
@@ -65,20 +51,6 @@ namespace MahApps.Metro.Gallery.Pages
                                    TextBoxHelper.ClearTextButtonProperty,
                                    TextBoxHelper.ButtonsAlignmentProperty,
                                    ControlsHelper.CornerRadiusProperty);
-
-            this.RichWin10Example.Watch(this.RichWin10, IsEnabledProperty, PaddingProperty);
-            this.RichWin10Example.Watch("Attached",
-                                        this.RichWin10,
-                                        TextBoxHelper.WatermarkProperty,
-                                        TextBoxHelper.ClearTextButtonProperty,
-                                        ControlsHelper.CornerRadiusProperty);
-
-            this.RichWinUIExample.Watch(this.RichWinUI, IsEnabledProperty, PaddingProperty);
-            this.RichWinUIExample.Watch("Attached",
-                                        this.RichWinUI,
-                                        TextBoxHelper.WatermarkProperty,
-                                        TextBoxHelper.ClearTextButtonProperty,
-                                        ControlsHelper.CornerRadiusProperty);
         }
     }
 }

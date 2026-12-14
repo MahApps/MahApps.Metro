@@ -43,7 +43,8 @@ namespace MahApps.Metro.Gallery
         /// </summary>
         private void BuildNavigation()
         {
-            var categories = new HamburgerMenuItemCollection();
+            // the start page stands above the categories, as a row of its own
+            var categories = new HamburgerMenuItemCollection { ItemFor(GalleryPages.Home) };
             var category = default(GalleryCategoryItem);
 
             foreach (var page in GalleryPages.All)
@@ -64,7 +65,7 @@ namespace MahApps.Metro.Gallery
             this.Menu.ItemsSource = categories;
             this.Menu.OptionsItemsSource = new HamburgerMenuItemCollection { ItemFor(Settings) };
 
-            this.Navigate(GalleryPages.All[0]);
+            this.Navigate(GalleryPages.Home);
         }
 
         /// <summary>
@@ -195,13 +196,22 @@ namespace MahApps.Metro.Gallery
 
             if (!ReferenceEquals(this.Menu, keep))
             {
+                this.Menu.SelectedIndex = -1;
                 this.Menu.SelectedOptionsIndex = -1;
             }
         }
 
-        private void Navigate(GalleryPage page)
+        /// <summary>
+        /// Shows the given page and lights up the row it belongs to, wherever in the pane that is.
+        /// The search uses this, and so does a page that leads on to another one.
+        /// </summary>
+        internal void Navigate(GalleryPage page)
         {
             this.Menu.Content = page;
+
+            // the start page is the one row of the pane itself that is a page rather than a category
+            this.Menu.SelectedIndex = ReferenceEquals(page, GalleryPages.Home) ? 0 : -1;
+            this.Menu.SelectedOptionsIndex = -1;
 
             foreach (var list in this.subMenus)
             {
@@ -229,6 +239,18 @@ namespace MahApps.Metro.Gallery
             if (args.InvokedItem is HamburgerMenuItem { Tag: GalleryPage page })
             {
                 this.ClearSelection(this.Menu);
+
+                // the start page sits in the list above and the settings in the one at the foot, and
+                // whichever of the two was picked takes the light off the other
+                if (args.IsItemOptions)
+                {
+                    this.Menu.SelectedIndex = -1;
+                }
+                else
+                {
+                    this.Menu.SelectedOptionsIndex = -1;
+                }
+
                 this.Menu.Content = page;
             }
         }

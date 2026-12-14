@@ -7,6 +7,12 @@
 
     <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 
+    <!--
+        How far the text of the WinUI box sits from the frame, as a key Styles/WinUI/Compact.xaml
+        can hand another value over for. The height is the one of the combo box.
+    -->
+    <Thickness x:Key="MahApps.Thickness.MultiSelectionComboBox.Padding.WinUI">10,4,6,3</Thickness>
+
     <!--#region DataTemplates-->
 
     <DataTemplate x:Key="MahApps.DataTemplates.MultiSelectionComboBox.DisabledPopupOverlay">
@@ -991,6 +997,8 @@
         <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ComboBox.WinUI.Foreground}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource MahApps.Styles.MultiSelectionComboBoxItem.WinUI}" />
+        <Setter Property="MinHeight" Value="{DynamicResource MahApps.Sizes.ComboBox.MinHeight.WinUI}" />
+        <Setter Property="Padding" Value="{DynamicResource MahApps.Thickness.MultiSelectionComboBox.Padding.WinUI}" />
         <Setter Property="SelectedItemContainerStyle" Value="{StaticResource MahApps.Styles.MultiSelectionComboBoxSelectedItem.WinUI}" />
         <Setter Property="mah:ComboBoxHelper.DropDownBackground" Value="{DynamicResource MahApps.Brushes.ComboBox.WinUI.DropDownBackground}" />
         <Setter Property="mah:ComboBoxHelper.DropDownBorderBrush" Value="{DynamicResource MahApps.Brushes.ComboBox.WinUI.DropDownBorderBrush}" />
@@ -1031,6 +1039,35 @@
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ComboBox.WinUI.ForegroundDisabled}" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <!--  the boxes of the two Windows sets that keep their picks in one line, the way the Horizontal one does it for the default look  -->
+    <Style x:Key="MahApps.Styles.MultiSelectionComboBox.Horizontal.Win10"
+           BasedOn="{StaticResource MahApps.Styles.MultiSelectionComboBox.Win10}"
+           TargetType="mah:MultiSelectionComboBox">
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="SelectedItemsPanelTemplate">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Margin="0 -2" Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="mah:ScrollViewerHelper.IsHorizontalScrollWheelEnabled" Value="True" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.MultiSelectionComboBox.Horizontal.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.MultiSelectionComboBox.WinUI}"
+           TargetType="mah:MultiSelectionComboBox">
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="SelectedItemsPanelTemplate">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Margin="0 -2" Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="mah:ScrollViewerHelper.IsHorizontalScrollWheelEnabled" Value="True" />
     </Style>
 
 </ResourceDictionary>

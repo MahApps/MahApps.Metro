@@ -12,12 +12,6 @@ namespace MahApps.Metro.Gallery.Pages
     /// <summary>
     /// Interaction logic for TabControlPage.xaml
     /// </summary>
-    /// <remarks>
-    /// A card holds the same tabs three times over, once per set the library draws. Only the first
-    /// of the three is watched; the other two read those properties off it, so one option moves all
-    /// three. The four brushes of TabControlHelper are the exception: each set picks its own and a
-    /// card is there to show which, so those stay with the control they are turned on.
-    /// </remarks>
     public partial class TabControlPage : UserControl
     {
         public TabControlPage()
@@ -41,6 +35,9 @@ namespace MahApps.Metro.Gallery.Pages
             this.SingleRowExample.Watch(this.SingleRow, Selector.SelectedIndexProperty, TabControl.TabStripPlacementProperty);
             this.SingleRowExample.WatchTheTabControlHelper(this.SingleRow);
             this.SingleRowExample.Watch("Layout", this.SingleRow, WidthProperty, HeightProperty);
+
+            this.SelectorBarExample.Watch(this.SelectorBar, Selector.SelectedIndexProperty, TabControl.TabStripPlacementProperty);
+            this.SelectorBarExample.WatchTheTabControlHelper(this.SelectorBar);
 
             this.StudioExample.Watch(this.Studio, Selector.SelectedIndexProperty, TabControl.TabStripPlacementProperty);
             // the close button is on because the item style says so, and a style setter beats the

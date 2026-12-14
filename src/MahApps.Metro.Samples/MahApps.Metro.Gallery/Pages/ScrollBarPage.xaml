@@ -13,7 +13,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="ViewerExample"
-                                     Description="Anything larger than the space it sits in gets a bar, and the MahApps one is two arrows and a thumb over whatever is behind them. Nothing paints a groove, which is also why setting Background on a ScrollBar does nothing: the track is the two repeat buttons either side of the thumb, and they are transparent. The gallery wears the WinUI bar everywhere, so this example pins the default style and the one below it to show what a plain Controls.xaml draws."
+                                     Description="Anything larger than the space it sits in gets a bar, in the look of the chosen set. The Metro one is two arrows and a thumb over whatever is behind them. Nothing paints a groove, which is also why setting Background on a ScrollBar does nothing: the track is the two repeat buttons either side of the thumb, and they are transparent. The Windows 10 bar is the one a UWP app draws: while the pointer is elsewhere it is a two unit line with two units of air at the edge, and once the pointer arrives it waits four tenths of a second and then opens in a tenth into sixteen units, a filled track, a square thumb across the whole width and a chevron at either end. The WinUI bar is a two unit line three units from the edge that grows inwards under the pointer into a six unit thumb on a rounded panel of twelve. Its scroll viewer lays the bar over the content instead of beside it, which is what the guidance asks for and the reason the bar costs no room while nobody is pointing at it. The numbers and timings of both are the ones in Microsoft&apos;s own theme resources."
                                      Header="More than fits">
                 <smtx:XamlDisplay UniqueKey="ScrollBar.Viewer">
                     <ScrollViewer x:Name="Viewer"
@@ -21,11 +21,7 @@
                                   Height="140"
                                   HorizontalAlignment="Left"
                                   HorizontalScrollBarVisibility="Auto"
-                                  Style="{DynamicResource MahApps.Styles.ScrollViewer}"
                                   VerticalScrollBarVisibility="Auto">
-                        <ScrollViewer.Resources>
-                            <Style BasedOn="{StaticResource MahApps.Styles.ScrollBar}" TargetType="{x:Type ScrollBar}" />
-                        </ScrollViewer.Resources>
                         <Border Width="460"
                                 Height="240"
                                 Background="{DynamicResource MahApps.Brushes.Gray9}">
@@ -39,7 +35,7 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="BarExample"
-                                     Description="The bar on its own, which is where the missing track shows. Turning it off is worth a look too: the whole bar goes to half opacity and the thumb to none at all, so a disabled scrollbar is two faint arrows with a gap between them."
+                                     Description="The bar on its own, in the look of the chosen set, which is where the missing Metro track shows. Turning it off is worth a look too: the Metro bar goes to half opacity and the thumb to none at all, so a disabled scrollbar is two faint arrows with a gap between them."
                                      Header="The bar on its own">
                 <smtx:XamlDisplay UniqueKey="ScrollBar.Bar">
                     <ScrollBar x:Name="Bar"
@@ -48,14 +44,13 @@
                                Maximum="100"
                                Minimum="0"
                                Orientation="Horizontal"
-                               Style="{DynamicResource MahApps.Styles.ScrollBar}"
                                ViewportSize="20"
                                Value="42" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="SizeExample"
-                                     Description="Four resources decide how thick a bar is, twelve units by default, two for the bar itself and two for the arrow buttons, and a change needs all four. Override the first pair alone and the bar gets wider while the arrows stay small in the middle of it."
+                                     Description="Four resources decide how thick a bar is, twelve units by default, two for the bar itself and two for the arrow buttons, and a change needs all four. Override the first pair alone and the bar gets wider while the arrows stay small in the middle of it. Only the Metro bar reads them, so this one stays the Metro bar whichever set is chosen above."
                                      Header="How thick it is">
                 <smtx:XamlDisplay UniqueKey="ScrollBar.Size">
                     <ScrollViewer xmlns:system="clr-namespace:System;assembly=mscorlib"
@@ -85,60 +80,8 @@
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The Windows 10 bar is the one a UWP app draws, and it has two states like the WinUI one below. While the pointer is elsewhere it is a two unit line with two units of air at the edge. Once the pointer arrives it waits four tenths of a second and then opens in a tenth into sixteen units: a filled track, a square thumb across the whole width and a chevron at either end. Leaving it snaps back. The numbers and the timings are the ones in the system XAML of the Windows SDK, and the two chevrons keep their place the whole time, so the track never changes length."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="ScrollBar.Win10">
-                    <ScrollViewer x:Name="Win10"
-                                  Width="300"
-                                  Height="140"
-                                  HorizontalAlignment="Left"
-                                  HorizontalScrollBarVisibility="Auto"
-                                  Style="{DynamicResource MahApps.Styles.ScrollViewer.Win10}"
-                                  VerticalScrollBarVisibility="Auto">
-                        <ScrollViewer.Resources>
-                            <Style BasedOn="{StaticResource MahApps.Styles.ScrollBar.Win10}" TargetType="{x:Type ScrollBar}" />
-                        </ScrollViewer.Resources>
-                        <Border Width="460"
-                                Height="240"
-                                Background="{DynamicResource MahApps.Brushes.Gray9}">
-                            <TextBlock Margin="8"
-                                       HorizontalAlignment="Left"
-                                       VerticalAlignment="Top"
-                                       Text="460 by 240 under the Windows 10 bar" />
-                        </Border>
-                    </ScrollViewer>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="The WinUI bar is two things rather than one state. With the pointer elsewhere it is a two unit line that keeps three units from the edge of the content, and under the pointer it grows inwards into a six unit thumb on a rounded panel of twelve with a chevron at each end. The numbers are the ones in WinUI&apos;s own theme resources. MahApps.Styles.ScrollViewer.WinUI lays it over the content instead of beside it, which is what the guidance asks for and the reason the bar costs no room while nobody is pointing at it. This is the bar the rest of the gallery uses."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="ScrollBar.WinUI">
-                    <ScrollViewer x:Name="WinUI"
-                                  Width="300"
-                                  Height="140"
-                                  HorizontalAlignment="Left"
-                                  HorizontalScrollBarVisibility="Auto"
-                                  Style="{DynamicResource MahApps.Styles.ScrollViewer.WinUI}"
-                                  VerticalScrollBarVisibility="Auto">
-                        <ScrollViewer.Resources>
-                            <Style BasedOn="{StaticResource MahApps.Styles.ScrollBar.WinUI}" TargetType="{x:Type ScrollBar}" />
-                        </ScrollViewer.Resources>
-                        <Border Width="460"
-                                Height="240"
-                                Background="{DynamicResource MahApps.Brushes.Gray9}">
-                            <TextBlock Margin="8"
-                                       HorizontalAlignment="Left"
-                                       VerticalAlignment="Top"
-                                       Text="460 by 240 under the WinUI bar" />
-                        </Border>
-                    </ScrollViewer>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
             <controls:ControlExample x:Name="StudioExample"
-                                     Description="The Visual Studio bar is 18 units instead of twelve, and unlike the default it does draw a track and puts its arrows in boxes. It is drawn for the dark shell, which is why it sits on a dark strip here, and it needs the colours of that theme alongside the style."
+                                     Description="The Visual Studio bar is 18 units instead of twelve, and unlike the default it does draw a track and puts its arrows in boxes. It is drawn for the dark shell, which is why it sits on a dark strip here, and it needs the colours of that theme alongside the style. It is a style of its own rather than the look of a set, so it looks the same whichever set is chosen above."
                                      Header="The Visual Studio look">
                 <smtx:XamlDisplay UniqueKey="ScrollBar.VisualStudio">
                     <Border Width="360"

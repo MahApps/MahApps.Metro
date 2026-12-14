@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -20,15 +20,19 @@ namespace MahApps.Metro.Gallery.Pages
                                    Tile.TitleProperty,
                                    Tile.TitleFontSizeProperty,
                                    Tile.HorizontalTitleAlignmentProperty,
-                                   Tile.VerticalTitleAlignmentProperty);
+                                   Tile.VerticalTitleAlignmentProperty,
+                                   Tile.CountProperty,
+                                   Tile.CountFontSizeProperty,
+                                   IsEnabledProperty);
+            this.TileExample.Watch("Look",
+                                   this.Simple,
+                                   BackgroundProperty,
+                                   ForegroundProperty,
+                                   PaddingProperty,
+                                   HorizontalContentAlignmentProperty,
+                                   VerticalContentAlignmentProperty);
+            this.TileExample.Watch("Attached", this.Simple, ControlsHelper.CornerRadiusProperty, ControlsHelper.MouseOverBorderBrushProperty);
             this.TileExample.Watch("Layout", this.Simple, WidthProperty, HeightProperty);
-
-            this.CountExample.Watch(this.Counted,
-                                    Tile.TitleProperty,
-                                    Tile.CountProperty,
-                                    Tile.CountFontSizeProperty,
-                                    HorizontalContentAlignmentProperty,
-                                    VerticalContentAlignmentProperty);
         }
     }
 }

@@ -19,6 +19,11 @@ namespace MahApps.Metro.Gallery.Core
     {
         private const string DocumentationRoot = "https://mahapps.github.io/mahapps.com/docs/";
 
+        /// <summary>
+        /// Where the documentation as a whole starts, for a link that is about the library rather than one page of it.
+        /// </summary>
+        public const string DocumentationHome = DocumentationRoot;
+
         // the categories that have a place in the documentation, so that a page in one of them gets
         // its link worked out and the others simply have none
         private static readonly string[] DocumentedCategories = { "Controls", "Styles", "Helper", "Themes", "Dialogs" };

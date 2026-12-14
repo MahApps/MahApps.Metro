@@ -104,19 +104,12 @@
                         </Grid>
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="SizeStates">
-                                <VisualState x:Name="Large">
-                                    <Storyboard>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SixthCircle"
-                                                                       Storyboard.TargetProperty="Visibility"
-                                                                       Duration="0">
-                                            <DiscreteObjectKeyFrame KeyTime="0">
-                                                <DiscreteObjectKeyFrame.Value>
-                                                    <Visibility>Visible</Visibility>
-                                                </DiscreteObjectKeyFrame.Value>
-                                            </DiscreteObjectKeyFrame>
-                                        </ObjectAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </VisualState>
+                                <!--
+                                    The sixth dot is a trigger on IsLarge below rather than a storyboard of this state,
+                                    because leaving the state never took the dot away again. The two states stay for a
+                                    template that still goes by them.
+                                -->
+                                <VisualState x:Name="Large" />
                                 <VisualState x:Name="Small" />
                             </VisualStateGroup>
                             <VisualStateGroup x:Name="ActiveStates">
@@ -311,6 +304,11 @@
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsLarge" Value="True">
+                            <Setter TargetName="SixthCircle" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

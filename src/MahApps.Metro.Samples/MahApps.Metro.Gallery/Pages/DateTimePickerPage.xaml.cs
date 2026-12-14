@@ -1,4 +1,4 @@
-﻿// Licensed to the .NET Foundation under one or more agreements.
+// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -16,27 +16,42 @@ namespace MahApps.Metro.Gallery.Pages
         {
             this.InitializeComponent();
 
-            this.BothExample.Watch(this.Both,
-                                   DateTimePicker.SelectedDateTimeProperty,
-                                   DateTimePicker.IsClockVisibleProperty,
-                                   DateTimePicker.OrientationProperty,
-                                   DateTimePicker.SelectedTimeFormatProperty,
-                                   DateTimePicker.SelectedDateFormatProperty,
-                                   DateTimePicker.HandVisibilityProperty,
-                                   DateTimePicker.IsReadOnlyProperty);
-            this.BothExample.Watch("Layout", this.Both, WidthProperty);
-
-            this.Win10Example.Watch(this.Win10,
-                                    DateTimePicker.SelectedDateTimeProperty,
-                                    DateTimePicker.IsClockVisibleProperty,
-                                    DateTimePicker.OrientationProperty,
-                                    IsEnabledProperty);
-
-            this.WinUIExample.Watch(this.WinUI,
-                                    DateTimePicker.SelectedDateTimeProperty,
-                                    DateTimePicker.IsClockVisibleProperty,
-                                    DateTimePicker.OrientationProperty,
-                                    IsEnabledProperty);
+            this.PickerExample.Watch(this.Picker,
+                                     TimePickerBase.SelectedDateTimeProperty,
+                                     TimePickerBase.IsReadOnlyProperty,
+                                     TimePickerBase.CultureProperty,
+                                     IsEnabledProperty);
+            this.PickerExample.Watch("Formats",
+                                     this.Picker,
+                                     DateTimePicker.SelectedDateFormatProperty,
+                                     TimePickerBase.SelectedTimeFormatProperty,
+                                     TimePickerBase.SelectedDateTimeFormatProperty,
+                                     TimePickerBase.HoursItemStringFormatProperty,
+                                     TimePickerBase.MinutesItemStringFormatProperty,
+                                     TimePickerBase.SecondsItemStringFormatProperty);
+            this.PickerExample.Watch("Calendar",
+                                     this.Picker,
+                                     DateTimePicker.OrientationProperty,
+                                     DateTimePicker.DisplayDateProperty,
+                                     DateTimePicker.DisplayDateStartProperty,
+                                     DateTimePicker.DisplayDateEndProperty,
+                                     DateTimePicker.FirstDayOfWeekProperty,
+                                     DateTimePicker.IsTodayHighlightedProperty);
+            this.PickerExample.Watch("Time",
+                                     this.Picker,
+                                     TimePickerBase.PickerVisibilityProperty,
+                                     TimePickerBase.IsClockVisibleProperty,
+                                     TimePickerBase.HandVisibilityProperty,
+                                     TimePickerBase.ClockSizeProperty,
+                                     TimePickerBase.IsNowButtonVisibleProperty,
+                                     TimePickerBase.NowButtonContentProperty);
+            this.PickerExample.Watch("Attached",
+                                     this.Picker,
+                                     TextBoxHelper.WatermarkProperty,
+                                     TextBoxHelper.UseFloatingWatermarkProperty,
+                                     TextBoxHelper.ClearTextButtonProperty,
+                                     ControlsHelper.CornerRadiusProperty);
+            this.PickerExample.Watch("Layout", this.Picker, WidthProperty);
         }
     }
 }

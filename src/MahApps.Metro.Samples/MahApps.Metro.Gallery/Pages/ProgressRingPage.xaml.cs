@@ -17,14 +17,15 @@ namespace MahApps.Metro.Gallery.Pages
         {
             this.InitializeComponent();
 
-            this.RingExample.Watch(this.Ring, ProgressRing.IsActiveProperty, ProgressRing.IsLargeProperty, BackgroundProperty);
+            this.RingExample.Watch(this.Ring,
+                                   ProgressRing.IsActiveProperty,
+                                   ProgressRing.IsIndeterminateProperty,
+                                   RangeBase.ValueProperty,
+                                   RangeBase.MinimumProperty,
+                                   RangeBase.MaximumProperty,
+                                   ProgressRing.IsLargeProperty);
+            this.RingExample.Watch("Look", this.Ring, ForegroundProperty, BackgroundProperty);
             this.RingExample.Watch("Layout", this.Ring, WidthProperty, HeightProperty);
-
-            this.Win10Example.Watch(this.Win10, ProgressRing.IsActiveProperty, ProgressRing.IsLargeProperty, BackgroundProperty);
-            this.WinUIExample.Watch(this.WinUI, ProgressRing.IsActiveProperty, BackgroundProperty);
-            this.WinUIExample.Watch("Layout", this.WinUI, WidthProperty, HeightProperty);
-
-            this.DeterminateExample.Watch(this.Determinate, RangeBase.ValueProperty, RangeBase.MaximumProperty, ProgressRing.IsIndeterminateProperty, BackgroundProperty);
         }
     }
 }

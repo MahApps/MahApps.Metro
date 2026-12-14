@@ -4,11 +4,11 @@
                     xmlns:system="clr-namespace:System;assembly=mscorlib">
 
     <Style x:Key="MahApps.Styles.CalendarDayButton" TargetType="{x:Type CalendarDayButton}">
-        <Setter Property="FontFamily" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Calendar}}, Path=FontFamily, Mode=OneWay, FallbackValue={x:Static SystemFonts.MessageFontFamily}}" />
-        <Setter Property="FontSize" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Calendar}}, Path=FontSize, Mode=OneWay, FallbackValue={x:Static SystemFonts.MessageFontSize}}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="MinHeight" Value="5" />
         <Setter Property="MinWidth" Value="5" />
+        <!--  the system style would set its own font size, so it is left out and the font comes down from the calendar  -->
+        <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="Padding" Value="5 1" />
         <Setter Property="Template">
             <Setter.Value>
@@ -413,11 +413,11 @@
     <!--  Style for Month and Year buttons  -->
     <Style x:Key="MahApps.Styles.CalendarButton" TargetType="{x:Type CalendarButton}">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent4}" />
-        <Setter Property="FontFamily" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Calendar}}, Path=FontFamily, Mode=OneWay, FallbackValue={x:Static SystemFonts.MessageFontFamily}}" />
-        <Setter Property="FontSize" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Calendar}}, Path=FontSize, Mode=OneWay, FallbackValue={x:Static SystemFonts.MessageFontSize}}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="MinHeight" Value="42" />
         <Setter Property="MinWidth" Value="40" />
+        <!--  the system style would set its own font size, so it is left out and the font comes down from the calendar  -->
+        <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="Padding" Value="1 0 1 1" />
         <Setter Property="Template">
             <Setter.Value>
@@ -596,11 +596,11 @@
     <Style x:Key="MahApps.Styles.CalendarDayButton.WinUI" TargetType="{x:Type CalendarDayButton}">
         <Setter Property="ClickMode" Value="Release" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-        <Setter Property="FontFamily" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Calendar}}, Path=FontFamily, Mode=OneWay}" />
-        <Setter Property="FontSize" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Calendar}}, Path=FontSize, Mode=OneWay}" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Text}" />
         <Setter Property="Height" Value="{DynamicResource MahApps.Sizes.CalendarDayButton.WinUI}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <!--  the system style would set its own font size, so it is left out and the font comes down from the calendar  -->
+        <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type CalendarDayButton}">
@@ -700,12 +700,12 @@
     <!--  A month or a year: the same rules on a rounded rectangle.  -->
     <Style x:Key="MahApps.Styles.CalendarButton.WinUI" TargetType="{x:Type CalendarButton}">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-        <Setter Property="FontFamily" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Calendar}}, Path=FontFamily, Mode=OneWay}" />
-        <Setter Property="FontSize" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Calendar}}, Path=FontSize, Mode=OneWay}" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Text}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="MinHeight" Value="44" />
         <Setter Property="MinWidth" Value="64" />
+        <!--  the system style would set its own font size, so it is left out and the font comes down from the calendar  -->
+        <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type CalendarButton}">

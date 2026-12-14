@@ -68,13 +68,7 @@ namespace MahApps.Metro.Controls
         {
             var result = base.ArrangeOverride(arrangeBounds);
 
-            if (this._badgeContainer is not null)
-            {
-                var horizontal = 0 - (this._badgeContainer.ActualWidth / 2);
-                var vertical = 0 - (this._badgeContainer.ActualHeight / 2);
-
-                this._badgeContainer.Margin = new Thickness(horizontal, vertical, horizontal, vertical);
-            }
+            this.HangBadgeOverItsCorner();
 
             return result;
         }
@@ -83,9 +77,47 @@ namespace MahApps.Metro.Controls
         {
             this.BadgeChanged -= this.OnBadgeChanged;
 
+            if (this._badgeContainer is not null)
+            {
+                this._badgeContainer.SizeChanged -= this.OnBadgeContainerSizeChanged;
+            }
+
             base.OnApplyTemplate();
 
+            if (this._badgeContainer is not null)
+            {
+                this._badgeContainer.SizeChanged += this.OnBadgeContainerSizeChanged;
+            }
+
             this.BadgeChanged += this.OnBadgeChanged;
+        }
+
+        /// <summary>
+        /// The overhang leaves the container a desired size of nothing, whatever the badge holds, so a
+        /// badge that only gets narrower asks nobody for another arrange pass and would keep the
+        /// overhang of the wider badge it was. Its new size is what tells.
+        /// </summary>
+        private void OnBadgeContainerSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            this.HangBadgeOverItsCorner();
+        }
+
+        private void HangBadgeOverItsCorner()
+        {
+            if (this._badgeContainer is null)
+            {
+                return;
+            }
+
+            var horizontal = 0 - (this._badgeContainer.ActualWidth / 2);
+            var vertical = 0 - (this._badgeContainer.ActualHeight / 2);
+            var overhang = new Thickness(horizontal, vertical, horizontal, vertical);
+
+            // setting the same margin again would ask for a layout pass that changes nothing
+            if (this._badgeContainer.Margin != overhang)
+            {
+                this._badgeContainer.Margin = overhang;
+            }
         }
 
         private void OnBadgeChanged(object sender, RoutedPropertyChangedEventArgs<object> e)

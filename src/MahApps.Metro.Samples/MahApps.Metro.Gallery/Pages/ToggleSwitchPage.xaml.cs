@@ -19,24 +19,11 @@ namespace MahApps.Metro.Gallery.Pages
             this.SwitchExample.Watch(this.Switch,
                                      ToggleSwitch.IsOnProperty,
                                      HeaderedContentControl.HeaderProperty,
+                                     ToggleSwitch.OnContentProperty,
+                                     ToggleSwitch.OffContentProperty,
+                                     ToggleSwitch.ContentDirectionProperty,
+                                     ToggleSwitch.ContentPaddingProperty,
                                      IsEnabledProperty);
-
-            this.ContentExample.Watch(this.Sides,
-                                      ToggleSwitch.IsOnProperty,
-                                      ToggleSwitch.OnContentProperty,
-                                      ToggleSwitch.OffContentProperty,
-                                      ToggleSwitch.ContentDirectionProperty,
-                                      ToggleSwitch.ContentPaddingProperty);
-
-            this.Win10Example.Watch(this.Win10,
-                                    ToggleSwitch.IsOnProperty,
-                                    HeaderedContentControl.HeaderProperty,
-                                    IsEnabledProperty);
-
-            this.WinUIExample.Watch(this.WinUI,
-                                    ToggleSwitch.IsOnProperty,
-                                    HeaderedContentControl.HeaderProperty,
-                                    IsEnabledProperty);
         }
     }
 }

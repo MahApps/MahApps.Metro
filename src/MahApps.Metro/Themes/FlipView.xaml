@@ -606,19 +606,19 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Width" Value="{DynamicResource FlipViewIndexCellShortSide}" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding IndexPlacement, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:FlipView}}}" Value="{x:Static mah:NavigationIndexPlacement.Left}">
+            <DataTrigger Binding="{Binding IndexPlacement, FallbackValue={x:Static mah:NavigationIndexPlacement.Bottom}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:FlipView}}}" Value="{x:Static mah:NavigationIndexPlacement.Left}">
                 <Setter Property="Height" Value="{DynamicResource FlipViewIndexCellShortSide}" />
                 <Setter Property="Width" Value="{DynamicResource FlipViewIndexCellLongSide}" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IndexPlacement, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:FlipView}}}" Value="{x:Static mah:NavigationIndexPlacement.Right}">
+            <DataTrigger Binding="{Binding IndexPlacement, FallbackValue={x:Static mah:NavigationIndexPlacement.Bottom}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:FlipView}}}" Value="{x:Static mah:NavigationIndexPlacement.Right}">
                 <Setter Property="Height" Value="{DynamicResource FlipViewIndexCellShortSide}" />
                 <Setter Property="Width" Value="{DynamicResource FlipViewIndexCellLongSide}" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IndexPlacement, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:FlipView}}}" Value="{x:Static mah:NavigationIndexPlacement.LeftOverItem}">
+            <DataTrigger Binding="{Binding IndexPlacement, FallbackValue={x:Static mah:NavigationIndexPlacement.Bottom}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:FlipView}}}" Value="{x:Static mah:NavigationIndexPlacement.LeftOverItem}">
                 <Setter Property="Height" Value="{DynamicResource FlipViewIndexCellShortSide}" />
                 <Setter Property="Width" Value="{DynamicResource FlipViewIndexCellLongSide}" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IndexPlacement, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:FlipView}}}" Value="{x:Static mah:NavigationIndexPlacement.RightOverItem}">
+            <DataTrigger Binding="{Binding IndexPlacement, FallbackValue={x:Static mah:NavigationIndexPlacement.Bottom}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:FlipView}}}" Value="{x:Static mah:NavigationIndexPlacement.RightOverItem}">
                 <Setter Property="Height" Value="{DynamicResource FlipViewIndexCellShortSide}" />
                 <Setter Property="Width" Value="{DynamicResource FlipViewIndexCellLongSide}" />
             </DataTrigger>

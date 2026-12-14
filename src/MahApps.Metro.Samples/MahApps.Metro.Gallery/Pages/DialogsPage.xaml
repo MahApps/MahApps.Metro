@@ -9,32 +9,22 @@
              mc:Ignorable="d">
 
     <!--
-        The async dialogs open in the dialog container of the window, so a card holds the buttons
-        that open them and shows the code that does, cut out of the code behind of this page.
+        The async dialogs open in the dialog container of the window, so a card holds the button
+        that opens one in the style set of the card and shows the code that does, cut out of the
+        code behind of this page.
     -->
     <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
         <StackPanel>
 
             <controls:ControlExample x:Name="MessageExample"
-                                     Description="ShowMessageAsync with up to four buttons. The look comes with the settings, through the CustomResourceDictionary: Styles/Win10/Dialogs.xaml or Styles/WinUI/Dialogs.xaml, or nothing for the style set the application merged."
+                                     Description="ShowMessageAsync with up to four buttons. The dialog opens in the window, outside of the card, so its look comes with the settings: the CustomResourceDictionary is the dictionary of the style set chosen above. An application hands over Styles/Win10/Dialogs.xaml or Styles/WinUI/Dialogs.xaml, or nothing for the set it merged."
                                      Header="Message"
                                      MarkupRegion="Look;Message"
                                      MarkupResource="MahApps.Metro.Gallery.Pages.DialogsPage.xaml.cs">
                 <StackPanel Orientation="Horizontal">
-                    <Button Width="120"
+                    <Button MinWidth="120"
                             Click="OnMessage"
-                            Content="Metro"
-                            Tag="Metro" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnMessage"
-                            Content="Windows 10"
-                            Tag="Win10" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnMessage"
-                            Content="WinUI"
-                            Tag="WinUI" />
+                            Content="Show the dialog" />
                     <TextBlock x:Name="MessageAnswer"
                                Margin="16 0 0 0"
                                VerticalAlignment="Center" />
@@ -47,20 +37,9 @@
                                      MarkupRegion="Input"
                                      MarkupResource="MahApps.Metro.Gallery.Pages.DialogsPage.xaml.cs">
                 <StackPanel Orientation="Horizontal">
-                    <Button Width="120"
+                    <Button MinWidth="120"
                             Click="OnInput"
-                            Content="Metro"
-                            Tag="Metro" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnInput"
-                            Content="Windows 10"
-                            Tag="Win10" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnInput"
-                            Content="WinUI"
-                            Tag="WinUI" />
+                            Content="Show the dialog" />
                     <TextBlock x:Name="InputAnswer"
                                Margin="16 0 0 0"
                                VerticalAlignment="Center" />
@@ -73,20 +52,9 @@
                                      MarkupRegion="Login"
                                      MarkupResource="MahApps.Metro.Gallery.Pages.DialogsPage.xaml.cs">
                 <StackPanel Orientation="Horizontal">
-                    <Button Width="120"
+                    <Button MinWidth="120"
                             Click="OnLogin"
-                            Content="Metro"
-                            Tag="Metro" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnLogin"
-                            Content="Windows 10"
-                            Tag="Win10" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnLogin"
-                            Content="WinUI"
-                            Tag="WinUI" />
+                            Content="Show the dialog" />
                     <TextBlock x:Name="LoginAnswer"
                                Margin="16 0 0 0"
                                VerticalAlignment="Center" />
@@ -99,20 +67,9 @@
                                      MarkupRegion="Progress"
                                      MarkupResource="MahApps.Metro.Gallery.Pages.DialogsPage.xaml.cs">
                 <StackPanel Orientation="Horizontal">
-                    <Button Width="120"
+                    <Button MinWidth="120"
                             Click="OnProgress"
-                            Content="Metro"
-                            Tag="Metro" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnProgress"
-                            Content="Windows 10"
-                            Tag="Win10" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnProgress"
-                            Content="WinUI"
-                            Tag="WinUI" />
+                            Content="Show the dialog" />
                     <TextBlock x:Name="ProgressAnswer"
                                Margin="16 0 0 0"
                                VerticalAlignment="Center" />
@@ -125,20 +82,9 @@
                                      MarkupRegion="Custom"
                                      MarkupResource="MahApps.Metro.Gallery.Pages.DialogsPage.xaml.cs">
                 <StackPanel Orientation="Horizontal">
-                    <Button Width="120"
+                    <Button MinWidth="120"
                             Click="OnCustom"
-                            Content="Metro"
-                            Tag="Metro" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnCustom"
-                            Content="Windows 10"
-                            Tag="Win10" />
-                    <Button Width="120"
-                            Margin="8 0 0 0"
-                            Click="OnCustom"
-                            Content="WinUI"
-                            Tag="WinUI" />
+                            Content="Show the dialog" />
                     <TextBlock x:Name="CustomAnswer"
                                Margin="16 0 0 0"
                                VerticalAlignment="Center" />

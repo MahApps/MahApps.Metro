@@ -12,22 +12,19 @@ namespace MahApps.Metro.Gallery.Pages
     /// <summary>
     /// Interaction logic for MetroTabControlPage.xaml
     /// </summary>
-    /// <remarks>
-    /// A card holds the same tabs three times over, once per set the library draws. Only the first
-    /// of the three is watched; the other two read those properties off it, so one option moves all
-    /// three. The four brushes of TabControlHelper are the exception: each set picks its own and a
-    /// card is there to show which, so those stay with the control they are turned on.
-    /// </remarks>
     public partial class MetroTabControlPage : UserControl
     {
         public MetroTabControlPage()
         {
             this.InitializeComponent();
 
-            this.TabsExample.Watch(this.Tabs, TabControl.TabStripPlacementProperty, Selector.SelectedIndexProperty);
+            this.TabsExample.Watch(this.Tabs, TabControl.TabStripPlacementProperty, Selector.SelectedIndexProperty, MetroTabControl.TabStripMarginProperty);
             this.TabsExample.WatchTheTabControlHelper(this.Tabs);
 
-            this.AnimatedExample.Watch(this.Animated, TabControl.TabStripPlacementProperty, Selector.SelectedIndexProperty);
+            this.SelectorBarExample.Watch(this.SelectorBar, TabControl.TabStripPlacementProperty, Selector.SelectedIndexProperty, MetroTabControl.TabStripMarginProperty);
+            this.SelectorBarExample.WatchTheTabControlHelper(this.SelectorBar);
+
+            this.AnimatedExample.Watch(this.Animated, TabControl.TabStripPlacementProperty, Selector.SelectedIndexProperty, MetroTabControl.TabStripMarginProperty);
             this.AnimatedExample.WatchTheTabControlHelper(this.Animated);
         }
     }

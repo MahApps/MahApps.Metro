@@ -451,6 +451,18 @@ namespace MahApps.Metro.Controls
 
             this.GroupStyle.CollectionChanged -= this.OnGroupStyleCollectionChanged;
 
+            // The menu of a template this button is done with, after a set of styles merged above
+            // it for instance, still holds the items as its own, so it lets go of them first.
+            if (this.contextMenu is not null)
+            {
+                if (this.contextMenu.ItemsSource is null)
+                {
+                    this.contextMenu.Items.Clear();
+                }
+
+                this.contextMenu.GroupStyle.Clear();
+            }
+
             this.contextMenu = this.GetTemplateChild("PART_Menu") as ContextMenu;
             if (this.contextMenu != null)
             {

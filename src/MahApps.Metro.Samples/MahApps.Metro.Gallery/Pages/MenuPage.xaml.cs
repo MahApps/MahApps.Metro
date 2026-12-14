@@ -28,12 +28,6 @@ namespace MahApps.Metro.Gallery.Pages
 
             this.ContextExample.Watch("Layout", this.Strip, WidthProperty, HeightProperty);
 
-            this.Win10Example.Watch(this.Win10Bar, Menu.IsMainMenuProperty, IsEnabledProperty, FlowDirectionProperty);
-            this.Win10Example.Watch("Layout", this.Win10Strip, WidthProperty, HeightProperty);
-
-            this.WinUIExample.Watch(this.WinUIBar, Menu.IsMainMenuProperty, IsEnabledProperty, FlowDirectionProperty);
-            this.WinUIExample.Watch("Layout", this.WinUIStrip, WidthProperty, HeightProperty);
-
             // the languages WPF carries the words of its own text box menu in, and the one the
             // reader is most likely in already
             var languages = new[] { "en-US", "de-DE", "fr-FR", "ja-JP", "zh-CN" }.Select(CultureInfo.GetCultureInfo).ToList();

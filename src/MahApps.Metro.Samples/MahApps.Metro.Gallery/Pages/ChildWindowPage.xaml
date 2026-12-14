@@ -19,7 +19,7 @@
         <smtx:XamlDisplay x:Key="PlainChildWindow" UniqueKey="ChildWindow.Plain">
             <mah:ChildWindow Title="A child window" ChildWindowWidth="360">
                 <StackPanel Margin="16">
-                    <TextBlock Text="It sits in the window over an overlay, and Escape closes it." TextWrapping="Wrap" />
+                    <TextBlock Text="It sits in the window over an overlay. Try the options beside the button: move it by its title, take the veil away, let it close by itself." TextWrapping="Wrap" />
                     <Button Margin="0 16 0 0"
                             HorizontalAlignment="Right"
                             Click="OnClose"
@@ -28,28 +28,6 @@
             </mah:ChildWindow>
         </smtx:XamlDisplay>
 
-        <smtx:XamlDisplay x:Key="MovableChildWindow" UniqueKey="ChildWindow.Movable">
-            <mah:ChildWindow Title="Drag me by the title"
-                             AllowMove="True"
-                             ChildWindowWidth="360"
-                             ShowTitleBarCloseButton="True">
-                <TextBlock Margin="16"
-                           Text="With AllowMove the title bar moves it around inside the window, and the button in the corner closes it."
-                           TextWrapping="Wrap" />
-            </mah:ChildWindow>
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay x:Key="ModelessChildWindow" UniqueKey="ChildWindow.Modeless">
-            <mah:ChildWindow Title="Not modal"
-                             ChildWindowWidth="360"
-                             CloseOnOverlay="True"
-                             IsModal="False"
-                             ShowTitleBarCloseButton="True">
-                <TextBlock Margin="16"
-                           Text="Without IsModal there is no veil behind it."
-                           TextWrapping="Wrap" />
-            </mah:ChildWindow>
-        </smtx:XamlDisplay>
 
         <smtx:XamlDisplay x:Key="AnswerChildWindow" UniqueKey="ChildWindow.Answer">
             <mah:ChildWindow Title="A question" ChildWindowWidth="360">
@@ -75,32 +53,12 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="PlainExample"
-                                     Description="A window inside the window. It opens in the container the dialogs use, with an overlay behind it, and closes by a call to Close, by Escape or, if you let it, by a click on the overlay."
-                                     Header="A plain child window"
+                                     Description="A window inside the window. It opens in the container the dialogs use, with an overlay behind it, and closes by a call to Close, by Escape or, if you let it, by a click on the overlay. AllowMove lets the title bar move it as long as it is not stretched, and without IsModal there is no veil behind it."
+                                     Header="A child window"
                                      UniqueKey="ChildWindow.Plain">
                 <Button Width="200"
                         HorizontalAlignment="Left"
                         Click="OnShowPlain"
-                        Content="Show the child window" />
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="MovableExample"
-                                     Description="AllowMove lets the title bar move the window, as long as it is not stretched, and ShowTitleBarCloseButton puts the close button into the title bar."
-                                     Header="One you can move"
-                                     UniqueKey="ChildWindow.Movable">
-                <Button Width="200"
-                        HorizontalAlignment="Left"
-                        Click="OnShowMovable"
-                        Content="Show the child window" />
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="ModelessExample"
-                                     Description="IsModal set to false takes the veil away. The overlay is still there and still catches the click that CloseOnOverlay asks for."
-                                     Header="One that is not modal"
-                                     UniqueKey="ChildWindow.Modeless">
-                <Button Width="200"
-                        HorizontalAlignment="Left"
-                        Click="OnShowModeless"
                         Content="Show the child window" />
             </controls:ControlExample>
 

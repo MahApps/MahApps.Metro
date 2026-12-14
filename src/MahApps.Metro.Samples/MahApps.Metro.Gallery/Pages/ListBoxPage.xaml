@@ -13,7 +13,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="ListExample"
-                                     Description="Two implicit styles at work, one for the list and one for the items in it. The accent marks what is selected, an item that is switched off stays visible but greyed, and SelectionMode decides whether more than one can be marked at once."
+                                     Description="Two implicit styles at work, one for the list and one for the items in it, in the look of the chosen set. An item that is switched off stays visible but greyed, and SelectionMode decides whether more than one can be marked at once. Metro marks what is selected with the accent. Windows 10 puts the list on a neutral a step off the page, with taller square rows and the accent turned right down behind the row that is picked, which keeps the text on it readable without a colour of its own. WinUI never drew a list box of its own a second time, so its row is the Windows 10 row in the newer neutrals. A MahApps list has no frame, which catches people coming from WPF: its BorderBrush is the theme foreground, so switching the thickness on alone gives a black box, and the two belong together."
                                      Header="A list of items">
                 <smtx:XamlDisplay UniqueKey="ListBox.Items">
                     <ListBox x:Name="List"
@@ -29,68 +29,15 @@
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The list in the Windows 10 look: a neutral a step off the page rather than the page itself, rows taller than the Metro ones and square, and the accent turned right down behind the row that is picked rather than the accent itself, which is what keeps the text on it readable without a colour of its own. The list hands its rows that style itself, so this one card is all it takes."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="ListBox.Win10">
-                    <ListBox x:Name="Win10"
-                             Width="280"
-                             Height="180"
-                             HorizontalAlignment="Left"
-                             Style="{DynamicResource MahApps.Styles.ListBox.Win10}">
-                        <ListBoxItem Content="Ada Lovelace" />
-                        <ListBoxItem Content="Grace Hopper" IsSelected="True" />
-                        <ListBoxItem Content="Alan Turing" />
-                        <ListBoxItem Content="Edsger Dijkstra" IsEnabled="False" />
-                        <ListBoxItem Content="Barbara Liskov" />
-                    </ListBox>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="And the WinUI one. WinUI never drew its own list box a second time: the row it carries is the Windows 10 row in the newer neutrals, square rather than rounded, with the accent turned right down behind the row that is picked and a step up of it under the pointer. The rounded tile and the bar along the left edge are what its list view shows, not this."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="ListBox.WinUI">
-                    <ListBox x:Name="WinUI"
-                             Width="280"
-                             Height="180"
-                             HorizontalAlignment="Left"
-                             Style="{DynamicResource MahApps.Styles.ListBox.WinUI}">
-                        <ListBoxItem Content="Ada Lovelace" />
-                        <ListBoxItem Content="Grace Hopper" IsSelected="True" />
-                        <ListBoxItem Content="Alan Turing" />
-                        <ListBoxItem Content="Edsger Dijkstra" IsEnabled="False" />
-                        <ListBoxItem Content="Barbara Liskov" />
-                    </ListBox>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="BorderExample"
-                                     Description="The same list with a frame around it. A MahApps list has none, which catches people coming from WPF, and its BorderBrush is the theme foreground, so switching the thickness on alone gives a black box. Both belong together."
-                                     Header="A list with a border">
-                <smtx:XamlDisplay UniqueKey="ListBox.Border">
-                    <ListBox x:Name="Bordered"
-                             Width="280"
-                             Height="180"
-                             HorizontalAlignment="Left"
-                             BorderBrush="{DynamicResource MahApps.Brushes.Control.Border}"
-                             BorderThickness="1">
-                        <ListBoxItem Content="Ada Lovelace" />
-                        <ListBoxItem Content="Grace Hopper" />
-                        <ListBoxItem Content="Alan Turing" />
-                    </ListBox>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
             <controls:ControlExample x:Name="LongExample"
-                                     Description="A list virtualises without being asked to: only the rows that are on screen exist as controls. What this style changes is what becomes of a row that scrolls out of view. VirtualizationMode goes from Standard to Recycling, so its container is handed to the line coming in rather than thrown away and built again, and IsVirtualizingWhenGrouping keeps that going once the list is grouped. The base style already builds a VirtualizingStackPanel carrying those settings, which is not enough on its own: WPF reads them from the list rather than from the panel, and the keyed style is what puts them on the list. The items come from the code behind, 4200 of them."
+                                     Description="A list virtualises without being asked to: only the rows that are on screen exist as controls. What this style changes is what becomes of a row that scrolls out of view. VirtualizationMode goes from Standard to Recycling, so its container is handed to the line coming in rather than thrown away and built again, and IsVirtualizingWhenGrouping keeps that going once the list is grouped. The base style already builds a VirtualizingStackPanel carrying those settings, which is not enough on its own: WPF reads them from the list rather than from the panel, and the keyed style is what puts them on the list. The items come from the code behind, 4200 of them. Each set hands its own version over under that key."
                                      Header="A list with more in it than fits">
                 <smtx:XamlDisplay UniqueKey="ListBox.Virtualized">
                     <ListBox x:Name="Long"
                              Width="280"
                              Height="180"
                              HorizontalAlignment="Left"
-                             Style="{StaticResource MahApps.Styles.ListBox.Virtualized}" />
+                             Style="{DynamicResource MahApps.Styles.ListBox.Virtualized}" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

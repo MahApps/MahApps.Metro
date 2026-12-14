@@ -20,10 +20,8 @@ namespace MahApps.Metro.Gallery.Pages
                                   ForegroundProperty,
                                   FontSizeProperty,
                                   IsEnabledProperty);
+            this.BarExample.Watch("Look", this.Bar, BorderBrushProperty, BorderThicknessProperty, PaddingProperty);
             this.BarExample.Watch("Layout", this.Bar, WidthProperty);
-
-            this.SeparatorExample.Watch(this.Separated, BackgroundProperty, FontSizeProperty);
-            this.SeparatorExample.Watch("Layout", this.Separated, WidthProperty);
 
             this.JobExample.Watch(this.Job,
                                   PaddingProperty,

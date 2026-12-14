@@ -217,6 +217,27 @@ namespace MahApps.Metro.Tests.Tests
         }
 
         [Test]
+        [Description("A closed pane narrows the area of its scroll viewer to the strip, which the menu it belongs to says how wide it is, and an open pane leaves it alone.")]
+        public void AClosedPaneNarrowsItsScrollAreaToTheStrip()
+        {
+            var menu = this.ShowMenu();
+            menu.CompactPaneLength = 52;
+
+            menu.IsPaneOpen = false;
+            menu.UpdateLayout();
+            ClipAssert.Pump();
+
+            var area = (FrameworkElement)ViewerOf(menu).Template.FindName("ScrollArea", ViewerOf(menu));
+            Assert.That(area.Width, Is.EqualTo(52d), "closed, as wide as the compact length");
+
+            menu.IsPaneOpen = true;
+            menu.UpdateLayout();
+            ClipAssert.Pump();
+
+            Assert.That(area.Width, Is.NaN, "open, as wide as the items");
+        }
+
+        [Test]
         [Description("An open pane has room for the bar, so the line gives way to it once the pointer is there.")]
         public void AnOpenPaneTradesItsLineForTheBar()
         {

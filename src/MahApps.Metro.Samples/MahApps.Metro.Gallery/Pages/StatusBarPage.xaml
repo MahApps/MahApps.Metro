@@ -13,7 +13,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="BarExample"
-                                     Description="A MahApps status bar is not a grey strip at the bottom of the window, it is a second title bar: two triggers reach up to the MetroWindow and take its title brush, so the bar carries the accent colour and greys out with the window. Outside a MetroWindow those triggers find nothing, the background stays unset, and all that is left is light text on the page."
+                                     Description="The strip at the bottom of a window, in the look of the chosen set. A Metro status bar is a second title bar: two triggers reach up to the MetroWindow and take its title brush, so the bar carries the accent colour and greys out with the window. Outside a MetroWindow those triggers find nothing, the background stays unset, and all that is left is light text on the page. Neither UWP nor WinUI has a status bar, so the two Windows sets draw the strip at the bottom of Notepad and the Explorer instead: a neutral band with a line along its top, caption text and thin dividers, and no title brush whatever window it is in. The separators come with every set as well. A status bar hands each separator a resource reference to SeparatorStyleKey, which beats an implicit style, so each set puts its separator under that key."
                                      Header="The strip at the bottom">
                 <smtx:XamlDisplay UniqueKey="StatusBar.Bar">
                     <StatusBar x:Name="Bar"
@@ -28,29 +28,8 @@
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
-            <controls:ControlExample x:Name="SeparatorExample"
-                                     Description="The separators above are the ones WPF supplies, because the key a StatusBar looks its separators up under is one MahApps does not define. The style for them exists and has to be asked for, and an implicit style will not do it: a StatusBar hands every separator a resource reference to SeparatorStyleKey and that beats one. Either name the style on every separator, or put it under that key in the resources of the bar, as here."
-                                     Header="The separators between them">
-                <smtx:XamlDisplay UniqueKey="StatusBar.Separator">
-                    <StatusBar x:Name="Separated"
-                               Width="420"
-                               HorizontalAlignment="Left">
-                        <StatusBar.Resources>
-                            <Style x:Key="{x:Static StatusBar.SeparatorStyleKey}"
-                                   BasedOn="{StaticResource MahApps.Styles.Separator.StatusBar}"
-                                   TargetType="{x:Type Separator}" />
-                        </StatusBar.Resources>
-                        <StatusBarItem Content="Ready" />
-                        <Separator />
-                        <StatusBarItem Content="Ln 42, Col 7" />
-                        <Separator />
-                        <StatusBarItem Content="UTF-8" />
-                    </StatusBar>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
             <controls:ControlExample x:Name="JobExample"
-                                     Description="An item is a content control, so a bar is not limited to text. A progress bar for whatever is running in the background is the usual second inhabitant of one."
+                                     Description="An item is a content control, so a bar is not limited to text. A progress bar for whatever is running in the background is the usual second inhabitant of one, and it comes in the look of the set too."
                                      Header="What else goes in it">
                 <smtx:XamlDisplay UniqueKey="StatusBar.Job">
                     <StatusBar x:Name="Working"
@@ -69,7 +48,7 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="CleanExample"
-                                     Description="The clean variant is the same style with the text and the separators moved from the ideal foreground to the theme one, so the writing is dark rather than light. It leaves the background alone, window triggers included, which is why it belongs on a light title brush and why this card sets one itself."
+                                     Description="The clean variant is the same style with the text and the separators moved from the ideal foreground to the theme one, so the writing is dark rather than light. It leaves the background alone, window triggers included, which is why it belongs on a light title brush and why this card sets one itself. It is a style of its own rather than the look of a set, so the bar stays the clean one whichever set is chosen above."
                                      Header="The clean look">
                 <smtx:XamlDisplay UniqueKey="StatusBar.Clean">
                     <StatusBar x:Name="Clean"

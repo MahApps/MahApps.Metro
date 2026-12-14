@@ -14,7 +14,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="SuggestExample"
-                                     Description="The box does not filter anything itself. It says that the text changed and the code behind answers with what fits, which is what makes it work against a database just as well as against a list. With OpenOnFocus the list comes up as soon as you step in, and with SuggestsWhenEmpty an empty box shows everything there is, so deleting the query brings the whole list back."
+                                     Description="The box does not filter anything itself. It says that the text changed and the code behind answers with what fits, which is what makes it work against a database just as well as against a list. With OpenOnFocus the list comes up as soon as you step in, and with SuggestsWhenEmpty an empty box shows everything there is, so deleting the query brings the whole list back. In the Windows 10 set it is the combo box of that set with the drop-down button taken off; in the WinUI set it has rounded corners, a bottom edge that turns into the accent while the caret is in, and a list rounded a little more than the box, the way a flyout is."
                                      Header="A box that suggests while you type">
                 <smtx:XamlDisplay UniqueKey="AutoSuggestBox.Suggest">
                     <mah:AutoSuggestBox x:Name="Suggest"
@@ -26,32 +26,25 @@
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The box in the Windows 10 look, which is the combo box of that set with the drop-down button taken off it: the same fill, the same two units of frame, the same padding and the same delete button, and a frame that turns into the accent once the caret is in. The suggestions come up in the list that set draws, with its rows and its colours."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="AutoSuggestBox.Win10">
-                    <mah:AutoSuggestBox x:Name="Win10"
-                                        Width="280"
-                                        HorizontalAlignment="Left"
-                                        mah:TextBoxHelper.ClearTextButton="True"
-                                        mah:TextBoxHelper.Watermark="Search a control"
-                                        Style="{DynamicResource MahApps.Styles.AutoSuggestBox.Win10}"
-                                        TextChanged="OnTextChanged" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="And the WinUI one: rounded corners and a border a touch stronger along its bottom edge, which turns into the accent there while the caret is in. That edge is a border of its own, two units thick either way, so the box stays as tall as it was and nothing under it moves. The list is rounded a little more than the box, the way a flyout is."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="AutoSuggestBox.WinUI">
-                    <mah:AutoSuggestBox x:Name="WinUI"
-                                        Width="280"
-                                        HorizontalAlignment="Left"
-                                        mah:TextBoxHelper.ClearTextButton="True"
-                                        mah:TextBoxHelper.Watermark="Search a control"
-                                        Style="{DynamicResource MahApps.Styles.AutoSuggestBox.WinUI}"
-                                        TextChanged="OnTextChanged" />
-                </smtx:XamlDisplay>
+            <controls:ControlExample x:Name="EventsExample"
+                                     Description="Three events say what the reader did. TextChanged comes with a reason, so the code can tell typing from a suggestion being put into the box. SuggestionChosen comes when a suggestion is picked from the list, and QuerySubmitted when Enter is pressed, with the suggestion that was chosen or, if none was, only the text. The line under the box shows the last of them."
+                                     Header="What the box reports"
+                                     UniqueKey="AutoSuggestBox.Events">
+                <StackPanel HorizontalAlignment="Left">
+                    <smtx:XamlDisplay UniqueKey="AutoSuggestBox.Events">
+                        <mah:AutoSuggestBox x:Name="Events"
+                                            Width="280"
+                                            mah:TextBoxHelper.ClearTextButton="True"
+                                            mah:TextBoxHelper.Watermark="Search a control"
+                                            QuerySubmitted="OnQuerySubmitted"
+                                            SuggestionChosen="OnSuggestionChosen"
+                                            TextChanged="OnTextChanged" />
+                    </smtx:XamlDisplay>
+                    <TextBlock x:Name="EventsOutput"
+                               Margin="0 12 0 0"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                               Text="Type, pick a suggestion or press Enter." />
+                </StackPanel>
             </controls:ControlExample>
 
         </StackPanel>

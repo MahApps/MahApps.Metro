@@ -13,38 +13,14 @@
     <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
         <StackPanel>
 
-            <controls:ControlExample x:Name="BothExample"
-                                     Description="A date and a time in one box, with a calendar and a clock behind the drop down."
+            <controls:ControlExample x:Name="PickerExample"
+                                     Description="A date and a time in one box, with a calendar and the time behind the drop down. What the drop down shows for the time depends on the style set: Metro puts a clock above the lists, the Windows 10 and WinUI sets leave the clock out and show three columns, and WinUI draws the selected row of a column as a rounded pill. The calendar beside them is the one of the same set, which the style hands over through CalendarStyle."
                                      Header="A date with a time">
-                <smtx:XamlDisplay UniqueKey="DateTimePicker.Both">
-                    <mah:DateTimePicker x:Name="Both"
+                <smtx:XamlDisplay UniqueKey="DateTimePicker.Picker">
+                    <mah:DateTimePicker x:Name="Picker"
                                         Width="280"
                                         HorizontalAlignment="Left"
                                         mah:TextBoxHelper.Watermark="When" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="Win10Example"
-                                     Description="The Windows 10 look. The field takes the chrome of a UWP text box, the time half of the drop down becomes three columns with no clock behind them, and the calendar beside it is the square Windows 10 one, which the style hands over through CalendarStyle."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="DateTimePicker.Win10">
-                    <mah:DateTimePicker x:Name="Win10"
-                                        Width="280"
-                                        HorizontalAlignment="Left"
-                                        mah:TextBoxHelper.Watermark="When"
-                                        Style="{DynamicResource MahApps.Styles.DateTimePicker.Win10}" />
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="And the WinUI one, which stands on it: rounded corners that the drop down follows, a border a touch stronger along its bottom edge, the selected row of an open column drawn as a rounded pill, and the rounded calendar with its round day cells."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="DateTimePicker.WinUI">
-                    <mah:DateTimePicker x:Name="WinUI"
-                                        Width="280"
-                                        HorizontalAlignment="Left"
-                                        mah:TextBoxHelper.Watermark="When"
-                                        Style="{DynamicResource MahApps.Styles.DateTimePicker.WinUI}" />
                 </smtx:XamlDisplay>
             </controls:ControlExample>
 

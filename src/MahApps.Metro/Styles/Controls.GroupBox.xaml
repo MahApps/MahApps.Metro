@@ -98,4 +98,102 @@
         <Setter Property="mah:HeaderedControlHelper.HeaderForeground" Value="{x:Null}" />
         <Setter Property="mah:HeaderedControlHelper.HeaderMargin" Value="{DynamicResource GroupBoxHeaderThemePadding}" />
     </Style>
+
+    <!--
+        The template of the two Windows group boxes. Neither UWP nor WinUI has the control, so it is
+        drawn after a section of the Windows settings: the header as text above, with no band, and
+        what belongs to it in a frame of its own below, which the style gives its fill, its line and
+        its corners.
+    -->
+    <ControlTemplate x:Key="MahApps.Templates.GroupBox.Windows" TargetType="{x:Type GroupBox}">
+        <Grid x:Name="GroupBoxRoot">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border x:Name="HeaderSite"
+                    Grid.Row="0"
+                    Background="{TemplateBinding mah:HeaderedControlHelper.HeaderBackground}"
+                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                <mah:ContentControlEx x:Name="HeaderContent"
+                                      Margin="{TemplateBinding mah:HeaderedControlHelper.HeaderMargin}"
+                                      HorizontalAlignment="{TemplateBinding mah:HeaderedControlHelper.HeaderHorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding mah:HeaderedControlHelper.HeaderVerticalContentAlignment}"
+                                      Content="{TemplateBinding Header}"
+                                      ContentCharacterCasing="{TemplateBinding mah:ControlsHelper.ContentCharacterCasing}"
+                                      ContentStringFormat="{TemplateBinding HeaderStringFormat}"
+                                      ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                      ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}"
+                                      FontFamily="{TemplateBinding mah:HeaderedControlHelper.HeaderFontFamily}"
+                                      FontSize="{TemplateBinding mah:HeaderedControlHelper.HeaderFontSize}"
+                                      FontStretch="{TemplateBinding mah:HeaderedControlHelper.HeaderFontStretch}"
+                                      FontWeight="{TemplateBinding mah:HeaderedControlHelper.HeaderFontWeight}"
+                                      Foreground="{TemplateBinding mah:HeaderedControlHelper.HeaderForeground}"
+                                      RecognizesAccessKey="{TemplateBinding mah:ControlsHelper.RecognizesAccessKey}"
+                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </Border>
+            <Border x:Name="ContentSite"
+                    Grid.Row="1"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                  Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  Cursor="{TemplateBinding Cursor}" />
+            </Border>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="GroupBoxRoot" Property="Opacity" Value="0.5" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--
+        The Windows 10 group box: the header in the strong body text of that set, and what belongs to
+        it in a frame of one unit in the quiet line colour.
+    -->
+    <Style x:Key="MahApps.Styles.GroupBox.Win10"
+           BasedOn="{StaticResource MahApps.Styles.GroupBox}"
+           TargetType="{x:Type GroupBox}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.SystemControlForegroundBaseLow}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Body.Win10}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.SystemControlForegroundBaseHigh}" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="Template" Value="{StaticResource MahApps.Templates.GroupBox.Windows}" />
+        <Setter Property="mah:ControlsHelper.ContentCharacterCasing" Value="Normal" />
+        <Setter Property="mah:ControlsHelper.CornerRadius" Value="0" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderBackground" Value="{x:Null}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderFontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderFontSize" Value="{DynamicResource MahApps.Font.Size.Base.Win10}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderFontWeight" Value="SemiBold" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderForeground" Value="{DynamicResource MahApps.Brushes.SystemControlForegroundBaseHigh}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderMargin" Value="0 0 0 8" />
+    </Style>
+
+    <!--
+        The WinUI group box, a section of the Windows 11 settings: the header in BodyStrong over a card,
+        the card fill with the card line round it and the corners of a control.
+    -->
+    <Style x:Key="MahApps.Styles.GroupBox.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.GroupBox.Win10}"
+           TargetType="{x:Type GroupBox}">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.CardBackgroundFillDefault}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.WinUI.CardStrokeDefault}" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Body.WinUI}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="mah:ControlsHelper.CornerRadius" Value="{DynamicResource MahApps.CornerRadius.WinUI.Control}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderFontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderFontSize" Value="{DynamicResource MahApps.Font.Size.BodyStrong.WinUI}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderForeground" Value="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}" />
+        <Setter Property="mah:HeaderedControlHelper.HeaderMargin" Value="1 0 0 6" />
+    </Style>
 </ResourceDictionary>

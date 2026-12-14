@@ -23,7 +23,7 @@
                 <Border x:Name="ValidationErrorElement"
                         BorderBrush="{DynamicResource MahApps.Brushes.Control.Validation}"
                         BorderThickness="{Binding ElementName=placeholder, Path=AdornedElement.BorderThickness, FallbackValue=1, TargetNullValue=1}"
-                        CornerRadius="{Binding ElementName=placeholder, Path=(mah:ControlsHelper.CornerRadius), Converter={StaticResource CornerRadiusBindingConverter}, ConverterParameter={x:Static mahConverters:RadiusType.TopRight}}"
+                        CornerRadius="{Binding ElementName=placeholder, Path=AdornedElement.(mah:ControlsHelper.CornerRadius), Converter={StaticResource CornerRadiusBindingConverter}, ConverterParameter={x:Static mahConverters:RadiusType.TopRight}}"
                         DataContext="{Binding ElementName=placeholder}"
                         SnapsToDevicePixels="{Binding ElementName=placeholder, Path=AdornedElement.SnapsToDevicePixels, FallbackValue=true, TargetNullValue=true}">
 

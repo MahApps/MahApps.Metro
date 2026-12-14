@@ -14,7 +14,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="FlipExample"
-                                     Description="One item at a time with a banner over it, and the arrows appear as soon as the mouse is over the control. Dragging the item aside with the mouse or a finger flips as well."
+                                     Description="One item at a time with a banner over it, and the arrows appear as soon as the mouse is over the control. Dragging the item aside with the mouse or a finger flips as well. The arrows and the banner are the ones of the style set you picked."
                                      Header="A page at a time">
                 <smtx:XamlDisplay UniqueKey="FlipView.Pages">
                     <mah:FlipView x:Name="Flip"
@@ -45,7 +45,7 @@
             </controls:ControlExample>
 
             <controls:ControlExample x:Name="ManyExample"
-                                     Description="In the WinUI look the index is a PipsPager that shows five pips at a time and slides along with SelectedIndex when there are more pages than fit in a row."
+                                     Description="ShowIndex puts an index of the pages beside them. In the WinUI set it is a PipsPager that shows five pips at a time and slides along with SelectedIndex when there are more pages than fit in a row, so this one has twelve."
                                      Header="Many pages">
                 <smtx:XamlDisplay UniqueKey="FlipView.ManyPages">
                     <mah:FlipView x:Name="ManyFlip"

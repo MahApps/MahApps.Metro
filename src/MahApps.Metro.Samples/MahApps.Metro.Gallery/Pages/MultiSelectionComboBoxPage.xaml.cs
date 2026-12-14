@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -20,7 +20,7 @@ namespace MahApps.Metro.Gallery.Pages
             this.DataContext = this;
 
             // three picks are enough to see what the row in front does with them
-            foreach (var box in new[] { this.Picked, this.Ticks, this.Removable, this.Typed, this.Win10, this.WinUI })
+            foreach (var box in new[] { this.Picked, this.Ticks, this.Removable })
             {
                 box.SelectedItems?.Add(this.Names[1]);
                 box.SelectedItems?.Add(this.Names[3]);
@@ -41,6 +41,14 @@ namespace MahApps.Metro.Gallery.Pages
                                    MultiSelectionComboBox.OrderSelectedItemsByProperty,
                                    ComboBox.IsDropDownOpenProperty,
                                    IsEnabledProperty);
+            this.PickExample.Watch("Typing",
+                                   this.Picked,
+                                   ComboBox.IsEditableProperty,
+                                   MultiSelectionComboBox.SeparatorProperty,
+                                   MultiSelectionComboBox.SelectItemsFromTextInputDelayProperty,
+                                   MultiSelectionComboBox.EditableTextStringComparisionProperty,
+                                   MultiSelectionComboBox.AcceptsReturnProperty,
+                                   MultiSelectionComboBox.HasCustomTextProperty);
 
             this.StyleExample.Watch("The upper one", this.Wrapping, WidthProperty);
             this.StyleExample.Watch("The lower one",
@@ -56,16 +64,6 @@ namespace MahApps.Metro.Gallery.Pages
                                      ComboBox.IsEditableProperty,
                                      MultiSelectionComboBox.OrderSelectedItemsByProperty);
 
-            this.Win10Example.Watch(this.Win10, ComboBox.IsDropDownOpenProperty, IsEnabledProperty);
-            this.WinUIExample.Watch(this.WinUI, ComboBox.IsDropDownOpenProperty, IsEnabledProperty);
-
-            this.TypeExample.Watch(this.Typed,
-                                   ComboBox.IsEditableProperty,
-                                   MultiSelectionComboBox.SeparatorProperty,
-                                   MultiSelectionComboBox.SelectItemsFromTextInputDelayProperty,
-                                   MultiSelectionComboBox.EditableTextStringComparisionProperty,
-                                   MultiSelectionComboBox.AcceptsReturnProperty,
-                                   MultiSelectionComboBox.HasCustomTextProperty);
         }
 
         /// <summary>

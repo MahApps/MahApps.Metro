@@ -14,15 +14,31 @@
     </ResourceDictionary.MergedDictionaries>
 
     <Style BasedOn="{StaticResource MahApps.Styles.Button.WinUI}" TargetType="Button" />
+    <!--  the accent button is asked for by key, so the set hands its own over under the plain one  -->
+    <Style x:Key="MahApps.Styles.Button.Accent"
+           BasedOn="{StaticResource MahApps.Styles.Button.Accent.WinUI}"
+           TargetType="{x:Type ButtonBase}" />
     <Style BasedOn="{StaticResource MahApps.Styles.Button.WinUI}" TargetType="RepeatButton" />
     <Style BasedOn="{StaticResource MahApps.Styles.ToggleButton.WinUI}" TargetType="ToggleButton" />
     <Style BasedOn="{StaticResource MahApps.Styles.ToggleSwitch.WinUI}" TargetType="{x:Type mah:ToggleSwitch}" />
     <Style BasedOn="{StaticResource MahApps.Styles.CheckBox.WinUI}" TargetType="CheckBox" />
     <Style BasedOn="{StaticResource MahApps.Styles.ComboBox.WinUI}" TargetType="ComboBox" />
+    <!--  the box that recycles its rows is asked for by key, so the set hands its own over under the plain one  -->
+    <Style x:Key="MahApps.Styles.ComboBox.Virtualized"
+           BasedOn="{StaticResource MahApps.Styles.ComboBox.Virtualized.WinUI}"
+           TargetType="{x:Type ComboBox}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ComboBoxItem.WinUI}" TargetType="ComboBoxItem" />
     <Style BasedOn="{StaticResource MahApps.Styles.ListBox.WinUI}" TargetType="ListBox" />
+    <!--  the list that recycles its rows is asked for by key, so the set hands its own over under the plain one  -->
+    <Style x:Key="MahApps.Styles.ListBox.Virtualized"
+           BasedOn="{StaticResource MahApps.Styles.ListBox.Virtualized.WinUI}"
+           TargetType="{x:Type ListBox}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ListBoxItem.WinUI}" TargetType="ListBoxItem" />
     <Style BasedOn="{StaticResource MahApps.Styles.ListView.WinUI}" TargetType="ListView" />
+    <!--  the list that recycles its rows is asked for by key, so the set hands its own over under the plain one  -->
+    <Style x:Key="MahApps.Styles.ListView.Virtualized"
+           BasedOn="{StaticResource MahApps.Styles.ListView.Virtualized.WinUI}"
+           TargetType="{x:Type ListView}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ListViewItem.WinUI}" TargetType="ListViewItem" />
     <Style BasedOn="{StaticResource MahApps.Styles.GridViewColumnHeader.WinUI}" TargetType="GridViewColumnHeader" />
     <Style BasedOn="{StaticResource MahApps.Styles.DataGrid.WinUI}" TargetType="DataGrid" />
@@ -30,6 +46,7 @@
     <Style BasedOn="{StaticResource MahApps.Styles.MenuItem.WinUI}" TargetType="MenuItem" />
     <Style BasedOn="{StaticResource MahApps.Styles.ContextMenu.WinUI}" TargetType="ContextMenu" />
     <Style BasedOn="{StaticResource MahApps.Styles.Expander.WinUI}" TargetType="Expander" />
+    <Style BasedOn="{StaticResource MahApps.Styles.GroupBox.WinUI}" TargetType="GroupBox" />
     <Style BasedOn="{StaticResource MahApps.Styles.HamburgerMenu.WinUI}" TargetType="{x:Type mah:HamburgerMenu}" />
     <!--
         The tab strip Windows 11 draws, read off the TabView. MahApps.Styles.TabControl.WinUI.SelectorBar
@@ -38,6 +55,13 @@
     -->
     <Style BasedOn="{StaticResource MahApps.Styles.TabControl.WinUI}" TargetType="TabControl" />
     <Style BasedOn="{StaticResource MahApps.Styles.TabItem.WinUI}" TargetType="TabItem" />
+    <!--  the two variants are asked for by key, so the set hands its own over under the plain ones  -->
+    <Style x:Key="MahApps.Styles.TabControl.Animated"
+           BasedOn="{StaticResource MahApps.Styles.TabControl.Animated.WinUI}"
+           TargetType="{x:Type TabControl}" />
+    <Style x:Key="MahApps.Styles.TabControl.AnimatedSingleRow"
+           BasedOn="{StaticResource MahApps.Styles.TabControl.AnimatedSingleRow.WinUI}"
+           TargetType="{x:Type TabControl}" />
     <Style BasedOn="{StaticResource MahApps.Styles.MetroTabControl.WinUI}" TargetType="{x:Type mah:MetroTabControl}" />
     <Style BasedOn="{StaticResource MahApps.Styles.MetroAnimatedTabControl.WinUI}" TargetType="{x:Type mah:MetroAnimatedTabControl}" />
     <Style BasedOn="{StaticResource MahApps.Styles.MetroAnimatedSingleRowTabControl.WinUI}" TargetType="{x:Type mah:MetroAnimatedSingleRowTabControl}" />
@@ -50,7 +74,14 @@
     <Style BasedOn="{StaticResource MahApps.Styles.ProgressBar.WinUI}" TargetType="ProgressBar" />
     <Style BasedOn="{StaticResource MahApps.Styles.MetroProgressBar.WinUI}" TargetType="{x:Type mah:MetroProgressBar}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ProgressRing.WinUI}" TargetType="{x:Type mah:ProgressRing}" />
+    <Style BasedOn="{StaticResource MahApps.Styles.Tile.WinUI}" TargetType="{x:Type mah:Tile}" />
     <Style BasedOn="{StaticResource MahApps.Styles.Slider.WinUI}" TargetType="Slider" />
+    <Style BasedOn="{StaticResource MahApps.Styles.StatusBar.WinUI}" TargetType="StatusBar" />
+    <Style BasedOn="{StaticResource MahApps.Styles.StatusBarItem.WinUI}" TargetType="StatusBarItem" />
+    <!--  a status bar hands its separators a reference to this key, which beats an implicit style  -->
+    <Style x:Key="{x:Static StatusBar.SeparatorStyleKey}"
+           BasedOn="{StaticResource MahApps.Styles.Separator.StatusBar.WinUI}"
+           TargetType="{x:Type Separator}" />
     <Style BasedOn="{StaticResource MahApps.Styles.RangeSlider.WinUI}" TargetType="{x:Type mah:RangeSlider}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ContentDialog.WinUI}" TargetType="{x:Type mah:ContentDialog}" />
     <Style BasedOn="{StaticResource MahApps.Styles.InfoBar.WinUI}" TargetType="{x:Type mah:InfoBar}" />
@@ -60,6 +91,12 @@
     <Style BasedOn="{StaticResource MahApps.Styles.HyperlinkButton.WinUI}" TargetType="{x:Type mah:HyperlinkButton}" />
     <Style BasedOn="{StaticResource MahApps.Styles.MetroWindow.WinUI}" TargetType="{x:Type mah:MetroWindow}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ToolTip.WinUI}" TargetType="ToolTip" />
+    <Style BasedOn="{StaticResource MahApps.Styles.TreeView.WinUI}" TargetType="TreeView" />
+    <Style BasedOn="{StaticResource MahApps.Styles.TreeViewItem.WinUI}" TargetType="TreeViewItem" />
+    <!--  the tree that recycles its nodes is asked for by key, so the set hands its own over under the plain one  -->
+    <Style x:Key="MahApps.Styles.TreeView.Virtualized"
+           BasedOn="{StaticResource MahApps.Styles.TreeView.Virtualized.WinUI}"
+           TargetType="{x:Type TreeView}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ToolBar.WinUI}" TargetType="ToolBar" />
     <Style BasedOn="{StaticResource MahApps.Styles.ToolBarTray.WinUI}" TargetType="ToolBarTray" />
     <!--  the old dialogs; Dialogs.xaml holds the same six for a single call  -->
@@ -70,7 +107,15 @@
     <Style BasedOn="{StaticResource MahApps.Styles.LoginDialog.WinUI}" TargetType="{x:Type dialogs:LoginDialog}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ProgressDialog.WinUI}" TargetType="{x:Type dialogs:ProgressDialog}" />
     <Style BasedOn="{StaticResource MahApps.Styles.TextBox.WinUI}" TargetType="TextBox" />
+    <!--  the search box is asked for by key, so the set hands its own over under the plain one  -->
+    <Style x:Key="MahApps.Styles.TextBox.Search"
+           BasedOn="{StaticResource MahApps.Styles.TextBox.Search.WinUI}"
+           TargetType="{x:Type TextBox}" />
     <Style BasedOn="{StaticResource MahApps.Styles.PasswordBox.WinUI}" TargetType="PasswordBox" />
+    <!--  the box of the set carries the eye already, so the set hands it over under the key of the revealed one  -->
+    <Style x:Key="MahApps.Styles.PasswordBox.Revealed"
+           BasedOn="{StaticResource MahApps.Styles.PasswordBox.WinUI}"
+           TargetType="{x:Type PasswordBox}" />
     <Style BasedOn="{StaticResource MahApps.Styles.RichTextBox.WinUI}" TargetType="RichTextBox" />
     <Style BasedOn="{StaticResource MahApps.Styles.Hyperlink.WinUI}" TargetType="{x:Type Hyperlink}" />
     <Style BasedOn="{StaticResource MahApps.Styles.ScrollBar.WinUI}" TargetType="ScrollBar" />
@@ -89,6 +134,16 @@
     <Style BasedOn="{StaticResource MahApps.Styles.AutoSuggestBox.WinUI}" TargetType="{x:Type mah:AutoSuggestBox}" />
     <Style BasedOn="{StaticResource MahApps.Styles.HotKeyBox.WinUI}" TargetType="{x:Type mah:HotKeyBox}" />
     <Style BasedOn="{StaticResource MahApps.Styles.MultiSelectionComboBox.WinUI}" TargetType="{x:Type mah:MultiSelectionComboBox}" />
+    <!--  the styles a box is handed by key rather than by type, so the set hands its own over under the plain keys  -->
+    <Style x:Key="MahApps.Styles.MultiSelectionComboBox.Horizontal"
+           BasedOn="{StaticResource MahApps.Styles.MultiSelectionComboBox.Horizontal.WinUI}"
+           TargetType="{x:Type mah:MultiSelectionComboBox}" />
+    <Style x:Key="MahApps.Styles.MultiSelectionComboBoxItem.CheckBox"
+           BasedOn="{StaticResource MahApps.Styles.MultiSelectionComboBoxItem.CheckBox.WinUI}"
+           TargetType="ListBoxItem" />
+    <Style x:Key="MahApps.Styles.MultiSelectionComboBoxSelectedItem.Removable"
+           BasedOn="{StaticResource MahApps.Styles.MultiSelectionComboBoxSelectedItem.Removable.WinUI}"
+           TargetType="ListBoxItem" />
     <Style BasedOn="{StaticResource MahApps.Styles.SplitButton.WinUI}" TargetType="{x:Type mah:SplitButton}" />
     <Style BasedOn="{StaticResource MahApps.Styles.DropDownButton.WinUI}" TargetType="{x:Type mah:DropDownButton}" />
     <Style BasedOn="{StaticResource MahApps.Styles.TextBoxButton.WinUI}" TargetType="{x:Type mah:TextBoxButton}" />

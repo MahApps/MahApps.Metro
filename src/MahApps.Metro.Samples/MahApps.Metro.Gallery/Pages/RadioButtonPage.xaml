@@ -14,7 +14,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="GroupExample"
-                                     Description="One out of a few, where a check box would have been one yes or no at a time. What belongs together is said by GroupName, and the size of the ring is a RadioButtonHelper property rather than a template to replace."
+                                     Description="One out of a few, where a check box would have been one yes or no at a time, in the look of the chosen set. What belongs together is said by GroupName, and the size of the ring, its stroke and its colours are RadioButtonHelper properties rather than a template to replace. Windows 10 draws a heavier ring and takes the accent into the ring rather than only into the dot; it also gives the button a minimum width of 120 whatever the label says. WinUI draws a ring of twenty with a hairline round it, filled with the accent and a dot in the middle once it is picked, and that dot grows a little under the pointer and shrinks while the button is held down."
                                      Header="One out of a group">
                 <smtx:XamlDisplay UniqueKey="RadioButton.Group">
                     <StackPanel HorizontalAlignment="Left">
@@ -28,42 +28,6 @@
                         <RadioButton Margin="0 8 0 0"
                                      Content="Never, I will do it myself"
                                      GroupName="When" />
-                    </StackPanel>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="TenExample"
-                                     Description="The same button in the Windows 10 style, which draws a heavier ring and takes the accent into the ring rather than only into the dot. It differs in more than colour: a slightly larger ring, a thicker stroke, and a minimum width of 120 whatever the label says, which is what spreads these two apart."
-                                     Header="The Windows 10 look">
-                <smtx:XamlDisplay UniqueKey="RadioButton.Win10">
-                    <StackPanel HorizontalAlignment="Left">
-                        <RadioButton x:Name="Ten"
-                                     Content="Every hour"
-                                     GroupName="Win10"
-                                     IsChecked="True"
-                                     Style="{StaticResource MahApps.Styles.RadioButton.Win10}" />
-                        <RadioButton Margin="0 8 0 0"
-                                     Content="Once a day"
-                                     GroupName="Win10"
-                                     Style="{StaticResource MahApps.Styles.RadioButton.Win10}" />
-                    </StackPanel>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="WinUIExample"
-                                     Description="And the WinUI one: the same ring of twenty with a hairline round it, filled with the accent and a dot in the middle once it is picked. That dot grows a little under the pointer and shrinks while the button is held down."
-                                     Header="The WinUI look">
-                <smtx:XamlDisplay UniqueKey="RadioButton.WinUI">
-                    <StackPanel HorizontalAlignment="Left">
-                        <RadioButton x:Name="WinUI"
-                                     Content="Every hour"
-                                     GroupName="WinUI"
-                                     IsChecked="True"
-                                     Style="{StaticResource MahApps.Styles.RadioButton.WinUI}" />
-                        <RadioButton Margin="0 8 0 0"
-                                     Content="Once a day"
-                                     GroupName="WinUI"
-                                     Style="{StaticResource MahApps.Styles.RadioButton.WinUI}" />
                     </StackPanel>
                 </smtx:XamlDisplay>
             </controls:ControlExample>

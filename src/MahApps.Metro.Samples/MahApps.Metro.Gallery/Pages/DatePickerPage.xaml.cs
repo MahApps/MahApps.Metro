@@ -1,7 +1,8 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using System;
 using System.Windows.Controls;
 using MahApps.Metro.Controls;
 
@@ -16,11 +17,18 @@ namespace MahApps.Metro.Gallery.Pages
         {
             this.InitializeComponent();
 
+            // a date to clear, set from here rather than from the markup because a date written into a
+            // page goes stale the day after it is written
+            this.Pick.SelectedDate = DateTime.Today;
+
             this.PickExample.Watch(this.Pick,
                                    DatePicker.SelectedDateProperty,
                                    DatePicker.SelectedDateFormatProperty,
                                    DatePicker.FirstDayOfWeekProperty,
                                    DatePicker.IsTodayHighlightedProperty,
+                                   DatePicker.DisplayDateStartProperty,
+                                   DatePicker.DisplayDateEndProperty,
+                                   DatePicker.IsDropDownOpenProperty,
                                    IsEnabledProperty);
             this.PickExample.Watch("Attached",
                                    this.Pick,
@@ -29,20 +37,6 @@ namespace MahApps.Metro.Gallery.Pages
                                    TextBoxHelper.UseFloatingWatermarkProperty,
                                    ControlsHelper.CornerRadiusProperty);
             this.PickExample.Watch("Layout", this.Pick, WidthProperty);
-
-            this.Win10Example.Watch(this.Win10, DatePicker.SelectedDateProperty, IsEnabledProperty);
-            this.Win10Example.Watch("Attached",
-                                    this.Win10,
-                                    TextBoxHelper.WatermarkProperty,
-                                    TextBoxHelper.ClearTextButtonProperty,
-                                    ControlsHelper.CornerRadiusProperty);
-
-            this.WinUIExample.Watch(this.WinUI, DatePicker.SelectedDateProperty, IsEnabledProperty);
-            this.WinUIExample.Watch("Attached",
-                                    this.WinUI,
-                                    TextBoxHelper.WatermarkProperty,
-                                    TextBoxHelper.ClearTextButtonProperty,
-                                    ControlsHelper.CornerRadiusProperty);
         }
     }
 }

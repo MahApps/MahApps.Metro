@@ -42,18 +42,6 @@ namespace MahApps.Metro.Gallery.Pages
                                    ScrollViewer.VerticalScrollBarVisibilityProperty);
             this.SizeExample.Watch("Layout", this.Thick, WidthProperty, HeightProperty);
 
-            this.Win10Example.Watch(this.Win10,
-                                    ScrollViewer.HorizontalScrollBarVisibilityProperty,
-                                    ScrollViewer.VerticalScrollBarVisibilityProperty);
-            this.Win10Example.Watch("Layout", this.Win10, WidthProperty, HeightProperty);
-
-            this.WinUIExample.Watch(this.WinUI,
-                                    ScrollViewer.HorizontalScrollBarVisibilityProperty,
-                                    ScrollViewer.VerticalScrollBarVisibilityProperty,
-                                    Control.PaddingProperty);
-            this.WinUIExample.Watch("Attached", this.WinUI, ScrollViewerHelper.VerticalScrollBarOnLeftSideProperty);
-            this.WinUIExample.Watch("Layout", this.WinUI, WidthProperty, HeightProperty);
-
             this.StudioExample.Watch(this.Studio,
                                      ScrollBar.OrientationProperty,
                                      RangeBase.ValueProperty,

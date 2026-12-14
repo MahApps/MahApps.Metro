@@ -1,19 +1,19 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
-using System;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using MahApps.Metro.Controls;
 using MahApps.Metro.Controls.Dialogs;
+using MahApps.Metro.Gallery.Controls;
 using MahApps.Metro.Gallery.Core;
 
 namespace MahApps.Metro.Gallery.Pages
 {
     /// <summary>
-    /// The async dialogs of a MetroWindow, each in the Metro, the Windows 10 and the WinUI look.
+    /// The async dialogs of a MetroWindow, each in the style set chosen on its card.
     /// The cards show the regions of this file, so what runs is what they show.
     /// </summary>
     public partial class DialogsPage : UserControl
@@ -26,16 +26,12 @@ namespace MahApps.Metro.Gallery.Pages
         private MetroWindow Window => (MetroWindow)System.Windows.Window.GetWindow(this)!;
 
         #region Look
-        // The look comes with the settings. Without a dictionary a dialog wears whatever the
-        // application merged, and this gallery merged the WinUI set.
-        private static ResourceDictionary Look(object sender)
+        // The look comes with the settings. Here it is the style set chosen on the card, whose
+        // dictionary holds the dialogs as well; an application hands over Styles/WinUI/Dialogs.xaml
+        // or Styles/Win10/Dialogs.xaml, or nothing for the set it merged.
+        private static ResourceDictionary Look(ControlExample example)
         {
-            return ((FrameworkElement)sender).Tag switch
-            {
-                "Win10" => new ResourceDictionary { Source = new Uri("pack://application:,,,/MahApps.Metro;component/Styles/Win10/Dialogs.xaml") },
-                "WinUI" => new ResourceDictionary { Source = new Uri("pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Dialogs.xaml") },
-                _ => DefaultStyleSet.Dictionary
-            };
+            return StyleSets.Get(example.StyleSet);
         }
         #endregion
 
@@ -47,7 +43,7 @@ namespace MahApps.Metro.Gallery.Pages
                                AffirmativeButtonText = "Hi",
                                NegativeButtonText = "Go away!",
                                FirstAuxiliaryButtonText = "Cancel",
-                               CustomResourceDictionary = Look(sender)
+                               CustomResourceDictionary = Look(this.MessageExample)
                            };
 
             var result = await this.Window.ShowMessageAsync("Hello!", "Welcome to the world of metro!", MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, settings);
@@ -59,7 +55,7 @@ namespace MahApps.Metro.Gallery.Pages
         #region Input
         private async void OnInput(object sender, RoutedEventArgs e)
         {
-            var answer = await this.Window.ShowInputAsync("Deep Thought", "What is the answer to everything?", new MetroDialogSettings { CustomResourceDictionary = Look(sender) });
+            var answer = await this.Window.ShowInputAsync("Deep Thought", "What is the answer to everything?", new MetroDialogSettings { CustomResourceDictionary = Look(this.InputExample) });
 
             this.InputAnswer.Text = answer is null ? "Cancelled" : $"The answer is {answer}";
         }
@@ -72,7 +68,7 @@ namespace MahApps.Metro.Gallery.Pages
                            {
                                InitialUsername = "MahApps",
                                RememberCheckBoxVisibility = Visibility.Visible,
-                               CustomResourceDictionary = Look(sender)
+                               CustomResourceDictionary = Look(this.LoginExample)
                            };
 
             var login = await this.Window.ShowLoginAsync("Authentication", "Enter your credentials", settings);
@@ -84,7 +80,7 @@ namespace MahApps.Metro.Gallery.Pages
         #region Progress
         private async void OnProgress(object sender, RoutedEventArgs e)
         {
-            var controller = await this.Window.ShowProgressAsync("Please wait...", "We are baking now some cupcakes!", true, new MetroDialogSettings { CustomResourceDictionary = Look(sender) });
+            var controller = await this.Window.ShowProgressAsync("Please wait...", "We are baking now some cupcakes!", true, new MetroDialogSettings { CustomResourceDictionary = Look(this.ProgressExample) });
 
             for (var cupcake = 1; cupcake <= 12 && !controller.IsCanceled; cupcake++)
             {
@@ -102,16 +98,9 @@ namespace MahApps.Metro.Gallery.Pages
         #region Custom
         private async void OnCustom(object sender, RoutedEventArgs e)
         {
-            var dialog = new CustomDialog(this.Window, new MetroDialogSettings { CustomResourceDictionary = Look(sender) }) { Title = "Deep Thought" };
+            var dialog = new CustomDialog(this.Window, new MetroDialogSettings { CustomResourceDictionary = Look(this.CustomExample) }) { Title = "Deep Thought" };
 
             var close = new Button { Content = "Close", HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0), MinWidth = 120 };
-
-            // the content is the application's, so it wears the set the application merged; a
-            // button that should match the Windows 10 card says so itself
-            if (((FrameworkElement)sender).Tag is "Win10")
-            {
-                close.SetResourceReference(StyleProperty, "MahApps.Styles.Button.Win10");
-            }
 
             close.Click += async (_, _) => await this.Window.HideMetroDialogAsync(dialog);
             dialog.Content = new StackPanel

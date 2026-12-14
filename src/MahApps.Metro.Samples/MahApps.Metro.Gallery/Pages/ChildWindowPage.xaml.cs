@@ -2,9 +2,11 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using MahApps.Metro.Controls;
+using MahApps.Metro.Gallery.Controls;
 using MahApps.Metro.Gallery.Core;
 using ShowMeTheXAML;
 
@@ -16,8 +18,6 @@ namespace MahApps.Metro.Gallery.Pages
     public partial class ChildWindowPage : UserControl
     {
         private ChildWindow? plain;
-        private ChildWindow? movable;
-        private ChildWindow? modeless;
         private ChildWindow? answer;
 
         public ChildWindowPage()
@@ -35,26 +35,38 @@ namespace MahApps.Metro.Gallery.Pages
             }
 
             this.plain = this.TakeChildWindow("PlainChildWindow");
-            this.movable = this.TakeChildWindow("MovableChildWindow");
-            this.modeless = this.TakeChildWindow("ModelessChildWindow");
             this.answer = this.TakeChildWindow("AnswerChildWindow");
 
             this.PlainExample.Watch(this.plain,
                                     ChildWindow.TitleProperty,
-                                    ChildWindow.ShowTitleBarProperty,
                                     ChildWindow.IsModalProperty,
+                                    ChildWindow.AllowMoveProperty,
                                     ChildWindow.CloseOnOverlayProperty,
-                                    ChildWindow.CloseByEscapeProperty);
-            this.PlainExample.Watch("Layout", this.plain, ChildWindow.ChildWindowWidthProperty);
-
-            this.MovableExample.Watch(this.movable,
-                                      ChildWindow.AllowMoveProperty,
-                                      ChildWindow.ShowTitleBarCloseButtonProperty,
-                                      ChildWindow.ShowTitleBarProperty);
-
-            this.ModelessExample.Watch(this.modeless,
-                                       ChildWindow.IsModalProperty,
-                                       ChildWindow.CloseOnOverlayProperty);
+                                    ChildWindow.CloseByEscapeProperty,
+                                    ChildWindow.IsAutoCloseEnabledProperty,
+                                    ChildWindow.AutoCloseIntervalProperty);
+            this.PlainExample.Watch("Title bar",
+                                    this.plain,
+                                    ChildWindow.ShowTitleBarProperty,
+                                    ChildWindow.ShowTitleBarCloseButtonProperty,
+                                    ChildWindow.TitleBarHeightProperty,
+                                    ChildWindow.TitleCharacterCasingProperty,
+                                    ChildWindow.TitleHorizontalAlignmentProperty,
+                                    ChildWindow.TitleFontSizeProperty,
+                                    ChildWindow.TitleBarBackgroundProperty,
+                                    ChildWindow.TitleBarForegroundProperty);
+            this.PlainExample.Watch("Look",
+                                    this.plain,
+                                    ChildWindow.OverlayBrushProperty,
+                                    ChildWindow.GlowBrushProperty,
+                                    ChildWindow.EnableDropShadowProperty,
+                                    ChildWindow.CornerRadiusProperty);
+            this.PlainExample.Watch("Layout",
+                                    this.plain,
+                                    ChildWindow.ChildWindowWidthProperty,
+                                    ChildWindow.ChildWindowHeightProperty,
+                                    HorizontalContentAlignmentProperty,
+                                    VerticalContentAlignmentProperty);
 
             this.AnswerExample.Watch(this.answer,
                                      ChildWindow.TitleProperty,
@@ -63,7 +75,7 @@ namespace MahApps.Metro.Gallery.Pages
 
         /// <summary>
         /// Takes the child window out of the display that holds it, so the window can put it into
-        /// its dialog container. It is a sample, so it wears the default set, not the one of the gallery.
+        /// its dialog container.
         /// </summary>
         private ChildWindow TakeChildWindow(string key)
         {
@@ -72,34 +84,39 @@ namespace MahApps.Metro.Gallery.Pages
 
             display.Content = null;
 
-            DefaultStyleSet.Apply(childWindow);
-
             return childWindow;
         }
 
-        private async void Show(ChildWindow? childWindow)
+        /// <summary>
+        /// Opens the child window in the set chosen above the page. It opens outside the card, in the
+        /// window the gallery wears its own set in, so the card cannot hand the set down to it.
+        /// </summary>
+        private async Task<T?> ShowAsync<T>(ControlExample example, ChildWindow? childWindow)
         {
             // still on its way out, it is in the container until the hide is over
-            if (childWindow is { IsOpen: false, Parent: null } && Window.GetWindow(this) is MetroWindow window)
+            if (childWindow is not { IsOpen: false, Parent: null } || Window.GetWindow(this) is not MetroWindow window)
             {
-                await window.ShowChildWindowAsync(childWindow);
+                return default;
             }
+
+            StyleSets.Apply(childWindow, example.StyleSet);
+
+            return await window.ShowChildWindowAsync<T>(childWindow);
         }
 
-        private void OnShowPlain(object sender, RoutedEventArgs e) => this.Show(this.plain);
-
-        private void OnShowMovable(object sender, RoutedEventArgs e) => this.Show(this.movable);
-
-        private void OnShowModeless(object sender, RoutedEventArgs e) => this.Show(this.modeless);
+        private async void OnShowPlain(object sender, RoutedEventArgs e)
+        {
+            await this.ShowAsync<object>(this.PlainExample, this.plain);
+        }
 
         private async void OnShowAnswer(object sender, RoutedEventArgs e)
         {
-            if (this.answer is not { IsOpen: false, Parent: null } || Window.GetWindow(this) is not MetroWindow window)
+            if (this.answer is not { IsOpen: false, Parent: null })
             {
                 return;
             }
 
-            var result = await window.ShowChildWindowAsync<object>(this.answer);
+            var result = await this.ShowAsync<object>(this.AnswerExample, this.answer);
             this.AnswerText.Text = $"The answer was: {result}";
         }
 

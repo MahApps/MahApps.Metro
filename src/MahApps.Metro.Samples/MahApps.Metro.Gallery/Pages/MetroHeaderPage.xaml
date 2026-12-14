@@ -14,7 +14,7 @@
         <StackPanel>
 
             <controls:ControlExample x:Name="AboveExample"
-                                     Description="A label that belongs to the control under it. Every option in this gallery is one of these, which is why they all line up."
+                                     Description="A label that belongs to the control under it. Every option in this gallery is one of these, which is why they all line up. Orientation turns it sideways, for a form that reads better in two columns; give the header a margin on its right and centre it vertically then. The control in it is in the style set you picked."
                                      Header="A label over a control">
                 <smtx:XamlDisplay UniqueKey="MetroHeader.Above">
                     <mah:MetroHeader x:Name="Above"
@@ -22,21 +22,6 @@
                                      HorizontalAlignment="Left"
                                      Header="How many">
                         <mah:NumericUpDown Value="42" />
-                    </mah:MetroHeader>
-                </smtx:XamlDisplay>
-            </controls:ControlExample>
-
-            <controls:ControlExample x:Name="BesideExample"
-                                     Description="The same thing turned sideways, for a form that reads better in two columns."
-                                     Header="A label beside a control">
-                <smtx:XamlDisplay UniqueKey="MetroHeader.Beside">
-                    <mah:MetroHeader x:Name="Beside"
-                                     HorizontalAlignment="Left"
-                                     mah:HeaderedControlHelper.HeaderMargin="0 0 8 0"
-                                     mah:HeaderedControlHelper.HeaderVerticalContentAlignment="Center"
-                                     Header="How many"
-                                     Orientation="Horizontal">
-                        <mah:NumericUpDown Width="160" Value="42" />
                     </mah:MetroHeader>
                 </smtx:XamlDisplay>
             </controls:ControlExample>

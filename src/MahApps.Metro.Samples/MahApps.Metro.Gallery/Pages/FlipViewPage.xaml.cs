@@ -17,19 +17,40 @@ namespace MahApps.Metro.Gallery.Pages
             this.InitializeComponent();
 
             this.FlipExample.Watch(this.Flip,
-                                   FlipView.BannerTextProperty,
-                                   FlipView.IsBannerEnabledProperty,
-                                   FlipView.CircularNavigationProperty,
-                                   FlipView.IsSwipeEnabledProperty,
+                                   FlipView.SelectedIndexProperty,
                                    FlipView.OrientationProperty,
+                                   FlipView.CircularNavigationProperty,
+                                   FlipView.IsNavigationEnabledProperty,
+                                   FlipView.NavigationButtonsPositionProperty,
+                                   FlipView.IsSwipeEnabledProperty,
+                                   IsEnabledProperty);
+            this.FlipExample.Watch("Banner",
+                                   this.Flip,
+                                   FlipView.IsBannerEnabledProperty,
+                                   FlipView.BannerTextProperty,
+                                   FlipView.BannerBackgroundProperty,
+                                   FlipView.BannerForegroundProperty,
+                                   FlipView.BannerOpacityProperty);
+            this.FlipExample.Watch("Border",
+                                   this.Flip,
                                    FlipView.MouseHoverBorderEnabledProperty,
-                                   FlipView.SelectedIndexProperty);
+                                   FlipView.MouseHoverBorderBrushProperty,
+                                   FlipView.MouseHoverBorderThicknessProperty);
+            this.FlipExample.Watch("Transitions",
+                                   this.Flip,
+                                   FlipView.LeftTransitionProperty,
+                                   FlipView.RightTransitionProperty,
+                                   FlipView.UpTransitionProperty,
+                                   FlipView.DownTransitionProperty);
             this.FlipExample.Watch("Layout", this.Flip, WidthProperty, HeightProperty);
 
             this.ManyExample.Watch(this.ManyFlip,
                                    FlipView.ShowIndexProperty,
                                    FlipView.IndexPlacementProperty,
-                                   FlipView.SelectedIndexProperty);
+                                   FlipView.IndexHorizontalAlignmentProperty,
+                                   FlipView.IndexVerticalAlignmentProperty,
+                                   FlipView.SelectedIndexProperty,
+                                   FlipView.CircularNavigationProperty);
         }
     }
 }

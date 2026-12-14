@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -22,31 +22,18 @@ namespace MahApps.Metro.Gallery.Pages
                                        RangeBase.MinimumProperty,
                                        RangeBase.MaximumProperty,
                                        ProgressBar.IsIndeterminateProperty,
-                                       ProgressBar.OrientationProperty);
+                                       ProgressBar.OrientationProperty,
+                                       IsEnabledProperty);
+            this.ProgressExample.Watch("Dots",
+                                       this.Bar,
+                                       MetroProgressBar.EllipseDiameterProperty,
+                                       MetroProgressBar.EllipseOffsetProperty);
+            this.ProgressExample.Watch("Attached",
+                                       this.Bar,
+                                       ProgressBarHelper.ShowPausedProperty,
+                                       ProgressBarHelper.ShowErrorProperty);
+            this.ProgressExample.Watch("Look", this.Bar, ForegroundProperty, BackgroundProperty);
             this.ProgressExample.Watch("Layout", this.Bar, WidthProperty, HeightProperty);
-
-            this.WaitingExample.Watch(this.Waiting,
-                                      ProgressBar.IsIndeterminateProperty,
-                                      MetroProgressBar.EllipseDiameterProperty,
-                                      MetroProgressBar.EllipseOffsetProperty);
-
-            this.Win10Example.Watch(this.Win10,
-                                    RangeBase.ValueProperty,
-                                    ProgressBar.IsIndeterminateProperty,
-                                    MetroProgressBar.EllipseDiameterProperty,
-                                    MetroProgressBar.EllipseOffsetProperty);
-            this.Win10Example.Watch("Attached",
-                                    this.Win10,
-                                    ProgressBarHelper.ShowPausedProperty,
-                                    ProgressBarHelper.ShowErrorProperty);
-
-            this.WinUIExample.Watch(this.WinUI,
-                                    RangeBase.ValueProperty,
-                                    ProgressBar.IsIndeterminateProperty);
-            this.WinUIExample.Watch("Attached",
-                                    this.WinUI,
-                                    ProgressBarHelper.ShowPausedProperty,
-                                    ProgressBarHelper.ShowErrorProperty);
         }
     }
 }

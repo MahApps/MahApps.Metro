@@ -20,32 +20,18 @@ namespace MahApps.Metro.Gallery.Pages
             // dates written into a page go stale the day after they are written
             var saturday = DateTime.Today.AddDays(((int)DayOfWeek.Saturday - (int)DateTime.Today.DayOfWeek + 7) % 7 + 7);
 
-            this.Range.BlackoutDates.Add(new CalendarDateRange(saturday, saturday.AddDays(1)));
+            this.Month.BlackoutDates.Add(new CalendarDateRange(saturday, saturday.AddDays(1)));
 
             this.MonthExample.Watch(this.Month,
                                     Calendar.DisplayModeProperty,
                                     Calendar.SelectedDateProperty,
-                                    Calendar.FirstDayOfWeekProperty,
-                                    Calendar.IsTodayHighlightedProperty,
-                                    Calendar.SelectionModeProperty);
-
-            this.RangeExample.Watch(this.Range,
                                     Calendar.SelectionModeProperty,
+                                    Calendar.DisplayDateProperty,
                                     Calendar.DisplayDateStartProperty,
                                     Calendar.DisplayDateEndProperty,
-                                    Calendar.IsTodayHighlightedProperty);
-
-            this.Win10Example.Watch(this.Win10,
-                                    Calendar.DisplayModeProperty,
-                                    Calendar.SelectedDateProperty,
                                     Calendar.FirstDayOfWeekProperty,
-                                    Calendar.IsTodayHighlightedProperty);
-
-            this.WinUIExample.Watch(this.WinUI,
-                                    Calendar.DisplayModeProperty,
-                                    Calendar.SelectedDateProperty,
-                                    Calendar.FirstDayOfWeekProperty,
-                                    Calendar.IsTodayHighlightedProperty);
+                                    Calendar.IsTodayHighlightedProperty,
+                                    IsEnabledProperty);
         }
     }
 }
