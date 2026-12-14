@@ -24,6 +24,12 @@
     -->
     <system:Double x:Key="MahApps.Sizes.ComboBox.MinHeight.WinUI">24</system:Double>
     <Thickness x:Key="MahApps.Thickness.ComboBox.Padding.WinUI">10,2,6,1</Thickness>
+    <!--
+        A box that can be typed into leaves nothing above and below its text, as Microsoft's
+        ComboBoxEditableTextPadding (10,0,30,0) does. The text box takes a line twenty units high at
+        96 dpi, and with the padding of the other box around it the whole came out at 25.
+    -->
+    <Thickness x:Key="MahApps.Thickness.ComboBox.EditablePadding.WinUI">10,0,6,0</Thickness>
     <Thickness x:Key="MahApps.Thickness.MultiSelectionComboBox.Padding.WinUI">10,0,6,0</Thickness>
 
     <!--
