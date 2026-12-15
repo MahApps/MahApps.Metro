@@ -155,6 +155,7 @@ Version 2.4 runs on .NET Framework 4.5.2 and newer as well as .NET Core 3.x. Ver
 * [WinReform](https://github.com/AKruimink/WinReform) by [@AKruimink](https://github.com/AKruimink) A simple tool to help resize and relocate stubborn windows.
 * [Xamarin Inspector](https://docs.microsoft.com/en-us/xamarin/tools/inspector/release-notes/) Visualize and debug your live app
 * [Xamarin Workbooks](https://github.com/microsoft/workbooks) Xamarin Workbooks provide a blend of documentation and code that is perfect for experimentation, learning, and creating guides and teaching aids.
+* [ZYC.Framework](https://github.com/ZiYuCai1984/ZYC.Framework) by [@ZiYuCai1984](https://github.com/ZiYuCai1984) A modular .NET WPF framework for tabbed desktop tools, built on MetroWindow, with WebView2/Blazor hosting and Aspire integration
 
 ## License
 
