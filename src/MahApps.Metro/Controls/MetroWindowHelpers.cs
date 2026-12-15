@@ -9,8 +9,8 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using ControlzEx.Theming;
 using ControlzEx;
+using ControlzEx.Theming;
 using JetBrains.Annotations;
 
 namespace MahApps.Metro.Controls
@@ -126,7 +126,8 @@ namespace MahApps.Metro.Controls
             if (currentTheme is null)
             {
                 var application = Application.Current;
-                if (application is not null)
+                // a window can live on a thread of its own, and then the application belongs to somebody else
+                if (application is not null && application.CheckAccess())
                 {
                     currentTheme = application.MainWindow is null
                         ? ThemeManager.Current.DetectTheme(application)

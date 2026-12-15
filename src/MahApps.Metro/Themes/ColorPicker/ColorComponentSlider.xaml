@@ -15,21 +15,24 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Grid>
-                        <Border Margin="5 2"
+                        <Border x:Name="Bar"
+                                Margin="5 2"
                                 Background="{DynamicResource MahApps.Brushes.Tile.Small}"
                                 BorderBrush="{DynamicResource MahApps.Brushes.ThemeForeground}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
-                            <Grid Background="{TemplateBinding Background}" />
+                            <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}" />
                         </Border>
                         <Track x:Name="PART_Track" Margin="{TemplateBinding BorderThickness}">
                             <Track.DecreaseRepeatButton>
-                                <RepeatButton Command="{x:Static Slider.DecreaseLarge}"
+                                <RepeatButton x:Name="DecreaseLarge"
+                                              Command="{x:Static Slider.DecreaseLarge}"
                                               Foreground="Transparent"
                                               Style="{DynamicResource MahApps.Styles.RepeatButton.Slider.HorizontalTrack.Win10}" />
                             </Track.DecreaseRepeatButton>
                             <Track.IncreaseRepeatButton>
-                                <RepeatButton x:Name="VerticalTrackIncrease"
+                                <RepeatButton x:Name="IncreaseLarge"
                                               Command="{x:Static Slider.IncreaseLarge}"
                                               Foreground="Transparent"
                                               Style="{DynamicResource MahApps.Styles.RepeatButton.Slider.HorizontalTrack.Win10}" />

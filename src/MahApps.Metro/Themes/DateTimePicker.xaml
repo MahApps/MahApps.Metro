@@ -3,387 +3,370 @@
                     xmlns:behaviors="clr-namespace:MahApps.Metro.Behaviors"
                     xmlns:controlzex="urn:controlzex"
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:lang="clr-namespace:MahApps.Metro.Lang"
                     xmlns:mah="clr-namespace:MahApps.Metro.Controls"
-                    xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters"
-                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+                    xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters">
 
-    <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.Shared.xaml" />
-    </ResourceDictionary.MergedDictionaries>
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 
-    <mahConverters:ClockDegreeConverter x:Key="ClockDegreeConverter" TotalParts="60" />
-    <mahConverters:ClockDegreeConverter x:Key="HourDegreeConverter" TotalParts="12" />
+    <!--
+        What a drop-down needs to behave like one. It sits in a style and not on the popup in the
+        template, because what a template sets on one of its own elements a style cannot take back,
+        and PopupStyle is there to be replaced.
+    -->
+    <!--
+        The button along the bottom of the drop-down. It is a command in a flyout and not what the
+        flyout is for, so it brings no fill of its own and takes one under the pointer, the same two
+        greys the days of a calendar take, rather than lying across the drop-down as a slab.
+    -->
+    <Style x:Key="MahApps.Styles.Button.TimePickerBase.Now" TargetType="{x:Type ButtonBase}">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Transparent}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Text}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="8 6" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ButtonBase}">
+                    <Border x:Name="Fill"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="Center"
+                                          RecognizesAccessKey="{TemplateBinding mah:ControlsHelper.RecognizesAccessKey}"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fill" Property="Background" Value="{DynamicResource MahApps.Brushes.Gray9}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Fill" Property="Background" Value="{DynamicResource MahApps.Brushes.Gray8}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 
-    <DataTemplate x:Key="MahApps.Templates.DateTimePicker.FiveMinuteIndicator">
-        <StackPanel Height="57"
-                    Orientation="Horizontal"
-                    RenderTransformOrigin=".5,1">
-            <StackPanel.RenderTransform>
-                <RotateTransform Angle="{Binding Converter={StaticResource ClockDegreeConverter}, Mode=OneTime}" />
-            </StackPanel.RenderTransform>
-            <Rectangle Width="2"
-                       Height="10"
-                       Margin="0 -49 0 0"
-                       Fill="{DynamicResource MahApps.Brushes.Accent3}" />
-        </StackPanel>
-    </DataTemplate>
-
-    <DataTemplate x:Key="MahApps.Templates.DateTimePicker.MinuteIndicator">
-        <StackPanel Height="57"
-                    Orientation="Horizontal"
-                    RenderTransformOrigin=".5,1">
-            <StackPanel.RenderTransform>
-                <RotateTransform Angle="{Binding Converter={StaticResource ClockDegreeConverter}, Mode=OneTime}" />
-            </StackPanel.RenderTransform>
-            <Rectangle Width="1"
-                       Height="5"
-                       Margin="0 -49.75 0 0"
-                       Fill="{DynamicResource MahApps.Brushes.Accent4}" />
-        </StackPanel>
-    </DataTemplate>
-
-    <x:Array x:Key="FiveMinuteKeys" Type="system:Int32">
-        <system:Int32>0</system:Int32>
-        <system:Int32>5</system:Int32>
-        <system:Int32>10</system:Int32>
-        <system:Int32>15</system:Int32>
-        <system:Int32>20</system:Int32>
-        <system:Int32>25</system:Int32>
-        <system:Int32>30</system:Int32>
-        <system:Int32>35</system:Int32>
-        <system:Int32>40</system:Int32>
-        <system:Int32>45</system:Int32>
-        <system:Int32>50</system:Int32>
-        <system:Int32>55</system:Int32>
-    </x:Array>
-
-    <x:Array x:Key="MinuteKeys" Type="system:Int32">
-        <system:Int32>1</system:Int32>
-        <system:Int32>2</system:Int32>
-        <system:Int32>3</system:Int32>
-        <system:Int32>4</system:Int32>
-        <system:Int32>6</system:Int32>
-        <system:Int32>7</system:Int32>
-        <system:Int32>8</system:Int32>
-        <system:Int32>9</system:Int32>
-        <system:Int32>11</system:Int32>
-        <system:Int32>12</system:Int32>
-        <system:Int32>13</system:Int32>
-        <system:Int32>14</system:Int32>
-        <system:Int32>16</system:Int32>
-        <system:Int32>17</system:Int32>
-        <system:Int32>18</system:Int32>
-        <system:Int32>19</system:Int32>
-        <system:Int32>21</system:Int32>
-        <system:Int32>22</system:Int32>
-        <system:Int32>23</system:Int32>
-        <system:Int32>24</system:Int32>
-        <system:Int32>26</system:Int32>
-        <system:Int32>27</system:Int32>
-        <system:Int32>28</system:Int32>
-        <system:Int32>29</system:Int32>
-        <system:Int32>31</system:Int32>
-        <system:Int32>32</system:Int32>
-        <system:Int32>33</system:Int32>
-        <system:Int32>34</system:Int32>
-        <system:Int32>36</system:Int32>
-        <system:Int32>37</system:Int32>
-        <system:Int32>38</system:Int32>
-        <system:Int32>39</system:Int32>
-        <system:Int32>41</system:Int32>
-        <system:Int32>42</system:Int32>
-        <system:Int32>43</system:Int32>
-        <system:Int32>44</system:Int32>
-        <system:Int32>46</system:Int32>
-        <system:Int32>47</system:Int32>
-        <system:Int32>48</system:Int32>
-        <system:Int32>49</system:Int32>
-        <system:Int32>51</system:Int32>
-        <system:Int32>52</system:Int32>
-        <system:Int32>53</system:Int32>
-        <system:Int32>54</system:Int32>
-        <system:Int32>56</system:Int32>
-        <system:Int32>57</system:Int32>
-        <system:Int32>58</system:Int32>
-        <system:Int32>59</system:Int32>
-    </x:Array>
+    <Style x:Key="MahApps.Styles.Popup.TimePickerBase" TargetType="{x:Type Popup}">
+        <Setter Property="AllowsTransparency" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Placement" Value="Bottom" />
+        <Setter Property="PopupAnimation" Value="Fade" />
+        <Setter Property="StaysOpen" Value="False" />
+    </Style>
 
     <Style x:Key="MahApps.Styles.TimePickerBase" TargetType="{x:Type mah:TimePickerBase}">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Control.Background}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.TextBox.Border}" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="ClockStyle" Value="{DynamicResource MahApps.Styles.AnalogClock}" />
         <Setter Property="ContextMenu" Value="{DynamicResource MahApps.TextBox.ContextMenu}" />
         <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control}" />
         <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Content}" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Text}" />
         <Setter Property="HandVisibility" Value="HourMinute" />
         <Setter Property="MinHeight" Value="26" />
+        <Setter Property="NowButtonStyle" Value="{DynamicResource MahApps.Styles.Button.TimePickerBase.Now}" />
         <Setter Property="Padding" Value="4" />
         <Setter Property="PickerVisibility" Value="HourMinute" />
+        <Setter Property="PopupStyle" Value="{DynamicResource MahApps.Styles.Popup.TimePickerBase}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type mah:TimePickerBase}">
-                    <Grid x:Name="PART_Root">
+                    <!--  whole device pixels for everything inside the frame, the way Controls.TextBox.xaml does it  -->
+                    <Grid x:Name="PART_Root" UseLayoutRounding="True">
                         <Border x:Name="Base"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
-                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-
-                        <Grid x:Name="PART_InnerGrid" Margin="{TemplateBinding BorderThickness}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition x:Name="TextColumn" Width="*" />
-                                <ColumnDefinition x:Name="ClearButtonColumn" Width="Auto" />
-                                <ColumnDefinition x:Name="ButtonColumn" Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition x:Name="ButtonRow" Height="*" />
-                            </Grid.RowDefinitions>
-
-                            <DatePickerTextBox x:Name="PART_TextBox"
-                                               Grid.Row="1"
-                                               Grid.Column="0"
-                                               Margin="0"
-                                               Padding="{TemplateBinding Padding}"
-                                               HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                               VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                               mah:TextBoxHelper.Watermark="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(mah:TextBoxHelper.Watermark), Mode=OneWay}"
-                                               mah:TextBoxHelper.WatermarkAlignment="{TemplateBinding mah:TextBoxHelper.WatermarkAlignment}"
-                                               mah:TextBoxHelper.WatermarkTrimming="{TemplateBinding mah:TextBoxHelper.WatermarkTrimming}"
-                                               CaretBrush="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                               ContextMenu="{TemplateBinding ContextMenu}"
-                                               Focusable="{TemplateBinding Focusable}"
-                                               FontFamily="{TemplateBinding FontFamily}"
-                                               FontSize="{TemplateBinding FontSize}"
-                                               Foreground="{TemplateBinding Foreground}"
-                                               IsReadOnly="{Binding Path=IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
-                                               SelectionBrush="{DynamicResource MahApps.Brushes.Highlight}"
-                                               Style="{DynamicResource MahApps.Styles.DatePickerTextBox.TimePickerBase}">
-                                <i:Interaction.Behaviors>
-                                    <behaviors:DatePickerTextBoxBehavior />
-                                </i:Interaction.Behaviors>
-                            </DatePickerTextBox>
-
-                            <ContentControl x:Name="PART_FloatingMessageContainer"
-                                            Grid.Row="0"
-                                            Grid.Column="0"
-                                            Margin="4 0"
-                                            Style="{DynamicResource MahApps.Styles.ContentControl.FloatingMessageContainer}">
-                                <ContentControl.Height>
-                                    <MultiBinding Converter="{mahConverters:MathMultiplyConverter}" FallbackValue="0">
-                                        <Binding ElementName="PART_FloatingMessage"
-                                                 Mode="OneWay"
-                                                 Path="ActualHeight" />
-                                        <Binding ElementName="PART_FloatingMessageContainer"
-                                                 Mode="OneWay"
-                                                 Path="Opacity" />
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                            <Grid x:Name="PART_InnerGrid">
+                                <Grid.Clip>
+                                    <!--  a clip lives in the coordinates of the element it sits on, so it takes the size of this grid and the corners the border leaves over  -->
+                                    <MultiBinding Converter="{x:Static mahConverters:ClipGeometryConverter.Instance}">
+                                        <Binding ElementName="PART_InnerGrid" Path="ActualWidth" />
+                                        <Binding ElementName="PART_InnerGrid" Path="ActualHeight" />
+                                        <Binding ElementName="Base" Path="CornerRadius" />
+                                        <Binding ElementName="Base" Path="BorderThickness" />
+                                        <Binding ElementName="Base" Path="Padding" />
                                     </MultiBinding>
-                                </ContentControl.Height>
-                                <TextBlock x:Name="PART_FloatingMessage"
-                                           HorizontalAlignment="Stretch"
-                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                           Foreground="{TemplateBinding Foreground}"
-                                           Style="{DynamicResource MahApps.Styles.TextBlock.AutoCollapsing}"
-                                           Text="{TemplateBinding mah:TextBoxHelper.Watermark}"
-                                           TextAlignment="{TemplateBinding mah:TextBoxHelper.WatermarkAlignment}"
-                                           TextTrimming="{TemplateBinding mah:TextBoxHelper.WatermarkTrimming}">
-                                    <TextBlock.RenderTransform>
-                                        <TranslateTransform x:Name="FloatingMessageTransform">
-                                            <TranslateTransform.Y>
-                                                <MultiBinding Converter="{mahConverters:MathSubtractConverter}" FallbackValue="0">
-                                                    <Binding ElementName="PART_FloatingMessage"
-                                                             Mode="OneWay"
-                                                             Path="ActualHeight" />
-                                                    <Binding ElementName="PART_FloatingMessageContainer"
-                                                             Mode="OneWay"
-                                                             Path="ActualHeight" />
-                                                </MultiBinding>
-                                            </TranslateTransform.Y>
-                                        </TranslateTransform>
-                                    </TextBlock.RenderTransform>
-                                </TextBlock>
-                            </ContentControl>
+                                </Grid.Clip>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition x:Name="TextColumn" Width="*" />
+                                    <ColumnDefinition x:Name="ClearButtonColumn" Width="Auto" />
+                                    <ColumnDefinition x:Name="ButtonColumn" Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition x:Name="ButtonRow" Height="*" />
+                                </Grid.RowDefinitions>
 
-                            <Button x:Name="PART_ClearText"
-                                    Grid.Row="0"
-                                    Grid.RowSpan="2"
-                                    Grid.Column="1"
-                                    Width="{TemplateBinding mah:TextBoxHelper.ButtonWidth}"
-                                    Command="{TemplateBinding mah:TextBoxHelper.ButtonCommand}"
-                                    CommandParameter="{TemplateBinding mah:TextBoxHelper.ButtonCommandParameter}"
-                                    CommandTarget="{TemplateBinding mah:TextBoxHelper.ButtonCommandTarget}"
-                                    Content="{TemplateBinding mah:TextBoxHelper.ButtonContent}"
-                                    ContentTemplate="{TemplateBinding mah:TextBoxHelper.ButtonContentTemplate}"
-                                    Focusable="False"
-                                    FontFamily="{TemplateBinding mah:TextBoxHelper.ButtonFontFamily}"
-                                    FontSize="{TemplateBinding mah:TextBoxHelper.ButtonFontSize}"
-                                    IsTabStop="False"
-                                    Style="{DynamicResource MahApps.Styles.Button.Chromeless}"
-                                    Template="{TemplateBinding mah:TextBoxHelper.ButtonTemplate}"
-                                    Visibility="Visible" />
+                                <DatePickerTextBox x:Name="PART_TextBox"
+                                                   Grid.Row="1"
+                                                   Grid.Column="0"
+                                                   Margin="0"
+                                                   Padding="{TemplateBinding Padding}"
+                                                   HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                   VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                   mah:TextBoxHelper.Watermark="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(mah:TextBoxHelper.Watermark), Mode=OneWay}"
+                                                   mah:TextBoxHelper.WatermarkAlignment="{TemplateBinding mah:TextBoxHelper.WatermarkAlignment}"
+                                                   mah:TextBoxHelper.WatermarkTrimming="{TemplateBinding mah:TextBoxHelper.WatermarkTrimming}"
+                                                   CaretBrush="{DynamicResource MahApps.Brushes.ThemeForeground}"
+                                                   ContextMenu="{TemplateBinding ContextMenu}"
+                                                   Focusable="{TemplateBinding Focusable}"
+                                                   FontFamily="{TemplateBinding FontFamily}"
+                                                   FontSize="{TemplateBinding FontSize}"
+                                                   Foreground="{TemplateBinding Foreground}"
+                                                   IsReadOnly="{Binding Path=IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
+                                                   SelectionBrush="{DynamicResource MahApps.Brushes.Highlight}"
+                                                   Style="{DynamicResource MahApps.Styles.DatePickerTextBox.TimePickerBase}">
+                                    <i:Interaction.Behaviors>
+                                        <behaviors:DatePickerTextBoxBehavior />
+                                    </i:Interaction.Behaviors>
+                                </DatePickerTextBox>
 
-                            <Button x:Name="PART_Button"
-                                    Grid.Row="0"
-                                    Grid.RowSpan="2"
-                                    Grid.Column="2"
-                                    Width="{TemplateBinding mah:TextBoxHelper.ButtonWidth}"
-                                    Content="{TemplateBinding mah:DatePickerHelper.DropDownButtonContent}"
-                                    ContentTemplate="{TemplateBinding mah:DatePickerHelper.DropDownButtonContentTemplate}"
-                                    Focusable="False"
-                                    FontFamily="{TemplateBinding mah:DatePickerHelper.DropDownButtonFontFamily}"
-                                    FontSize="{TemplateBinding mah:DatePickerHelper.DropDownButtonFontSize}"
-                                    IsTabStop="False"
-                                    Style="{DynamicResource MahApps.Styles.Button.Chromeless}" />
-
-                            <controlzex:PopupEx x:Name="PART_Popup"
-                                                Grid.Row="1"
+                                <ContentControl x:Name="PART_FloatingMessageContainer"
+                                                Grid.Row="0"
                                                 Grid.Column="0"
-                                                Grid.ColumnSpan="2"
-                                                AllowsTransparency="True"
-                                                Focusable="False"
-                                                Placement="Bottom"
-                                                PlacementTarget="{Binding ElementName=PART_Root}"
-                                                PopupAnimation="Fade"
-                                                StaysOpen="False">
-                                <Border x:Name="PART_PopupBorder"
-                                        Background="{DynamicResource MahApps.Brushes.Control.Background}"
-                                        BorderBrush="{DynamicResource MahApps.Brushes.Control.Border}"
-                                        BorderThickness="1">
-                                    <StackPanel x:Name="PART_PopupContainer" Background="Transparent">
-                                        <ContentPresenter x:Name="PART_Calendar"
-                                                          Margin="2 0"
-                                                          Focusable="False"
-                                                          Visibility="Collapsed" />
-                                        <Grid VerticalAlignment="Center">
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="*" />
-                                            </Grid.RowDefinitions>
-                                            <Border x:Name="PART_Clock"
-                                                    Grid.Row="0"
-                                                    Width="120"
-                                                    Height="120"
-                                                    Margin="0 5 5 0"
-                                                    HorizontalAlignment="Center"
-                                                    BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
-                                                    BorderThickness="2"
-                                                    CornerRadius="75">
-                                                <Canvas HorizontalAlignment="Center">
-                                                    <ItemsControl Focusable="False"
-                                                                  IsTabStop="False"
-                                                                  ItemTemplate="{StaticResource MahApps.Templates.DateTimePicker.FiveMinuteIndicator}"
-                                                                  ItemsSource="{StaticResource FiveMinuteKeys}">
-                                                        <ItemsControl.ItemsPanel>
-                                                            <ItemsPanelTemplate>
-                                                                <Canvas IsItemsHost="True" />
-                                                            </ItemsPanelTemplate>
-                                                        </ItemsControl.ItemsPanel>
-                                                    </ItemsControl>
-                                                    <ItemsControl Focusable="False"
-                                                                  IsTabStop="False"
-                                                                  ItemTemplate="{StaticResource MahApps.Templates.DateTimePicker.MinuteIndicator}"
-                                                                  ItemsSource="{StaticResource MinuteKeys}">
-                                                        <ItemsControl.ItemsPanel>
-                                                            <ItemsPanelTemplate>
-                                                                <Canvas IsItemsHost="True" />
-                                                            </ItemsPanelTemplate>
-                                                        </ItemsControl.ItemsPanel>
-                                                    </ItemsControl>
-                                                    <Rectangle x:Name="PART_MinuteHand"
-                                                               Canvas.Top="6"
-                                                               Width="2"
-                                                               Height="51"
-                                                               HorizontalAlignment="Center"
-                                                               Fill="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                                               RenderTransformOrigin=".5,1">
-                                                        <Rectangle.RenderTransform>
-                                                            <RotateTransform Angle="{Binding Path=SelectedDateTime, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ClockDegreeConverter}, ConverterParameter='m', Mode=OneWay}" />
-                                                        </Rectangle.RenderTransform>
-                                                    </Rectangle>
-                                                    <Rectangle x:Name="PART_HourHand"
-                                                               Canvas.Top="27"
-                                                               Width="2"
-                                                               Height="30"
-                                                               HorizontalAlignment="Center"
-                                                               Fill="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                                               RenderTransformOrigin=".5,1">
-                                                        <Rectangle.RenderTransform>
-                                                            <RotateTransform Angle="{Binding Path=SelectedDateTime, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource HourDegreeConverter}, ConverterParameter='h', Mode=OneWay}" />
-                                                        </Rectangle.RenderTransform>
-                                                    </Rectangle>
-                                                    <Ellipse Canvas.Left="-2"
-                                                             Canvas.Top="54"
-                                                             Width="6"
-                                                             Height="6"
-                                                             Fill="{DynamicResource MahApps.Brushes.ThemeForeground}" />
-                                                    <Rectangle x:Name="PART_SecondHand"
-                                                               Canvas.Left="0.75"
-                                                               Canvas.Top="6"
-                                                               Width="1"
-                                                               Height="61"
-                                                               Margin="0 5 0 0"
-                                                               HorizontalAlignment="Center"
-                                                               Fill="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                                               Opacity=".25"
-                                                               RenderTransformOrigin=".5,.75">
-                                                        <Rectangle.RenderTransform>
-                                                            <RotateTransform Angle="{Binding Path=SelectedDateTime, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ClockDegreeConverter}, ConverterParameter='s', Mode=OneWay}" />
-                                                        </Rectangle.RenderTransform>
-                                                    </Rectangle>
-                                                </Canvas>
-                                            </Border>
-                                            <Grid x:Name="PART_ClockPartSelectorsHolder"
-                                                  Grid.Row="1"
-                                                  Margin="5"
-                                                  HorizontalAlignment="Center"
-                                                  VerticalAlignment="Center">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <ComboBox x:Name="PART_HourPicker"
-                                                          Grid.Column="0"
-                                                          FontFamily="{TemplateBinding FontFamily}"
-                                                          FontSize="{TemplateBinding FontSize}"
-                                                          ItemStringFormat="{TemplateBinding HoursItemStringFormat}"
-                                                          ItemsSource="{TemplateBinding SourceHours}" />
-                                                <Label x:Name="PART_HourMinuteColon"
-                                                       Grid.Column="1"
-                                                       Content=":"
-                                                       Visibility="Collapsed" />
-                                                <ComboBox x:Name="PART_MinutePicker"
-                                                          Grid.Column="2"
-                                                          FontFamily="{TemplateBinding FontFamily}"
-                                                          FontSize="{TemplateBinding FontSize}"
-                                                          ItemStringFormat="{TemplateBinding MinutesItemStringFormat}"
-                                                          ItemsSource="{TemplateBinding SourceMinutes}" />
-                                                <Label x:Name="PART_MinuteSecondColon"
-                                                       Grid.Column="3"
-                                                       Content=":"
-                                                       Visibility="Collapsed" />
-                                                <ComboBox x:Name="PART_SecondPicker"
-                                                          Grid.Column="4"
-                                                          FontFamily="{TemplateBinding FontFamily}"
-                                                          FontSize="{TemplateBinding FontSize}"
-                                                          ItemStringFormat="{TemplateBinding SecondsItemStringFormat}"
-                                                          ItemsSource="{TemplateBinding SourceSeconds}" />
-                                                <ComboBox x:Name="PART_AmPmSwitcher"
-                                                          Grid.Column="5"
-                                                          FontFamily="{TemplateBinding FontFamily}"
-                                                          FontSize="{TemplateBinding FontSize}" />
-                                            </Grid>
+                                                Margin="4 0"
+                                                Style="{DynamicResource MahApps.Styles.ContentControl.FloatingMessageContainer}">
+                                    <ContentControl.Height>
+                                        <MultiBinding Converter="{mahConverters:MathMultiplyConverter}" FallbackValue="0">
+                                            <Binding ElementName="PART_FloatingMessage"
+                                                     Mode="OneWay"
+                                                     Path="ActualHeight" />
+                                            <Binding ElementName="PART_FloatingMessageContainer"
+                                                     Mode="OneWay"
+                                                     Path="Opacity" />
+                                        </MultiBinding>
+                                    </ContentControl.Height>
+                                    <TextBlock x:Name="PART_FloatingMessage"
+                                               HorizontalAlignment="Stretch"
+                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                               Foreground="{TemplateBinding Foreground}"
+                                               Style="{DynamicResource MahApps.Styles.TextBlock.AutoCollapsing}"
+                                               Text="{TemplateBinding mah:TextBoxHelper.Watermark}"
+                                               TextAlignment="{TemplateBinding mah:TextBoxHelper.WatermarkAlignment}"
+                                               TextTrimming="{TemplateBinding mah:TextBoxHelper.WatermarkTrimming}">
+                                        <TextBlock.RenderTransform>
+                                            <TranslateTransform x:Name="FloatingMessageTransform">
+                                                <TranslateTransform.Y>
+                                                    <MultiBinding Converter="{mahConverters:MathSubtractConverter}" FallbackValue="0">
+                                                        <Binding ElementName="PART_FloatingMessage"
+                                                                 Mode="OneWay"
+                                                                 Path="ActualHeight" />
+                                                        <Binding ElementName="PART_FloatingMessageContainer"
+                                                                 Mode="OneWay"
+                                                                 Path="ActualHeight" />
+                                                    </MultiBinding>
+                                                </TranslateTransform.Y>
+                                            </TranslateTransform>
+                                        </TextBlock.RenderTransform>
+                                    </TextBlock>
+                                </ContentControl>
+
+                                <Grid x:Name="PART_ButtonsHost"
+                                      Grid.Row="0"
+                                      Grid.RowSpan="2"
+                                      Grid.Column="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <ItemsControl x:Name="PART_Buttons"
+                                                  mah:TextBoxHelper.ButtonTemplate="{TemplateBinding mah:TextBoxHelper.ButtonTemplate}"
+                                                  Focusable="False"
+                                                  IsTabStop="False"
+                                                  ItemContainerStyle="{DynamicResource MahApps.Styles.TextBoxButton}"
+                                                  ItemsSource="{TemplateBinding mah:TextBoxHelper.Buttons}">
+                                        <Grid.Column>
+                                            <MultiBinding Converter="{x:Static mahConverters:ButtonsPlacementToColumnConverter.Instance}">
+                                                <Binding Mode="OneWay"
+                                                         Path="(mah:TextBoxHelper.ButtonsAlignment)"
+                                                         RelativeSource="{RelativeSource TemplatedParent}" />
+                                                <Binding Mode="OneWay"
+                                                         Path="(mah:TextBoxHelper.ButtonsPlacement)"
+                                                         RelativeSource="{RelativeSource TemplatedParent}" />
+                                            </MultiBinding>
+                                        </Grid.Column>
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+
+                                    <Button x:Name="PART_ClearText"
+                                            Width="{TemplateBinding mah:TextBoxHelper.ButtonWidth}"
+                                            AutomationProperties.Name="{x:Static lang:Automation.Clear}"
+                                            Command="{TemplateBinding mah:TextBoxHelper.ButtonCommand}"
+                                            CommandParameter="{TemplateBinding mah:TextBoxHelper.ButtonCommandParameter}"
+                                            CommandTarget="{TemplateBinding mah:TextBoxHelper.ButtonCommandTarget}"
+                                            Content="{TemplateBinding mah:TextBoxHelper.ButtonContent}"
+                                            ContentTemplate="{TemplateBinding mah:TextBoxHelper.ButtonContentTemplate}"
+                                            Focusable="False"
+                                            FontFamily="{TemplateBinding mah:TextBoxHelper.ButtonFontFamily}"
+                                            FontSize="{TemplateBinding mah:TextBoxHelper.ButtonFontSize}"
+                                            IsTabStop="False"
+                                            Style="{DynamicResource MahApps.Styles.Button.Chromeless}"
+                                            Template="{TemplateBinding mah:TextBoxHelper.ButtonTemplate}"
+                                            Visibility="Visible">
+                                        <Grid.Column>
+                                            <MultiBinding Converter="{x:Static mahConverters:ButtonsPlacementToColumnConverter.ClearButton}">
+                                                <Binding Mode="OneWay"
+                                                         Path="(mah:TextBoxHelper.ButtonsAlignment)"
+                                                         RelativeSource="{RelativeSource TemplatedParent}" />
+                                                <Binding Mode="OneWay"
+                                                         Path="(mah:TextBoxHelper.ButtonsPlacement)"
+                                                         RelativeSource="{RelativeSource TemplatedParent}" />
+                                            </MultiBinding>
+                                        </Grid.Column>
+                                    </Button>
+                                </Grid>
+
+                                <Button x:Name="PART_Button"
+                                        Grid.Row="0"
+                                        Grid.RowSpan="2"
+                                        Grid.Column="2"
+                                        Width="{TemplateBinding mah:TextBoxHelper.ButtonWidth}"
+                                        AutomationProperties.Name="{x:Static lang:Automation.ShowCalendar}"
+                                        Content="{TemplateBinding mah:DatePickerHelper.DropDownButtonContent}"
+                                        ContentTemplate="{TemplateBinding mah:DatePickerHelper.DropDownButtonContentTemplate}"
+                                        Focusable="False"
+                                        FontFamily="{TemplateBinding mah:DatePickerHelper.DropDownButtonFontFamily}"
+                                        FontSize="{TemplateBinding mah:DatePickerHelper.DropDownButtonFontSize}"
+                                        IsTabStop="False"
+                                        Style="{DynamicResource MahApps.Styles.Button.Chromeless}" />
+
+                                <controlzex:PopupEx x:Name="PART_Popup"
+                                                    Grid.Row="1"
+                                                    Grid.Column="0"
+                                                    Grid.ColumnSpan="2"
+                                                    PlacementTarget="{Binding ElementName=PART_Root}"
+                                                    Style="{TemplateBinding PopupStyle}">
+                                    <Border x:Name="PART_PopupBorder"
+                                            Background="{DynamicResource MahApps.Brushes.Control.Background}"
+                                            BorderBrush="{TemplateBinding mah:DatePickerHelper.DropDownBorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                                        <Grid x:Name="ContentGrid">
+                                            <Grid.Clip>
+                                                <!--  a clip lives in the coordinates of the element it sits on, so it takes the size of this grid and the corners the border leaves over  -->
+                                                <MultiBinding Converter="{x:Static mahConverters:ClipGeometryConverter.Instance}">
+                                                    <Binding ElementName="ContentGrid" Path="ActualWidth" />
+                                                    <Binding ElementName="ContentGrid" Path="ActualHeight" />
+                                                    <Binding ElementName="PART_PopupBorder" Path="CornerRadius" />
+                                                    <Binding ElementName="PART_PopupBorder" Path="BorderThickness" />
+                                                    <Binding ElementName="PART_PopupBorder" Path="Padding" />
+                                                </MultiBinding>
+                                            </Grid.Clip>
+                                            <StackPanel Background="Transparent">
+                                                <StackPanel x:Name="PART_PopupContainer" Background="Transparent">
+                                                    <ContentPresenter x:Name="PART_Calendar"
+                                                                      Margin="2 0"
+                                                                      Focusable="False"
+                                                                      Visibility="Collapsed" />
+                                                    <Grid VerticalAlignment="Center">
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="*" />
+                                                        </Grid.RowDefinitions>
+                                                        <mah:AnalogClock x:Name="PART_Clock"
+                                                                         Grid.Row="0"
+                                                                         Width="{TemplateBinding ClockSize}"
+                                                                         Height="{TemplateBinding ClockSize}"
+                                                                         Margin="0 5 5 0"
+                                                                         HorizontalAlignment="Center"
+                                                                         HandVisibility="{TemplateBinding HandVisibility}"
+                                                                         Style="{TemplateBinding ClockStyle}"
+                                                                         Time="{Binding Path=SelectedDateTime, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+                                                        <Grid x:Name="PART_ClockPartSelectorsHolder"
+                                                              Grid.Row="1"
+                                                              Margin="5"
+                                                              HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <ComboBox x:Name="PART_HourPicker"
+                                                                      Grid.Column="0"
+                                                                      FontFamily="{TemplateBinding FontFamily}"
+                                                                      FontSize="{TemplateBinding FontSize}"
+                                                                      ItemStringFormat="{TemplateBinding HoursItemStringFormat}"
+                                                                      ItemsSource="{TemplateBinding SourceHours}" />
+                                                            <Label x:Name="PART_HourMinuteColon"
+                                                                   Grid.Column="1"
+                                                                   Content=":"
+                                                                   Visibility="Collapsed" />
+                                                            <ComboBox x:Name="PART_MinutePicker"
+                                                                      Grid.Column="2"
+                                                                      FontFamily="{TemplateBinding FontFamily}"
+                                                                      FontSize="{TemplateBinding FontSize}"
+                                                                      ItemStringFormat="{TemplateBinding MinutesItemStringFormat}"
+                                                                      ItemsSource="{TemplateBinding SourceMinutes}" />
+                                                            <Label x:Name="PART_MinuteSecondColon"
+                                                                   Grid.Column="3"
+                                                                   Content=":"
+                                                                   Visibility="Collapsed" />
+                                                            <ComboBox x:Name="PART_SecondPicker"
+                                                                      Grid.Column="4"
+                                                                      FontFamily="{TemplateBinding FontFamily}"
+                                                                      FontSize="{TemplateBinding FontSize}"
+                                                                      ItemStringFormat="{TemplateBinding SecondsItemStringFormat}"
+                                                                      ItemsSource="{TemplateBinding SourceSeconds}" />
+                                                            <ComboBox x:Name="PART_AmPmSwitcher"
+                                                                      Grid.Column="5"
+                                                                      FontFamily="{TemplateBinding FontFamily}"
+                                                                      FontSize="{TemplateBinding FontSize}" />
+                                                        </Grid>
+                                                    </Grid>
+                                                </StackPanel>
+
+                                                <!--  Puts the picker on the here and now, the time of day along with the date.  -->
+                                                <Button x:Name="PART_NowButton"
+                                                        Margin="5 0 5 5"
+                                                        HorizontalAlignment="Stretch"
+                                                        Content="{TemplateBinding NowButtonContent}"
+                                                        FontFamily="{TemplateBinding FontFamily}"
+                                                        FontSize="{TemplateBinding FontSize}"
+                                                        Style="{TemplateBinding NowButtonStyle}"
+                                                        Visibility="{TemplateBinding IsNowButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                            </StackPanel>
                                         </Grid>
-                                    </StackPanel>
-                                </Border>
-                            </controlzex:PopupEx>
-                        </Grid>
+                                    </Border>
+                                </controlzex:PopupEx>
+                            </Grid>
+                        </Border>
+
+                        <!--
+                            The edge the WinUI set draws a little stronger, and the accent while the
+                            control has the caret. It is a frame of its own carrying nothing but that
+                            edge, so that it follows the corners of the one behind it, and a set that
+                            leaves ControlsHelper.BottomBorderBrush unset draws none of it.
+                        -->
+                        <Border x:Name="BottomEdge"
+                                BorderBrush="{TemplateBinding mah:ControlsHelper.BottomBorderBrush}"
+                                BorderThickness="0 0 0 2"
+                                CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                                IsHitTestVisible="False"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
 
                         <Border x:Name="DisabledVisualElement"
                                 Background="{DynamicResource MahApps.Brushes.Control.Disabled}"
@@ -423,10 +406,32 @@
                             <Setter TargetName="PART_ClearText" Property="Visibility" Value="Collapsed" />
                         </MultiTrigger>
 
+                        <!--
+                            The delete button of a UWP box is there while the caret is in it and
+                            something is written in it, and the two Windows sets ask for that rule
+                            with TextBoxHelper.ClearTextButtonFollowsFocus. A button carrying a
+                            command of the application's own is not that button and stays put.
+                        -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="mah:TextBoxHelper.ClearTextButton" Value="True" />
+                                <Condition Property="mah:TextBoxHelper.ClearTextButtonFollowsFocus" Value="True" />
+                                <Condition Property="mah:TextBoxHelper.HasText" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_ClearText" Property="Visibility" Value="Collapsed" />
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="mah:TextBoxHelper.ClearTextButton" Value="True" />
+                                <Condition Property="mah:TextBoxHelper.ClearTextButtonFollowsFocus" Value="True" />
+                                <Condition Property="IsKeyboardFocusWithin" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_ClearText" Property="Visibility" Value="Collapsed" />
+                        </MultiTrigger>
                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=(mah:TextBoxHelper.ButtonsAlignment)}" Value="Left">
                             <Setter TargetName="ButtonColumn" Property="Width" Value="*" />
                             <Setter TargetName="PART_Button" Property="Grid.Column" Value="0" />
-                            <Setter TargetName="PART_ClearText" Property="Grid.Column" Value="1" />
+                            <Setter TargetName="PART_ButtonsHost" Property="Grid.Column" Value="1" />
                             <Setter TargetName="PART_FloatingMessageContainer" Property="Grid.Column" Value="2" />
                             <Setter TargetName="PART_TextBox" Property="Grid.Column" Value="2" />
                             <Setter TargetName="TextColumn" Property="Width" Value="Auto" />
@@ -436,16 +441,43 @@
                             <Setter TargetName="Base" Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(mah:ControlsHelper.MouseOverBorderBrush)}" />
                         </Trigger>
                         <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="True">
-                            <Setter TargetName="Base" Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(mah:ControlsHelper.FocusBorderBrush)}" />
                             <Setter TargetName="PART_FloatingMessage" Property="Foreground" Value="{DynamicResource MahApps.Brushes.TextBlock.FloatingMessage}" />
                             <Setter TargetName="PART_FloatingMessage" Property="Opacity" Value="1" />
                         </Trigger>
+                        <!--
+                            A set that draws an edge of its own says the focus with that edge, the way
+                            WinUI does it, and the frame behind it stays the colour it was. One that
+                            leaves the edge unset says it with the frame, which is what the Metro and
+                            the Windows 10 picker have always done.
+                        -->
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="Base" Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(mah:ControlsHelper.FocusBorderBrush)}" />
+                            <Setter TargetName="BottomEdge" Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(mah:ControlsHelper.FocusBorderBrush)}" />
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                                <Condition Property="mah:ControlsHelper.BottomBorderBrush" Value="{x:Null}" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Base" Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(mah:ControlsHelper.FocusBorderBrush)}" />
+                            <Setter TargetName="BottomEdge" Property="BorderBrush" Value="{x:Null}" />
+                        </MultiTrigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="DisabledVisualElement" Property="Opacity" Value="0.6" />
                         </Trigger>
+                        <!--
+                            A set that draws no veil over a picker that is switched off says it with
+                            the colours instead, the way the text box of that set does: the frame and
+                            the edge take the disabled stroke, and the style turns the fill and the
+                            text down with them.
+                        -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsEnabled" Value="False" />
+                                <Condition Property="mah:ControlsHelper.DisabledVisualElementVisibility" Value="Collapsed" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Base" Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(mah:ControlsHelper.DisabledBorderBrush)}" />
+                            <Setter TargetName="BottomEdge" Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(mah:ControlsHelper.DisabledBorderBrush)}" />
+                        </MultiTrigger>
                         <Trigger Property="IsReadOnly" Value="True">
                             <Setter TargetName="PART_Button" Property="IsEnabled" Value="False" />
                             <Setter TargetName="PART_Calendar" Property="IsHitTestVisible" Value="False" />
@@ -466,6 +498,10 @@
                         </Trigger>
                         <Trigger Property="IsDatePickerVisible" Value="True">
                             <Setter TargetName="PART_Calendar" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <!--  the same drop down carries a clock alone on a TimePicker, and the button has to say so  -->
+                        <Trigger Property="IsDatePickerVisible" Value="False">
+                            <Setter TargetName="PART_Button" Property="AutomationProperties.Name" Value="{x:Static lang:Automation.ShowClock}" />
                         </Trigger>
 
                         <Trigger SourceName="PART_ClearText" Property="IsMouseOver" Value="True">
@@ -502,6 +538,7 @@
         <Setter Property="mah:ControlsHelper.MouseOverBorderBrush" Value="{DynamicResource MahApps.Brushes.TextBox.Border.MouseOver}" />
 
         <!--  Modern - Calendar14  -->
+        <Setter Property="mah:DatePickerHelper.DropDownBorderBrush" Value="{DynamicResource MahApps.Brushes.Control.Border}" />
         <Setter Property="mah:DatePickerHelper.DropDownButtonContent" Value="M 34.0047,52.0073L 31.0042,52.0073L 31.0042,38.5053C 29.6649,39.8964 28.157,40.7849 26.3412,41.4502L 26.3412,37.7553C 27.2998,37.4474 28.3405,36.8645 29.4634,36.0068C 30.5862,35.149 31.3572,34.1483 31.7762,33.0046L 34.0047,33.0046L 34.0047,52.0073 Z M 45.0063,52.0073L 45.0063,48.0067L 37.0052,48.0067L 37.0052,45.0063L 45.0063,33.0046L 48.0067,33.0046L 48.0067,45.0063L 50.007,45.0063L 50.007,48.0067L 48.0067,48.0067L 48.0067,52.0073L 45.0063,52.0073 Z M 45.0063,45.0063L 45.0063,38.2555L 40.2556,45.0063L 45.0063,45.0063 Z M 18.0025,57.0082L 18.0025,23.0033L 23.0032,23.0033L 23.0032,20.0029C 23.0033,18.898 23.8988,18.0026 25.0035,18.0026L 29.004,18.0026C 30.1087,18.0026 31.0042,18.898 31.0043,20.0026L 31.0043,23.0033L 45.0063,23.0033L 45.0062,20.0026C 45.0062,18.8979 45.9018,18.0023 47.0065,18.0023L 51.0071,18.0023C 52.1118,18.0023 53.0074,18.8979 53.0074,20.0026L 53.0074,23.0033L 58.0081,23.0033L 58.0081,57.0082L 18.0025,57.0082 Z M 21.0029,54.0078L 55.0076,54.0078L 55.0076,31.0044L 21.0029,31.0044L 21.0029,54.0078 Z M 48.5067,20.0029C 47.6782,20.0029 47.0065,20.6746 47.0065,21.5031L 47.0065,24.5035C 47.0065,25.3321 47.6782,26.0038 48.5067,26.0038L 49.5068,26.0038C 50.3354,26.0038 51.007,25.3321 51.007,24.5035L 51.007,21.5031C 51.007,20.6746 50.3354,20.0029 49.5068,20.0029L 48.5067,20.0029 Z M 26.5037,20.0029C 25.6751,20.0029 25.0035,20.6745 25.0035,21.5031L 25.0035,24.5035C 25.0035,25.3321 25.6751,26.0037 26.5037,26.0037L 27.5038,26.0037C 28.3324,26.0037 29.004,25.3321 29.004,24.5035L 29.004,21.5031C 29.004,20.6745 28.3324,20.0029 27.5038,20.0029L 26.5037,20.0029 Z" />
         <Setter Property="mah:DatePickerHelper.DropDownButtonContentTemplate">
             <Setter.Value>
@@ -509,7 +546,7 @@
                     <mah:PathIcon Width="{Binding RelativeSource={RelativeSource AncestorType=mah:TimePickerBase}, Path=(mah:TextBoxHelper.ButtonWidth), Mode=OneWay}"
                                   Height="{Binding RelativeSource={RelativeSource AncestorType=mah:TimePickerBase}, Path=(mah:TextBoxHelper.ButtonWidth), Mode=OneWay}"
                                   Padding="3"
-                                  Data="{Binding Mode=OneWay}" />
+                                  Data="{Binding Mode=OneWay, TargetNullValue={x:Null}}" />
                 </DataTemplate>
             </Setter.Value>
         </Setter>
@@ -522,14 +559,251 @@
         <Setter Property="mah:TextBoxHelper.IsMonitoring" Value="True" />
     </Style>
 
-    <Style BasedOn="{StaticResource MahApps.Styles.TimePickerBase}" TargetType="{x:Type mah:DateTimePicker}">
+    <Style x:Key="MahApps.Styles.DateTimePicker"
+           BasedOn="{StaticResource MahApps.Styles.TimePickerBase}"
+           TargetType="{x:Type mah:DateTimePicker}">
         <Setter Property="CalendarStyle" Value="{DynamicResource MahApps.Styles.Calendar.DateTimePicker}" />
         <Setter Property="IsTodayHighlighted" Value="True" />
         <Setter Property="mah:TextBoxHelper.Watermark" Value="Select a date" />
     </Style>
 
-    <Style BasedOn="{StaticResource MahApps.Styles.TimePickerBase}" TargetType="{x:Type mah:TimePicker}">
+    <Style BasedOn="{StaticResource MahApps.Styles.DateTimePicker}" TargetType="{x:Type mah:DateTimePicker}" />
+
+    <Style x:Key="MahApps.Styles.TimePicker"
+           BasedOn="{StaticResource MahApps.Styles.TimePickerBase}"
+           TargetType="{x:Type mah:TimePicker}">
         <Setter Property="mah:DatePickerHelper.DropDownButtonContent" Value="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
         <Setter Property="mah:TextBoxHelper.Watermark" Value="Select a time" />
     </Style>
+
+    <Style BasedOn="{StaticResource MahApps.Styles.TimePicker}" TargetType="{x:Type mah:TimePicker}" />
+
+    <!--
+        The Windows 10 and the WinUI set. Neither of them draws a clock face, because neither
+        Windows 10 nor Fluent has one: the columns are the whole time selection there. The field
+        takes the chrome its text boxes wear, from Styles/Controls.TextBox.xaml, and the columns in
+        the drop-down are plain ComboBoxes with no style of their own, so an implicit style reaches
+        them. That style sits in Style.Resources of the picker rather than in the application, which
+        is what keeps it off every other ComboBox: a lookup from inside a template walks up to the
+        Style.Resources of the templated parent, so the drop-down sees it and nothing else does.
+    -->
+
+    <Style x:Key="MahApps.Styles.ComboBoxItem.TimePickerBase.Win10" TargetType="{x:Type ComboBoxItem}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Text}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12 6" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                    <Border x:Name="Border"
+                            Margin="{TemplateBinding Margin}"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                        <ContentPresenter x:Name="ContentPresenter"
+                                          Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="Center"
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Border" Property="Background" Value="{DynamicResource MahApps.Brushes.Gray8}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Border" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                            <Setter TargetName="ContentPresenter" Property="TextElement.Foreground" Value="{DynamicResource MahApps.Brushes.IdealForeground}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value=".5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="mah:FocusVisualHelper.FocusVisualStyle" Value="{DynamicResource MahApps.Styles.FocusVisualStyle.Win10.Inside}" />
+    </Style>
+
+    <!--  The selected row of a WinUI list is a rounded pill, which is the whole of the difference.  -->
+    <Style x:Key="MahApps.Styles.ComboBoxItem.TimePickerBase.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.ComboBoxItem.TimePickerBase.Win10}"
+           TargetType="{x:Type ComboBoxItem}">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Margin" Value="2 1" />
+        <Setter Property="mah:ControlsHelper.CornerRadius" Value="{DynamicResource MahApps.CornerRadius.WinUI.Control}" />
+        <Setter Property="mah:FocusVisualHelper.FocusVisualStyle" Value="{DynamicResource MahApps.Styles.FocusVisualStyle.WinUI.Inside}" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.ComboBox.TimePickerBase.Win10"
+           BasedOn="{StaticResource MahApps.Styles.ComboBox}"
+           TargetType="{x:Type ComboBox}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource MahApps.Styles.ComboBoxItem.TimePickerBase.Win10}" />
+        <Setter Property="MaxDropDownHeight" Value="240" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="MinWidth" Value="48" />
+        <Setter Property="Padding" Value="8 4" />
+        <!--  No chevron: the whole column is the toggle, and it reads better without one.  -->
+        <Setter Property="mah:TextBoxHelper.ButtonWidth" Value="0" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.ComboBox.TimePickerBase.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.ComboBox.TimePickerBase.Win10}"
+           TargetType="{x:Type ComboBox}">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource MahApps.Styles.ComboBoxItem.TimePickerBase.WinUI}" />
+        <Setter Property="mah:ControlsHelper.CornerRadius" Value="{DynamicResource MahApps.CornerRadius.WinUI.Control}" />
+    </Style>
+
+    <!--  The colon between two columns. Kept, but quiet.  -->
+    <Style x:Key="MahApps.Styles.Label.TimePickerBase.Win10" TargetType="{x:Type Label}">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Text}" />
+        <Setter Property="Opacity" Value=".4" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="MahApps.Styles.TimePickerBase.Win10"
+           BasedOn="{StaticResource MahApps.Styles.TimePickerBase}"
+           TargetType="{x:Type mah:TimePickerBase}">
+        <Style.Resources>
+            <Style BasedOn="{StaticResource MahApps.Styles.ComboBox.TimePickerBase.Win10}" TargetType="{x:Type ComboBox}" />
+            <Style BasedOn="{StaticResource MahApps.Styles.Label.TimePickerBase.Win10}" TargetType="{x:Type Label}" />
+        </Style.Resources>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.TextControl.Background}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.BorderBrush}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="ClockStyle" Value="{DynamicResource MahApps.Styles.AnalogClock.Win10}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.TextControl.Foreground}" />
+        <Setter Property="IsClockVisible" Value="False" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="8 4" />
+        <Setter Property="mah:ControlsHelper.DisabledBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.BorderBrushDisabled}" />
+        <!--  no veil over a picker that is off: this set says it with the colours, the way its text box does  -->
+        <Setter Property="mah:ControlsHelper.DisabledVisualElementVisibility" Value="Collapsed" />
+        <Setter Property="mah:ControlsHelper.FocusBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.BorderBrushFocused}" />
+        <Setter Property="mah:ControlsHelper.MouseOverBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.BorderBrushPointerOver}" />
+        <Setter Property="mah:DatePickerHelper.DropDownBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.BorderBrush}" />
+        <!--  the glyph of the drop down button at the 12 Windows draws it at, rather than as wide as the button  -->
+        <Setter Property="mah:DatePickerHelper.DropDownButtonContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <mah:PathIcon Width="12"
+                                  Height="12"
+                                  Data="{Binding Mode=OneWay, TargetNullValue={x:Null}}" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="mah:TextBoxHelper.ButtonWidth" Value="34" />
+        <Setter Property="mah:TextBoxHelper.ClearTextButtonFollowsFocus" Value="True" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.TextControl.BackgroundDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.TextControl.ForegroundDisabled}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="MahApps.Styles.DateTimePicker.Win10"
+           BasedOn="{StaticResource MahApps.Styles.TimePickerBase.Win10}"
+           TargetType="{x:Type mah:DateTimePicker}">
+        <Setter Property="CalendarStyle" Value="{DynamicResource MahApps.Styles.Calendar.DateTimePicker.Win10}" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.Win10}" />
+        <Setter Property="IsTodayHighlighted" Value="True" />
+        <Setter Property="mah:TextBoxHelper.Watermark" Value="Select a date" />
+        <Style.Triggers>
+            <!--  stacked, so the line that divides the two halves is the one along the bottom  -->
+            <Trigger Property="Orientation" Value="Vertical">
+                <Setter Property="CalendarStyle" Value="{DynamicResource MahApps.Styles.Calendar.DateTimePicker.Stacked.Win10}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="MahApps.Styles.TimePicker.Win10"
+           BasedOn="{StaticResource MahApps.Styles.TimePickerBase.Win10}"
+           TargetType="{x:Type mah:TimePicker}">
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.Win10}" />
+        <Setter Property="mah:DatePickerHelper.DropDownButtonContent" Value="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
+        <Setter Property="mah:TextBoxHelper.Watermark" Value="Select a time" />
+    </Style>
+
+    <!--
+        WinUI on top of it, the way the text box has it: the line along the bottom edge is the thick
+        one and the corners are rounded. The drop-down follows them, since the border around it
+        reads the same corner radius.
+    -->
+    <Style x:Key="MahApps.Styles.TimePickerBase.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.TimePickerBase.Win10}"
+           TargetType="{x:Type mah:TimePickerBase}">
+        <Style.Resources>
+            <Style BasedOn="{StaticResource MahApps.Styles.ComboBox.TimePickerBase.WinUI}" TargetType="{x:Type ComboBox}" />
+            <Style BasedOn="{StaticResource MahApps.Styles.Label.TimePickerBase.Win10}" TargetType="{x:Type Label}" />
+            <!--  the watermark of the WinUI text box, in its placeholder colours and at full strength  -->
+            <Style x:Key="MahApps.Styles.TextBlock.Watermark"
+                   BasedOn="{StaticResource MahApps.Styles.TextBlock.Watermark.WinUI}"
+                   TargetType="{x:Type TextBlock}" />
+        </Style.Resources>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.Background}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1 1 1 2" />
+        <Setter Property="ClockStyle" Value="{DynamicResource MahApps.Styles.AnalogClock.WinUI}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.Foreground}" />
+        <!--  the quieter colour says that the caret is there, so the watermark does not fade on top of it  -->
+        <Setter Property="MinHeight" Value="{DynamicResource MahApps.Sizes.DatePicker.MinHeight.WinUI}" />
+        <Setter Property="Padding" Value="{DynamicResource MahApps.Thickness.DatePicker.Padding.WinUI}" />
+        <Setter Property="mah:ControlsHelper.BottomBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.BorderBrushBottom}" />
+        <Setter Property="mah:ControlsHelper.CornerRadius" Value="{DynamicResource MahApps.CornerRadius.WinUI.Control}" />
+        <Setter Property="mah:ControlsHelper.DisabledBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.BorderBrushDisabled}" />
+        <Setter Property="mah:ControlsHelper.FocusBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.BorderBrushBottomFocused}" />
+        <Setter Property="mah:ControlsHelper.MouseOverBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.BorderBrush}" />
+        <Setter Property="mah:DatePickerHelper.DropDownBorderBrush" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.DropDownBorderBrush}" />
+        <Setter Property="mah:TextBoxHelper.FadeWatermarkOnFocus" Value="False" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.BackgroundDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.TextControl.WinUI.ForegroundDisabled}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="MahApps.Styles.DateTimePicker.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.TimePickerBase.WinUI}"
+           TargetType="{x:Type mah:DateTimePicker}">
+        <Setter Property="CalendarStyle" Value="{DynamicResource MahApps.Styles.Calendar.DateTimePicker.WinUI}" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
+        <Setter Property="IsTodayHighlighted" Value="True" />
+        <Setter Property="mah:TextBoxHelper.Watermark" Value="Select a date" />
+        <Style.Triggers>
+            <!--  stacked, so the line that divides the two halves is the one along the bottom  -->
+            <Trigger Property="Orientation" Value="Vertical">
+                <Setter Property="CalendarStyle" Value="{DynamicResource MahApps.Styles.Calendar.DateTimePicker.Stacked.WinUI}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="MahApps.Styles.TimePicker.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.TimePickerBase.WinUI}"
+           TargetType="{x:Type mah:TimePicker}">
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
+        <Setter Property="mah:DatePickerHelper.DropDownButtonContent" Value="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
+        <Setter Property="mah:TextBoxHelper.Watermark" Value="Select a time" />
+    </Style>
+
 </ResourceDictionary>

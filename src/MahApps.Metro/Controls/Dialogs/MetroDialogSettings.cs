@@ -4,6 +4,7 @@
 
 using System.Threading;
 using System.Windows;
+using System.Windows.Media;
 
 namespace MahApps.Metro.Controls.Dialogs
 {
@@ -36,6 +37,7 @@ namespace MahApps.Metro.Controls.Dialogs
             this.SecondAuxiliaryButtonText = source.SecondAuxiliaryButtonText;
 
             this.ColorScheme = source.ColorScheme;
+            this.MessageForeground = source.MessageForeground;
             this.CustomResourceDictionary = source.CustomResourceDictionary;
 
             this.AnimateShow = source.AnimateShow;
@@ -89,6 +91,19 @@ namespace MahApps.Metro.Controls.Dialogs
         public MetroDialogColorScheme ColorScheme { get; set; } = MetroDialogColorScheme.Theme;
 
         /// <summary>
+        /// Gets or sets what the message of the dialog is written in. Left unset, it is written in
+        /// the same colour as the rest of the dialog, which is what it has always been.
+        /// </summary>
+        /// <example>
+        /// <code>
+        /// await this.ShowMessageAsync("Careful", "This cannot be undone.",
+        ///                             MessageDialogStyle.AffirmativeAndNegative,
+        ///                             new MetroDialogSettings { MessageForeground = Brushes.Red });
+        /// </code>
+        /// </example>
+        public Brush? MessageForeground { get; set; }
+
+        /// <summary>
         /// Gets or sets a custom resource dictionary which can contains custom styles, brushes or something else.
         /// </summary>
         public ResourceDictionary? CustomResourceDictionary { get; set; }
@@ -96,7 +111,7 @@ namespace MahApps.Metro.Controls.Dialogs
         /// <summary>
         /// Gets or sets which button should be focused by default
         /// </summary>
-        public MessageDialogResult DefaultButtonFocus { get; set; } = MessageDialogResult.Negative;
+        public MessageDialogResult? DefaultButtonFocus { get; set; }
 
         /// <summary>
         /// Gets or sets the default text for <see cref="InputDialog"/>.
@@ -120,10 +135,11 @@ namespace MahApps.Metro.Controls.Dialogs
         public double DialogButtonFontSize { get; set; } = double.NaN;
 
         /// <summary>
-        /// Gets or sets the message dialog result when the user cancelled the dialog with 'ESC' key
+        /// Gets or sets the message dialog result when the dialog closes without a button press,
+        /// which is the 'ESC' key, 'ALT+F4' or the <see cref="CancellationToken"/>.
         /// </summary>
         /// <remarks>
-        /// If the value is <see langword="null"/> the default behavior is determined by the <see cref="MessageDialogStyle"/>.
+        /// If the value is <see langword="null"/> the result is <see cref="MessageDialogResult.Canceled"/>.
         /// </remarks>
         public MessageDialogResult? DialogResultOnCancel { get; set; } = null;
 

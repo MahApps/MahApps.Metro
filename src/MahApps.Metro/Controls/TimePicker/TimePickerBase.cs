@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -30,9 +30,13 @@ namespace MahApps.Metro.Controls
     [TemplatePart(Name = ElementSecondHand, Type = typeof(UIElement))]
     [TemplatePart(Name = ElementSecondPicker, Type = typeof(Selector))]
     [TemplatePart(Name = ElementMinutePicker, Type = typeof(Selector))]
+    [TemplatePart(Name = ElementNowButton, Type = typeof(Button))]
     [TemplatePart(Name = ElementAmPmSwitcher, Type = typeof(Selector))]
     [TemplatePart(Name = ElementTextBox, Type = typeof(DatePickerTextBox))]
     [TemplatePart(Name = ElementPopup, Type = typeof(Popup))]
+    [StyleTypedProperty(Property = nameof(ClockStyle), StyleTargetType = typeof(AnalogClock))]
+    [StyleTypedProperty(Property = nameof(NowButtonStyle), StyleTargetType = typeof(Button))]
+    [StyleTypedProperty(Property = nameof(PopupStyle), StyleTargetType = typeof(Popup))]
     [DefaultEvent("SelectedDateTimeChanged")]
     public abstract class TimePickerBase : Control
     {
@@ -42,6 +46,7 @@ namespace MahApps.Metro.Controls
         private const string ElementHourPicker = "PART_HourPicker";
         private const string ElementMinuteHand = "PART_MinuteHand";
         private const string ElementMinutePicker = "PART_MinutePicker";
+        private const string ElementNowButton = "PART_NowButton";
         private const string ElementPopup = "PART_Popup";
         private const string ElementSecondHand = "PART_SecondHand";
         private const string ElementSecondPicker = "PART_SecondPicker";
@@ -49,6 +54,7 @@ namespace MahApps.Metro.Controls
 
         private Selector? ampmSwitcher;
         private Button? dropDownButton;
+        private Button? nowButton;
         private bool deactivateRangeBaseEvent;
         private bool deactivateTextChangedEvent;
         private bool textInputChanged;
@@ -350,7 +356,119 @@ namespace MahApps.Metro.Controls
             set => this.SetValue(HandVisibilityProperty, value);
         }
 
+        /// <summary>Identifies the <see cref="ClockSize"/> dependency property.</summary>
+        public static readonly DependencyProperty ClockSizeProperty
+            = DependencyProperty.Register(nameof(ClockSize),
+                                          typeof(double),
+                                          typeof(TimePickerBase),
+                                          new PropertyMetadata(120d));
+
+        /// <summary>
+        /// Gets or sets how large the clock in the drop-down is drawn. The face scales with it, so
+        /// one number is the whole of it.
+        /// </summary>
+        /// <remarks>
+        /// The size lives here and not as a <see cref="FrameworkElement.Width"/> in
+        /// <see cref="ClockStyle"/>, because the template hands it to the clock and what a template
+        /// sets on one of its own elements beats what a style sets on it.
+        /// </remarks>
+        [Category("Appearance")]
+        [DefaultValue(120d)]
+        public double ClockSize
+        {
+            get => (double)this.GetValue(ClockSizeProperty);
+            set => this.SetValue(ClockSizeProperty, value);
+        }
+
+        /// <summary>Identifies the <see cref="ClockStyle"/> dependency property.</summary>
+        public static readonly DependencyProperty ClockStyleProperty
+            = DependencyProperty.Register(nameof(ClockStyle),
+                                          typeof(Style),
+                                          typeof(TimePickerBase),
+                                          new PropertyMetadata(null));
+
+        /// <summary>
+        /// Gets or sets the style of the clock in the drop-down. Left alone, the clock wears the one
+        /// the theme gives it. The size is <see cref="ClockSize"/> either way.
+        /// </summary>
+        public Style? ClockStyle
+        {
+            get => (Style?)this.GetValue(ClockStyleProperty);
+            set => this.SetValue(ClockStyleProperty, value);
+        }
+
+        /// <summary>Identifies the <see cref="NowButtonStyle"/> dependency property.</summary>
+        public static readonly DependencyProperty NowButtonStyleProperty
+            = DependencyProperty.Register(nameof(NowButtonStyle),
+                                          typeof(Style),
+                                          typeof(TimePickerBase),
+                                          new PropertyMetadata(null));
+
+        /// <summary>
+        /// Gets or sets the style of the button in the drop-down that puts the picker on the here
+        /// and now.
+        /// </summary>
+        public Style? NowButtonStyle
+        {
+            get => (Style?)this.GetValue(NowButtonStyleProperty);
+            set => this.SetValue(NowButtonStyleProperty, value);
+        }
+
+        /// <summary>Identifies the <see cref="PopupStyle"/> dependency property.</summary>
+        public static readonly DependencyProperty PopupStyleProperty
+            = DependencyProperty.Register(nameof(PopupStyle),
+                                          typeof(Style),
+                                          typeof(TimePickerBase),
+                                          new PropertyMetadata(null));
+
+        /// <summary>
+        /// Gets or sets the style of the drop-down, which is where its placement, its offsets and
+        /// the room it is allowed to take come from.
+        /// </summary>
+        /// <remarks>
+        /// A style of your own stands on <c>MahApps.Styles.Popup.TimePickerBase</c>, since that one
+        /// carries what a drop-down needs to behave like one.
+        /// </remarks>
+        public Style? PopupStyle
+        {
+            get => (Style?)this.GetValue(PopupStyleProperty);
+            set => this.SetValue(PopupStyleProperty, value);
+        }
+
         /// <summary>Identifies the <see cref="Culture"/> dependency property.</summary>
+        /// <summary>Identifies the <see cref="IsNowButtonVisible"/> dependency property.</summary>
+        public static readonly DependencyProperty IsNowButtonVisibleProperty
+            = DependencyProperty.Register(nameof(IsNowButtonVisible),
+                                          typeof(bool),
+                                          typeof(TimePickerBase),
+                                          new PropertyMetadata(BooleanBoxes.TrueBox));
+
+        /// <summary>
+        /// Gets or sets whether the drop-down carries a button that puts the picker on the here and
+        /// now, the time of day along with the date.
+        /// </summary>
+        public bool IsNowButtonVisible
+        {
+            get => (bool)this.GetValue(IsNowButtonVisibleProperty);
+            set => this.SetValue(IsNowButtonVisibleProperty, BooleanBoxes.Box(value));
+        }
+
+        /// <summary>Identifies the <see cref="NowButtonContent"/> dependency property.</summary>
+        public static readonly DependencyProperty NowButtonContentProperty
+            = DependencyProperty.Register(nameof(NowButtonContent),
+                                          typeof(object),
+                                          typeof(TimePickerBase),
+                                          new PropertyMetadata("Now"));
+
+        /// <summary>
+        /// Gets or sets what that button reads, which is a word worth translating.
+        /// </summary>
+        public object? NowButtonContent
+        {
+            get => this.GetValue(NowButtonContentProperty);
+            set => this.SetValue(NowButtonContentProperty, value);
+        }
+
         public static readonly DependencyProperty CultureProperty
             = DependencyProperty.Register(nameof(Culture),
                                           typeof(CultureInfo),
@@ -418,6 +536,40 @@ namespace MahApps.Metro.Controls
             remove => this.RemoveHandler(SelectedDateTimeChangedEvent, value);
         }
 
+        /// <summary>Identifies the <see cref="DateTimeValidationError"/> routed event.</summary>
+        public static readonly RoutedEvent DateTimeValidationErrorEvent
+            = EventManager.RegisterRoutedEvent(nameof(DateTimeValidationError),
+                                               RoutingStrategy.Bubble,
+                                               typeof(EventHandler<DateTimeValidationErrorEventArgs>),
+                                               typeof(TimePickerBase));
+
+        /// <summary>
+        ///     Occurs when what was typed into the field cannot be read as a date and a time.
+        /// </summary>
+        /// <remarks>
+        /// Without it there is nothing to tell a form apart: a field somebody emptied and a field
+        /// holding a typo both end up as a <see cref="SelectedDateTime"/> of null.
+        /// </remarks>
+        public event EventHandler<DateTimeValidationErrorEventArgs> DateTimeValidationError
+        {
+            add => this.AddHandler(DateTimeValidationErrorEvent, value);
+            remove => this.RemoveHandler(DateTimeValidationErrorEvent, value);
+        }
+
+        /// <summary>
+        /// Raises <see cref="DateTimeValidationError"/> for text that would not parse. An empty field
+        /// is somebody clearing the value rather than a typo, so it goes through without an event.
+        /// </summary>
+        protected void RaiseDateTimeValidationErrorEvent(string? text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return;
+            }
+
+            this.RaiseEvent(new DateTimeValidationErrorEventArgs(DateTimeValidationErrorEvent, this, text));
+        }
+
         /// <summary>Identifies the <see cref="SelectedDateTime"/> dependency property.</summary>
         public static readonly DependencyProperty SelectedDateTimeProperty
             = DependencyProperty.Register(nameof(SelectedDateTime),
@@ -428,6 +580,10 @@ namespace MahApps.Metro.Controls
         private static void OnSelectedDateTimeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var timePartPickerBase = (TimePickerBase)d;
+
+            // The time of day is this value without its date, so it follows the value itself,
+            // the paths included that the guard below keeps away from the parts of the control.
+            timePartPickerBase.SetCurrentValue(SelectedTimeProperty, (e.NewValue as DateTime?)?.TimeOfDay);
 
             if (timePartPickerBase.deactivateRangeBaseEvent)
             {
@@ -453,6 +609,50 @@ namespace MahApps.Metro.Controls
             set => this.SetValue(SelectedDateTimeProperty, value);
         }
 
+        /// <summary>Identifies the <see cref="SelectedTime"/> dependency property.</summary>
+        public static readonly DependencyProperty SelectedTimeProperty
+            = DependencyProperty.Register(nameof(SelectedTime),
+                                          typeof(TimeSpan?),
+                                          typeof(TimePickerBase),
+                                          new FrameworkPropertyMetadata(default(TimeSpan?), FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnSelectedTimeChanged));
+
+        private static void OnSelectedTimeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var timePartPickerBase = (TimePickerBase)d;
+
+            if (e.NewValue is not TimeSpan time)
+            {
+                timePartPickerBase.SetCurrentValue(SelectedDateTimeProperty, null);
+                return;
+            }
+
+            // The day this time of day belongs to is the one already selected. Without one it is
+            // today and without a kind, which is what the drop-down and the text box produce.
+            var date = timePartPickerBase.SelectedDateTime ?? DateTime.SpecifyKind(DateTime.Today, DateTimeKind.Unspecified);
+
+            timePartPickerBase.SetCurrentValue(SelectedDateTimeProperty, date.Date + time);
+        }
+
+        /// <summary>
+        ///     Gets or sets the currently selected time of day, which is <see cref="SelectedDateTime"/>
+        ///     without the day it falls on.
+        /// </summary>
+        /// <remarks>
+        /// The two follow each other, so a model that keeps a <see cref="TimeSpan"/> can be bound
+        /// here and needs no converter on the way. Set, this one keeps the day that is already
+        /// selected and puts its own time on it, or settles on today where there is none; a value
+        /// past a day takes the date along, the way adding it to that day would. Null clears the
+        /// selection.
+        /// </remarks>
+        /// <returns>
+        ///     The time of day which is currently selected. The default is null.
+        /// </returns>
+        public TimeSpan? SelectedTime
+        {
+            get => (TimeSpan?)this.GetValue(SelectedTimeProperty);
+            set => this.SetValue(SelectedTimeProperty, value);
+        }
+
         /// <summary>Identifies the <see cref="SelectedTimeFormat"/> dependency property.</summary>
         public static readonly DependencyProperty SelectedTimeFormatProperty
             = DependencyProperty.Register(nameof(SelectedTimeFormat),
@@ -469,6 +669,40 @@ namespace MahApps.Metro.Controls
         {
             get => (TimePickerFormat)this.GetValue(SelectedTimeFormatProperty);
             set => this.SetValue(SelectedTimeFormatProperty, value);
+        }
+
+        /// <summary>Identifies the <see cref="SelectedDateTimeFormat"/> dependency property.</summary>
+        public static readonly DependencyProperty SelectedDateTimeFormatProperty
+            = DependencyProperty.Register(nameof(SelectedDateTimeFormat),
+                                          typeof(string),
+                                          typeof(TimePickerBase),
+                                          new PropertyMetadata(null, OnSelectedDateTimeFormatChanged));
+
+        private static void OnSelectedDateTimeFormatChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is TimePickerBase timePartPickerBase)
+            {
+                timePartPickerBase.WriteValueToTextBox();
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the format the field writes its value in and reads it back from, for example
+        /// <c>dd.MM.yyyy HH:mm</c>. Set, it has the first word over <see cref="SelectedTimeFormat"/>
+        /// and, on a <see cref="DateTimePicker"/>, over its <c>SelectedDateFormat</c>; left alone,
+        /// those two go on saying what the field looks like.
+        /// </summary>
+        /// <remarks>
+        /// The drop-down is untouched by it: what the hour, minute and second lists read is
+        /// <see cref="HoursItemStringFormat"/> and the two beside it. Typing stays as forgiving as it
+        /// is without a format, because anything the culture can make sense of is still accepted.
+        /// </remarks>
+        [Category("Appearance")]
+        [DefaultValue(null)]
+        public string? SelectedDateTimeFormat
+        {
+            get => (string?)this.GetValue(SelectedDateTimeFormatProperty);
+            set => this.SetValue(SelectedDateTimeFormatProperty, value);
         }
 
         /// <summary>Identifies the <see cref="HoursItemStringFormat"/> dependency property.</summary>
@@ -598,7 +832,31 @@ namespace MahApps.Metro.Controls
             }
         }
 
-        protected CultureInfo SpecificCultureInfo => this.Culture ?? this.Language.GetSpecificCulture();
+        /// <summary>
+        /// The culture the picker reads and writes its dates and times in. <see cref="Culture"/> has
+        /// the first word, then a language somebody set or passed down the tree, and failing both the
+        /// culture of the thread.
+        /// </summary>
+        /// <remarks>
+        /// That last step is there because <see cref="FrameworkElement.Language"/> starts out at en-US
+        /// whatever the thread is set to, while the date controls WPF brings along go by the thread.
+        /// Going by the language alone left a picker showing an American date next to a DatePicker
+        /// showing a German one, in the same window and with nothing to tell them apart.
+        /// </remarks>
+        protected CultureInfo SpecificCultureInfo
+        {
+            get
+            {
+                if (this.Culture is not null)
+                {
+                    return this.Culture;
+                }
+
+                return DependencyPropertyHelper.GetValueSource(this, LanguageProperty).BaseValueSource == BaseValueSource.Default
+                    ? CultureInfo.CurrentCulture
+                    : this.Language.GetSpecificCulture();
+            }
+        }
 
         /// <summary>
         ///     When overridden in a derived class, is invoked whenever application code or internal processes call
@@ -613,9 +871,12 @@ namespace MahApps.Metro.Controls
             this.popUp = this.GetTemplateChild(ElementPopup) as Popup;
 
             this.dropDownButton = this.GetTemplateChild(ElementButton) as Button;
+            this.nowButton = this.GetTemplateChild(ElementNowButton) as Button;
             this.hourInput = this.GetTemplateChild(ElementHourPicker) as Selector;
             this.minuteInput = this.GetTemplateChild(ElementMinutePicker) as Selector;
             this.secondInput = this.GetTemplateChild(ElementSecondPicker) as Selector;
+            // The clock draws its own hands and hides them itself. These three are looked up for
+            // a template written before it was a control of its own, which still has them.
             this.hourHand = this.GetTemplateChild(ElementHourHand) as FrameworkElement;
             this.ampmSwitcher = this.GetTemplateChild(ElementAmPmSwitcher) as Selector;
             this.minuteHand = this.GetTemplateChild(ElementMinuteHand) as FrameworkElement;
@@ -678,15 +939,42 @@ namespace MahApps.Metro.Controls
 
         protected virtual string? GetValueForTextBox()
         {
-            var format = this.SelectedTimeFormat == TimePickerFormat.Long ? string.Intern(this.SpecificCultureInfo.DateTimeFormat.LongTimePattern) : string.Intern(this.SpecificCultureInfo.DateTimeFormat.ShortTimePattern);
-            var valueForTextBox = this.SelectedDateTime?.ToString(string.Intern(format), this.SpecificCultureInfo);
+            var format = this.SelectedDateTimeFormat;
+            if (string.IsNullOrEmpty(format))
+            {
+                format = this.SelectedTimeFormat == TimePickerFormat.Long ? string.Intern(this.SpecificCultureInfo.DateTimeFormat.LongTimePattern) : string.Intern(this.SpecificCultureInfo.DateTimeFormat.ShortTimePattern);
+            }
+
+            var valueForTextBox = this.SelectedDateTime?.ToString(format, this.SpecificCultureInfo);
             return valueForTextBox;
+        }
+
+        /// <summary>
+        /// Reads a date and a time out of whatever is in the field. A <see cref="SelectedDateTimeFormat"/>
+        /// is tried first, so a value the field wrote itself always reads back; what the culture makes
+        /// of the text is the fallback, so a format costs nothing in what may be typed.
+        /// </summary>
+        protected bool TryParseValueFromTextBox(DateTimeStyles styles, out DateTime result)
+        {
+            var text = this.textBox?.Text;
+
+            var format = this.SelectedDateTimeFormat;
+            if (!string.IsNullOrEmpty(format)
+                && DateTime.TryParseExact(text, format, this.SpecificCultureInfo, styles, out result))
+            {
+                return true;
+            }
+
+            return DateTime.TryParse(text, this.SpecificCultureInfo, styles, out result);
         }
 
         protected virtual void ClockSelectedTimeChanged()
         {
             var time = this.GetSelectedTimeFromGUI() ?? TimeSpan.Zero;
-            var date = this.SelectedDateTime ?? DateTime.Today;
+
+            // Today's date, but without a kind: the calendar and the text box both produce
+            // Unspecified, and DateTime.Today would make this the one path yielding Local.
+            var date = this.SelectedDateTime ?? DateTime.SpecifyKind(DateTime.Today, DateTimeKind.Unspecified);
 
             this.SetCurrentValue(SelectedDateTimeProperty, date.Date + time);
         }
@@ -713,11 +1001,33 @@ namespace MahApps.Metro.Controls
             SetDefaultTimeOfDayValue(this.ampmSwitcher, 0);
         }
 
+        /// <summary>
+        /// Puts the picker on the here and now, the time of day along with the date, which is what
+        /// somebody reaching for that button is after.
+        /// </summary>
+        private void OnNowButtonClicked(object sender, RoutedEventArgs e)
+        {
+            this.SetCurrentValue(SelectedDateTimeProperty, DateTime.Now);
+        }
+
+        /// <summary>
+        /// The wheel stops at the drop-down. A routed event leaves a popup along the tree it hangs
+        /// in, so one that nobody inside the drop-down wanted travels on to whatever the picker
+        /// itself stands in, and a page scrolls out from under a drop-down that stays where it is.
+        /// Anything in there that wants the wheel, a list of hours among them, has already had it by
+        /// the time this runs.
+        /// </summary>
+        private static void PopUp_MouseWheel(object sender, MouseWheelEventArgs e)
+        {
+            e.Handled = true;
+        }
+
         private void SubscribeEvents()
         {
             if (this.popUp != null)
             {
                 this.popUp.AddHandler(PreviewMouseLeftButtonDownEvent, new MouseButtonEventHandler(this.PopUp_PreviewMouseLeftButtonDown));
+                this.popUp.AddHandler(MouseWheelEvent, new MouseWheelEventHandler(PopUp_MouseWheel));
                 this.popUp.Opened += this.PopUp_Opened;
                 this.popUp.Closed += this.PopUp_Closed;
 
@@ -728,6 +1038,12 @@ namespace MahApps.Metro.Controls
             }
 
             this.SubscribeTimePickerEvents(this.hourInput, this.minuteInput, this.secondInput, this.ampmSwitcher);
+
+            if (this.nowButton != null)
+            {
+                this.nowButton.Click += this.OnNowButtonClicked;
+                this.nowButton.PreviewKeyDown += this.NowButtonPreviewKeyDown;
+            }
 
             if (this.dropDownButton != null)
             {
@@ -748,11 +1064,18 @@ namespace MahApps.Metro.Controls
             if (this.popUp != null)
             {
                 this.popUp.RemoveHandler(PreviewMouseLeftButtonDownEvent, new MouseButtonEventHandler(this.PopUp_PreviewMouseLeftButtonDown));
+                this.popUp.RemoveHandler(MouseWheelEvent, new MouseWheelEventHandler(PopUp_MouseWheel));
                 this.popUp.Opened -= this.PopUp_Opened;
                 this.popUp.Closed -= this.PopUp_Closed;
             }
 
             this.UnsubscribeTimePickerEvents(this.hourInput, this.minuteInput, this.secondInput, this.ampmSwitcher);
+
+            if (this.nowButton != null)
+            {
+                this.nowButton.Click -= this.OnNowButtonClicked;
+                this.nowButton.PreviewKeyDown -= this.NowButtonPreviewKeyDown;
+            }
 
             if (this.dropDownButton != null)
             {
@@ -855,13 +1178,42 @@ namespace MahApps.Metro.Controls
             Debug.Assert(selector != null);
             Debug.Assert(keyEventArgs != null);
 
-            if (keyEventArgs is not null && (keyEventArgs.Key == Key.Escape || keyEventArgs.Key == Key.Enter || keyEventArgs.Key == Key.Space))
+            if (keyEventArgs is not null)
             {
-                this.SetCurrentValue(IsDropDownOpenProperty, BooleanBoxes.FalseBox);
-                if (keyEventArgs.Key == Key.Escape)
-                {
-                    this.SetCurrentValue(SelectedDateTimeProperty, this.originalSelectedDateTime);
-                }
+                this.CloseOnKey(keyEventArgs.Key);
+            }
+        }
+
+        /// <summary>
+        /// Escape, enter and space shut the drop-down from anywhere inside it, escape putting back
+        /// what was there before it was opened.
+        /// </summary>
+        private void CloseOnKey(Key key)
+        {
+            if (key != Key.Escape && key != Key.Enter && key != Key.Space)
+            {
+                return;
+            }
+
+            this.SetCurrentValue(IsDropDownOpenProperty, BooleanBoxes.FalseBox);
+
+            if (key == Key.Escape)
+            {
+                this.SetCurrentValue(SelectedDateTimeProperty, this.originalSelectedDateTime);
+            }
+        }
+
+        /// <summary>
+        /// The same for the now button, which is no Selector and would otherwise swallow the key and
+        /// leave the drop-down standing open.
+        /// </summary>
+        private void NowButtonPreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            // space and enter are how a button is pressed, so only escape has anything to do here
+            if (e.Key == Key.Escape)
+            {
+                this.CloseOnKey(e.Key);
+                e.Handled = true;
             }
         }
 

@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -10,6 +10,7 @@ using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using ControlzEx.Theming;
 using MahApps.Metro.Automation.Peers;
@@ -200,6 +201,22 @@ namespace MahApps.Metro.Controls.Dialogs
             set => this.SetValue(IconTemplateProperty, value);
         }
 
+        /// <summary>Identifies the <see cref="MessageForeground"/> dependency property.</summary>
+        public static readonly DependencyProperty MessageForegroundProperty
+            = DependencyProperty.Register(nameof(MessageForeground),
+                                          typeof(Brush),
+                                          typeof(BaseMetroDialog));
+
+        /// <summary>
+        /// Gets or sets what the message of this dialog is written in. Left unset, the message is
+        /// written in <see cref="Control.Foreground"/> along with the rest of the dialog.
+        /// </summary>
+        public Brush? MessageForeground
+        {
+            get => (Brush?)this.GetValue(MessageForegroundProperty);
+            set => this.SetValue(MessageForegroundProperty, value);
+        }
+
         #endregion DependencyProperties
 
         public MetroDialogSettings DialogSettings { get; private set; } = null!;
@@ -295,6 +312,7 @@ namespace MahApps.Metro.Controls.Dialogs
         {
             AccessKeyHelper.SetIsAccessKeyScope(this, true);
 
+            this.owningWindowFromConstructor = owningWindow;
             this.OwningWindow = owningWindow;
             this.DialogSettings = this.ConfigureSettings(settings ?? owningWindow?.MetroDialogOptions ?? new MetroDialogSettings());
 
@@ -307,6 +325,7 @@ namespace MahApps.Metro.Controls.Dialogs
 
             this.SetCurrentValue(IconProperty, this.DialogSettings.Icon);
             this.SetCurrentValue(IconTemplateProperty, this.DialogSettings.IconTemplate);
+            this.SetCurrentValue(MessageForegroundProperty, this.DialogSettings.MessageForeground);
 
             this.HandleThemeChange();
 
@@ -365,7 +384,7 @@ namespace MahApps.Metro.Controls.Dialogs
             switch (this.DialogSettings.ColorScheme)
             {
                 case MetroDialogColorScheme.Theme:
-                    ThemeManager.Current.ChangeTheme(this, this.Resources, theme);
+                    ThemeManager.Current.ApplyThemeResourcesFromTheme(this.Resources, theme);
                     this.SetCurrentValue(BackgroundProperty, TryGetResource(theme, "MahApps.Brushes.Dialog.Background"));
                     this.SetCurrentValue(ForegroundProperty, TryGetResource(theme, "MahApps.Brushes.Dialog.Foreground"));
                     break;
@@ -378,13 +397,13 @@ namespace MahApps.Metro.Controls.Dialogs
                                                             "See ThemeManager.GetInverseAppTheme for more infos");
                     }
 
-                    ThemeManager.Current.ChangeTheme(this, this.Resources, theme);
+                    ThemeManager.Current.ApplyThemeResourcesFromTheme(this.Resources, theme);
                     this.SetCurrentValue(BackgroundProperty, TryGetResource(theme, "MahApps.Brushes.Dialog.Background"));
                     this.SetCurrentValue(ForegroundProperty, TryGetResource(theme, "MahApps.Brushes.Dialog.Foreground"));
                     break;
 
                 case MetroDialogColorScheme.Accented:
-                    ThemeManager.Current.ChangeTheme(this, this.Resources, theme);
+                    ThemeManager.Current.ApplyThemeResourcesFromTheme(this.Resources, theme);
                     this.SetCurrentValue(BackgroundProperty, TryGetResource(theme, "MahApps.Brushes.Dialog.Background.Accent"));
                     this.SetCurrentValue(ForegroundProperty, TryGetResource(theme, "MahApps.Brushes.Dialog.Foreground.Accent"));
                     break;
@@ -415,7 +434,8 @@ namespace MahApps.Metro.Controls.Dialogs
             }
 
             // second try, look for main window and then for current application
-            if (Application.Current != null)
+            // a window can live on a thread of its own, and then the application belongs to somebody else
+            if (Application.Current != null && Application.Current.CheckAccess())
             {
                 theme = Application.Current.MainWindow is null
                     ? ThemeManager.Current.DetectTheme(Application.Current)
@@ -484,9 +504,34 @@ namespace MahApps.Metro.Controls.Dialogs
         }
 
         /// <summary>
-        /// Gets the window that owns the current Dialog IF AND ONLY IF the dialog is shown inside of a window.
+        /// The window the constructor was given, if any. It is what <see cref="OwningWindow"/> falls back
+        /// to once the dialog is not shown any more.
+        /// </summary>
+        private MetroWindow? owningWindowFromConstructor;
+
+        /// <summary>
+        /// Gets the window this dialog belongs to. While the dialog is shown that is the window showing
+        /// it, otherwise the one handed to the constructor, if there was one.
         /// </summary>
         protected MetroWindow? OwningWindow { get; private set; }
+
+        /// <summary>
+        /// Tells the dialog which window is showing it. Called while the dialog is added to a window, so
+        /// that a dialog the caller created without one can still reach it.
+        /// </summary>
+        internal void SetOwningWindow(MetroWindow owningWindow)
+        {
+            this.OwningWindow = owningWindow;
+        }
+
+        /// <summary>
+        /// Called while the dialog is removed from a window. A dialog that is not shown any more should
+        /// not hold on to a window it was never given, so this falls back to the one of the constructor.
+        /// </summary>
+        internal void ResetOwningWindow()
+        {
+            this.OwningWindow = this.owningWindowFromConstructor;
+        }
 
         /// <summary>
         /// Waits until this dialog gets unloaded.

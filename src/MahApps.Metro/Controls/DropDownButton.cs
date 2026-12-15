@@ -7,11 +7,14 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using MahApps.Metro.ValueBoxes;
+
+using MahApps.Metro.Automation.Peers;
 
 namespace MahApps.Metro.Controls
 {
@@ -23,6 +26,12 @@ namespace MahApps.Metro.Controls
     [StyleTypedProperty(Property = nameof(MenuStyle), StyleTargetType = typeof(ContextMenu))]
     public class DropDownButton : ItemsControl, ICommandSource
     {
+        /// <inheritdoc />
+        protected override AutomationPeer OnCreateAutomationPeer()
+        {
+            return new DropDownButtonAutomationPeer(this);
+        }
+
         public static readonly RoutedEvent ClickEvent
             = EventManager.RegisterRoutedEvent(nameof(Click),
                                                RoutingStrategy.Bubble,
@@ -441,6 +450,18 @@ namespace MahApps.Metro.Controls
             }
 
             this.GroupStyle.CollectionChanged -= this.OnGroupStyleCollectionChanged;
+
+            // The menu of a template this button is done with, after a set of styles merged above
+            // it for instance, still holds the items as its own, so it lets go of them first.
+            if (this.contextMenu is not null)
+            {
+                if (this.contextMenu.ItemsSource is null)
+                {
+                    this.contextMenu.Items.Clear();
+                }
+
+                this.contextMenu.GroupStyle.Clear();
+            }
 
             this.contextMenu = this.GetTemplateChild("PART_Menu") as ContextMenu;
             if (this.contextMenu != null)

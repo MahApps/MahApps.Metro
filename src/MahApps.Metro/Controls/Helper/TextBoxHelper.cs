@@ -3,18 +3,18 @@
 // See the LICENSE file in the project root for more information.
 
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.ComponentModel;
-using System.Collections.Generic;
-using System.Reflection;
-using System.Windows.Data;
 using MahApps.Metro.ValueBoxes;
 
 namespace MahApps.Metro.Controls
@@ -79,7 +79,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
         [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static string GetWatermark(DependencyObject obj)
@@ -94,7 +94,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
         [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static void SetWatermark(DependencyObject obj, string value)
@@ -122,7 +122,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
         [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static TextAlignment GetWatermarkAlignment(DependencyObject obj)
@@ -140,7 +140,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
         [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static void SetWatermarkAlignment(DependencyObject obj, TextAlignment value)
@@ -168,7 +168,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
         [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static TextTrimming GetWatermarkTrimming(DependencyObject obj)
@@ -186,12 +186,58 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
         [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static void SetWatermarkTrimming(DependencyObject obj, TextTrimming value)
         {
             obj.SetValue(WatermarkTrimmingProperty, value);
+        }
+
+        /// <summary>Identifies the <see cref="P:FadeWatermarkOnFocus"/> attached property.</summary>
+        public static readonly DependencyProperty FadeWatermarkOnFocusProperty
+            = DependencyProperty.RegisterAttached(
+                "FadeWatermarkOnFocus",
+                typeof(bool),
+                typeof(TextBoxHelper),
+                new FrameworkPropertyMetadata(BooleanBoxes.TrueBox, FrameworkPropertyMetadataOptions.Inherits));
+
+        /// <summary>
+        /// Gets whether the watermark fades while the control has the caret and is still empty.
+        /// </summary>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(TextBoxBase))]
+        [AttachedPropertyBrowsableForType(typeof(PasswordBox))]
+        [AttachedPropertyBrowsableForType(typeof(ComboBox))]
+        [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
+        [AttachedPropertyBrowsableForType(typeof(DatePicker))]
+        [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
+        [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
+        [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
+        public static bool GetFadeWatermarkOnFocus(DependencyObject obj)
+        {
+            return (bool)obj.GetValue(FadeWatermarkOnFocusProperty);
+        }
+
+        /// <summary>
+        /// Sets whether the watermark fades while the control has the caret and is still empty. The Metro look
+        /// fades it; the WinUI look turns this off and gives the watermark a quieter colour instead. The value is
+        /// handed down, so set on a combo box or a picker it reaches the text box inside it.
+        /// </summary>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(TextBoxBase))]
+        [AttachedPropertyBrowsableForType(typeof(PasswordBox))]
+        [AttachedPropertyBrowsableForType(typeof(ComboBox))]
+        [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
+        [AttachedPropertyBrowsableForType(typeof(DatePicker))]
+        [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
+        [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
+        [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
+        public static void SetFadeWatermarkOnFocus(DependencyObject obj, bool value)
+        {
+            obj.SetValue(FadeWatermarkOnFocusProperty, BooleanBoxes.Box(value));
         }
 
         public static readonly DependencyProperty WatermarkWrappingProperty
@@ -235,7 +281,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(PasswordBox))]
         [AttachedPropertyBrowsableForType(typeof(ComboBox))]
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static bool GetUseFloatingWatermark(DependencyObject obj)
@@ -248,7 +294,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(PasswordBox))]
         [AttachedPropertyBrowsableForType(typeof(ComboBox))]
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static void SetUseFloatingWatermark(DependencyObject obj, bool value)
@@ -338,7 +384,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
         [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static bool GetAutoWatermark(DependencyObject element)
@@ -366,7 +412,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
         [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(HotKeyBox))]
         [AttachedPropertyBrowsableForType(typeof(ColorPicker))]
         public static void SetAutoWatermark(DependencyObject element, bool value)
@@ -380,6 +426,10 @@ namespace MahApps.Metro.Controls
                   { typeof(TextBox), TextBox.TextProperty },
                   { typeof(ComboBox), Selector.SelectedItemProperty },
                   { typeof(NumericUpDown), NumericUpDown.ValueProperty },
+                  { typeof(DecimalUpDown), DecimalUpDown.ValueProperty },
+                  { typeof(IntegerUpDown), IntegerUpDown.ValueProperty },
+                  { typeof(LongUpDown), LongUpDown.ValueProperty },
+                  { typeof(TimeSpanUpDown), TimeSpanUpDown.ValueProperty },
                   { typeof(HotKeyBox), HotKeyBox.HotKeyProperty },
                   { typeof(DatePicker), DatePicker.SelectedDateProperty },
                   { typeof(TimePicker), TimePickerBase.SelectedDateTimeProperty },
@@ -420,7 +470,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(ComboBox))]
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         public static bool GetHasText(DependencyObject obj)
         {
             return (bool)obj.GetValue(HasTextProperty);
@@ -432,7 +482,7 @@ namespace MahApps.Metro.Controls
         [AttachedPropertyBrowsableForType(typeof(ComboBox))]
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         public static void SetHasText(DependencyObject obj, bool value)
         {
             obj.SetValue(HasTextProperty, BooleanBoxes.Box(value));
@@ -462,6 +512,46 @@ namespace MahApps.Metro.Controls
             obj.SetValue(ClearTextButtonProperty, BooleanBoxes.Box(value));
         }
 
+        /// <summary>Identifies the <see cref="GetClearTextButtonFollowsFocus(DependencyObject)"/> attached property.</summary>
+        /// <remarks>
+        /// The delete button of a UWP box is not a button that stands there: it is there while the
+        /// caret is in the box and something is written in it, and gone the rest of the time. The
+        /// Windows 10 and the WinUI text boxes draw that rule in their own templates; a control whose
+        /// template is shared by every set, as the pickers are, asks for it with this instead. A
+        /// button carrying a command of the application's own is not the delete button and is left
+        /// where it is either way.
+        /// </remarks>
+        public static readonly DependencyProperty ClearTextButtonFollowsFocusProperty
+            = DependencyProperty.RegisterAttached(
+                "ClearTextButtonFollowsFocus",
+                typeof(bool),
+                typeof(TextBoxHelper),
+                new FrameworkPropertyMetadata(BooleanBoxes.FalseBox));
+
+        /// <summary>
+        /// Gets whether the clear text button is shown only while the control has the caret and
+        /// something is written in it.
+        /// </summary>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(DatePicker))]
+        [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
+        public static bool GetClearTextButtonFollowsFocus(DependencyObject d)
+        {
+            return (bool)d.GetValue(ClearTextButtonFollowsFocusProperty);
+        }
+
+        /// <summary>
+        /// Sets whether the clear text button is shown only while the control has the caret and
+        /// something is written in it.
+        /// </summary>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(DatePicker))]
+        [AttachedPropertyBrowsableForType(typeof(TimePickerBase))]
+        public static void SetClearTextButtonFollowsFocus(DependencyObject obj, bool value)
+        {
+            obj.SetValue(ClearTextButtonFollowsFocusProperty, BooleanBoxes.Box(value));
+        }
+
         public static readonly DependencyProperty ButtonsAlignmentProperty
             = DependencyProperty.RegisterAttached(
                 "ButtonsAlignment",
@@ -484,6 +574,74 @@ namespace MahApps.Metro.Controls
         public static void SetButtonsAlignment(DependencyObject obj, ButtonsAlignment value)
         {
             obj.SetValue(ButtonsAlignmentProperty, value);
+        }
+
+        /// <summary>Identifies the <see cref="GetButtons(DependencyObject)"/> attached property.</summary>
+        /// <remarks>
+        /// A text control draws one button of its own, the one that clears it. These stand next to
+        /// it, and <see cref="ButtonsPlacementProperty"/> says on which side. A button is a visual
+        /// element and has one parent, so the collection belongs to the control it is written on and
+        /// cannot be handed to a second one through a style setter. In XAML the collection is named
+        /// along with the buttons, the way the behaviours of a style are:
+        /// <code>
+        /// &lt;mah:TextBoxHelper.Buttons&gt;
+        ///     &lt;mah:TextBoxButtonCollection&gt;
+        ///         &lt;mah:TextBoxButton Command="{Binding PickFolderCommand}" /&gt;
+        ///     &lt;/mah:TextBoxButtonCollection&gt;
+        /// &lt;/mah:TextBoxHelper.Buttons&gt;
+        /// </code>
+        /// </remarks>
+        public static readonly DependencyProperty ButtonsProperty
+            = DependencyProperty.RegisterAttached(
+                "Buttons",
+                typeof(TextBoxButtonCollection),
+                typeof(TextBoxHelper),
+                new FrameworkPropertyMetadata(null));
+
+        /// <summary>
+        /// Gets the buttons the control shows next to its clear button.
+        /// </summary>
+        [Category(AppName.MahApps)]
+        public static TextBoxButtonCollection? GetButtons(DependencyObject d)
+        {
+            return (TextBoxButtonCollection?)d.GetValue(ButtonsProperty);
+        }
+
+        /// <summary>
+        /// Sets the buttons the control shows next to its clear button.
+        /// </summary>
+        public static void SetButtons(DependencyObject obj, TextBoxButtonCollection? value)
+        {
+            obj.SetValue(ButtonsProperty, value);
+        }
+
+        /// <summary>Identifies the <see cref="GetButtonsPlacement(DependencyObject)"/> attached property.</summary>
+        public static readonly DependencyProperty ButtonsPlacementProperty
+            = DependencyProperty.RegisterAttached(
+                "ButtonsPlacement",
+                typeof(ButtonsPlacement),
+                typeof(TextBoxHelper),
+                new FrameworkPropertyMetadata(ButtonsPlacement.Inside, FrameworkPropertyMetadataOptions.AffectsArrange | FrameworkPropertyMetadataOptions.AffectsMeasure));
+
+        /// <summary>
+        /// Gets where the buttons of <see cref="ButtonsProperty"/> stand in relation to the clear button.
+        /// </summary>
+        /// <remarks>
+        /// Inside means next to the text, whichever side <see cref="ButtonsAlignmentProperty"/> leaves
+        /// the text on, so the two work together: the strip moves as a whole and keeps its order.
+        /// </remarks>
+        [Category(AppName.MahApps)]
+        public static ButtonsPlacement GetButtonsPlacement(DependencyObject d)
+        {
+            return (ButtonsPlacement)d.GetValue(ButtonsPlacementProperty);
+        }
+
+        /// <summary>
+        /// Sets where the buttons of <see cref="ButtonsProperty"/> stand in relation to the clear button.
+        /// </summary>
+        public static void SetButtonsPlacement(DependencyObject obj, ButtonsPlacement value)
+        {
+            obj.SetValue(ButtonsPlacementProperty, value);
         }
 
         /// <summary>
@@ -888,18 +1046,18 @@ namespace MahApps.Metro.Controls
                     hotKeyBox.HotKeyChanged -= OnHotKeyBoxHotKeyChanged;
                 }
             }
-            else if (d is NumericUpDown numericUpDown)
+            else if (d is NumericUpDownBase numericUpDown)
             {
                 if ((bool)e.NewValue)
                 {
                     // Fixes #1343 and #2514: also triggers the show of the floating watermark if necessary
-                    numericUpDown.BeginInvoke(() => OnNumericUpDownValueChanged(numericUpDown, new RoutedEventArgs(NumericUpDown.ValueChangedEvent, numericUpDown)));
+                    numericUpDown.BeginInvoke(() => OnNumericUpDownValueChanged(numericUpDown, EventArgs.Empty));
 
-                    numericUpDown.ValueChanged += OnNumericUpDownValueChanged;
+                    numericUpDown.ValueChangedInternal += OnNumericUpDownValueChanged;
                 }
                 else
                 {
-                    numericUpDown.ValueChanged -= OnNumericUpDownValueChanged;
+                    numericUpDown.ValueChangedInternal -= OnNumericUpDownValueChanged;
                 }
             }
             else if (d is TimePickerBase timePicker)
@@ -955,9 +1113,9 @@ namespace MahApps.Metro.Controls
             SetTextLength(sender as HotKeyBox, hotKeyBox => hotKeyBox.Text?.Length ?? (hotKeyBox.HotKey is not null ? 1 : 0));
         }
 
-        private static void OnNumericUpDownValueChanged(object sender, RoutedEventArgs e)
+        private static void OnNumericUpDownValueChanged(object? sender, EventArgs e)
         {
-            SetTextLength(sender as NumericUpDown, numericUpDown => numericUpDown.Value.HasValue ? 1 : 0);
+            SetTextLength(sender as NumericUpDownBase, numericUpDown => numericUpDown.HasValue ? 1 : 0);
         }
 
         private static void PasswordChanged(object sender, RoutedEventArgs e)

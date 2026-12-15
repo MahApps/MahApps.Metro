@@ -116,6 +116,13 @@ Unless indicated otherwise on a per-file basis all source and documentation here
 - [Source](https://github.com/dotnet/sourcelink)
 - [Apache License 2.0](https://github.com/dotnet/sourcelink/blob/master/License.txt)
 
+## microsoft-ui-xaml
+
+- `InfoBar`, `InfoBarPanel`, `RatingControl`, `FlipView` (styles), `PipsPager`, `DataGrid` (the WinUI style, after the `TableView`)
+- Copyright (c) Microsoft Corporation. All rights reserved.
+- [Source](https://github.com/microsoft/microsoft-ui-xaml)
+- [MIT License](https://github.com/microsoft/microsoft-ui-xaml/blob/main/LICENSE)
+
 ## Newtonsoft.Json
 
 - Copyright (c) 2007 James Newton-King
@@ -134,6 +141,27 @@ Unless indicated otherwise on a per-file basis all source and documentation here
 - `TransitioningContentControl`
 - [Source](https://github.com/microsoftarchive/SilverlightToolkit)
 - [Microsoft Public License (MS-PL)](https://github.com/microsoftarchive/SilverlightToolkit/blob/master/LICENSE)
+
+## VirtualizingWrapPanel
+
+- Copyright (c) 2019 S. Bäumlisberger
+- [NuGet](https://www.nuget.org/packages/VirtualizingWrapPanel)
+- [Source](https://github.com/sbaeumlisberger/VirtualizingWrapPanel)
+- [MIT License](https://github.com/sbaeumlisberger/VirtualizingWrapPanel/blob/master/LICENSE)
+
+## Windows Community Toolkit
+
+- `DataGrid` (the Windows 10 style, after `Microsoft.Toolkit.Uwp.UI.Controls.DataGrid`)
+- Copyright © .NET Foundation and Contributors
+- [Source](https://github.com/CommunityToolkit/WindowsCommunityToolkit)
+- [MIT License](https://github.com/CommunityToolkit/WindowsCommunityToolkit/blob/main/license.md)
+
+## WinUI-Gallery
+
+- `IconsData.json` (the names and tags of the glyphs on the Icons page of the gallery)
+- Copyright (c) Microsoft Corporation. All rights reserved.
+- [Source](https://github.com/microsoft/WinUI-Gallery)
+- [MIT License](https://github.com/microsoft/WinUI-Gallery/blob/main/LICENSE)
 
 ## WpfAnalyzers
 

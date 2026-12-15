@@ -3,15 +3,15 @@
 <div align="center">
   <br />
   <a href="https://github.com/MahApps/MahApps.Metro">
-    <!-- <img alt="MahApps.Metro" width="200" heigth="200" src="./docs/logo_ukraine.png"> -->
-    <img alt="MahApps.Metro" width="200" heigth="200" src="./mahapps.metro.logo.png">
+    <!-- <img alt="MahApps.Metro" width="200" height="200" src="./docs/logo_ukraine.png"> -->
+    <img alt="MahApps.Metro" width="200" height="200" src="./mahapps.metro.logo.png">
   </a>
   <h1>MahApps.Metro</h1>
   <p>
     A toolkit for creating awesome WPF applications. Lots of goodness out-of-the box.
   </p>
   <p>
-    Supporting .NET Framework 4.6.2 and greater, .NET Core 3.1, .NET 5 and .NET 6 (on Windows)
+    Supporting .NET Framework 4.6.2 and greater, .NET 6 and .NET 8 (on Windows)
   </p>
   <a href="https://www.nuget.org/packages/MahApps.Metro">
     <img src="https://img.shields.io/nuget/dt/MahApps.Metro.svg?style=flat-square">
@@ -22,21 +22,15 @@
   <a href="https://www.nuget.org/packages/MahApps.Metro">
     <img src="https://img.shields.io/nuget/vpre/MahApps.Metro.svg?style=flat-square&label=nuget-pre">
   </a>
-  <a href="https://ci.appveyor.com/nuget/mahapps.metro">
-    <img src="https://img.shields.io/badge/nuget--pre-appveyor-green.svg?style=flat-square">
-  </a>
   <a href="https://github.com/MahApps/MahApps.Metro/releases/latest">
     <img src="https://img.shields.io/github/release/MahApps/MahApps.Metro.svg?style=flat-square">
   </a>
   <br />
-  <a href="https://ci.appveyor.com/project/punker76/mahapps-metro/branch/main">
-    <img alt="main status" src="https://img.shields.io/appveyor/ci/punker76/mahapps-metro/master.svg?style=flat-square&&label=main">
+  <a href="https://github.com/MahApps/MahApps.Metro/actions/workflows/ci.yml?query=branch%3Amain">
+    <img alt="main status" src="https://img.shields.io/github/actions/workflow/status/MahApps/MahApps.Metro/ci.yml?branch=main&style=flat-square&label=main">
   </a>
-  <a href="https://ci.appveyor.com/project/punker76/mahapps-metro/branch/develop">
-    <img alt="dev status" src="https://img.shields.io/appveyor/ci/punker76/mahapps-metro/develop.svg?style=flat-square&&label=develop">
-  </a>
-  <a href="https://ci.appveyor.com/project/punker76/mahapps-metro/branch/develop">
-    <img alt="dev tests" src="https://img.shields.io/appveyor/tests/punker76/mahapps-metro/develop.svg?style=flat-square">
+  <a href="https://github.com/MahApps/MahApps.Metro/actions/workflows/ci.yml?query=branch%3Adevelop">
+    <img alt="develop status" src="https://img.shields.io/github/actions/workflow/status/MahApps/MahApps.Metro/ci.yml?branch=develop&style=flat-square&label=develop">
   </a>
   <br />
   <a href="https://github.com/MahApps/MahApps.Metro/issues">
@@ -53,22 +47,54 @@
   </a>
 </div>
 
+<div align="center">
+
+<img alt="The MahApps.Metro Gallery" src="./docs/gallery.png">
+
+</div>
+
+## What it is
+
+MahApps.Metro is a UI toolkit for WPF. It takes the standard WPF controls, the ones you already use, gives them a clean and modern look, and adds the pieces WPF never shipped: a proper window chrome, a theming engine, dialogs that do not block, and a set of navigation controls.
+
+The project started on 29 January 2011, is MIT licensed, and has been part of the [.NET Foundation](https://dotnetfoundation.org) since 2020. More than 160 people have contributed to it.
+
+**It restyles what you already have.** Most UI libraries ask you to swap your controls for theirs. MahApps.Metro does the opposite: reference it, merge two resource dictionaries, and your existing `Button`, `TextBox`, `DataGrid` and `TreeView` are restyled in place. No rewrite, no new control names, no vendor lock-in on your XAML.
+
+**A window that looks like an app.** `MetroWindow` replaces the Windows title bar with one you control: your own commands to the left and right of the title, a coloured glow border, an overlay for dialogs, and flyouts that slide in from any edge.
+
+**Theming is a first-class feature.** A theme is a base theme (Light or Dark) plus an accent colour, switchable at runtime, and `ThemeManager` can follow the Windows accent colour and the system light/dark setting. You can generate your own themes from the same scheme the built-in ones use.
+
+**Helpers instead of subclasses.** Watermarks, clear buttons, per-control corner radii, spell-check styling and selected-item brushes arrive as attached properties such as `TextBoxHelper.Watermark`, so you attach behaviour to a stock control instead of inheriting from a special one.
+
+## What you can build with it
+
+- [Windows and chrome](https://mahapps.github.io/mahapps.com/docs/controls/): `MetroWindow` with custom title-bar commands and glow borders, `MetroNavigationWindow` for page-based navigation.
+- Navigation: a `HamburgerMenu` for the side-bar pattern, a `SplitView` underneath it, flyouts from any edge, and animated tab controls.
+- [Dialogs](https://mahapps.github.io/mahapps.com/docs/dialogs/): message, input, login and progress dialogs shown as an overlay inside your window instead of a blocking modal. They are awaitable and usable from a view model.
+- Input and data: `ColorPicker`, `DateTimePicker`, `NumericUpDown`, `MultiSelectionComboBox`, `HotKeyBox` and a [restyled `DataGrid`](https://mahapps.github.io/mahapps.com/docs/styles/).
+- Feedback: badges, progress bars and rings, toggle switches and validation popups.
+- Look and feel: [themes](https://mahapps.github.io/mahapps.com/docs/themes/) you can switch at runtime and [style variants](https://mahapps.github.io/mahapps.com/docs/stylevariants/) that follow Visual Studio, Windows 10 or WinUI conventions.
+
+## Versions
+
+Version 2.4 runs on .NET Framework 4.5.2 and newer as well as .NET Core 3.x. Version 3.0, on NuGet as a release candidate, targets .NET Framework 4.6.2, .NET 6 and .NET 8, and brings the window chrome up to date with Windows 11: the caption buttons are registered as non-client controls, so the maximise button takes part in snap layouts, and the window can use the newer backdrop materials.
+
 ## Let's get started
 
-- [Documentation](https://github.com/MahApps/MahApps.Metro/wiki/Documentation)
-- [Quick Start](https://github.com/MahApps/MahApps.Metro/wiki/Quick-Start)
+- [Documentation](https://mahapps.github.io/mahapps.com/) and [Quick Start](https://mahapps.github.io/mahapps.com/docs/guides/)
 - [Icons](https://github.com/MahApps/MahApps.Metro/wiki/Icons) (MahApps.Metro.IconPacks)
 - [Contributing](https://github.com/MahApps/MahApps.Metro/wiki/Contributing) to MahApps.Metro
 - [Building](https://github.com/MahApps/MahApps.Metro/wiki/Building-the-MahApps.Metro-solution) the MahApps.Metro solution
 - [Releases and Release Notes](https://github.com/MahApps/MahApps.Metro/releases)
-- [Visual Studio Templates](https://github.com/MahApps/MahApps.Metro/wiki/Visual-Studio-Templates)
+- [Project templates](src/MahApps.Metro.Templates/README.md) for `dotnet new` and the Visual Studio New Project dialog
 - [Wiki](https://github.com/MahApps/MahApps.Metro/wiki)
 
 ## Get in touch
 
 [![Follow @punker76](https://img.shields.io/badge/Twitter-Follow%20%40punker76-blue.svg?style=flat-square)](https://twitter.com/intent/follow?screen_name=punker76)
 
-[![Join the chat at https://gitter.im/MahApps/MahApps.Metro](https://img.shields.io/badge/Gitter-Join%20Chat-green.svg?style=flat-square)](https://matrix.to/#/#MahApps_MahApps.Metro:gitter.im)
+[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-green.svg?style=flat-square)](https://github.com/MahApps/MahApps.Metro/discussions)
 
 ## Awesome Application Samples
 
@@ -111,6 +137,7 @@
 ### Other Projects
 
 * [Showcase/Demo application](./src/MahApps.Metro.Samples/MahApps.Metro.Demo) The showcase/demo application built by the MahApps.Metro team. Compiled versions can be downloaded from [releases](https://github.com/MahApps/MahApps.Metro/releases) and preview versions can be downloaded from [CI artifacts](https://ci.appveyor.com/project/punker76/mahapps-metro/branch/develop/artifacts)
+* [Gallery application](./src/MahApps.Metro.Samples/MahApps.Metro.Gallery) One page per control and per style, each sample with the markup behind it and the properties to play with. It comes with the same releases and CI artifacts as the showcase application
 * [Azuser](https://github.com/Inzanit/azuser) by [@Inzanit](https://github.com/Inzanit) Azure SQL Server User Management
 * [Carnac](https://github.com/Code52/carnac) by [@Code52](https://github.com/Code52) the Magnificent Keyboard Utility
 * [Certify The Web](https://github.com/webprofusion/certify) by [@webprofusion](https://github.com/webprofusion) The GUI to manage free certificates from Let's Encrypt
@@ -149,6 +176,15 @@ By signing the [CLA](https://cla.dotnetfoundation.org/MahApps/MahApps.Metro), th
 
 This project is supported by the [.NET Foundation](http://www.dotnetfoundation.org).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- Committers and reviewers: [Members](https://github.com/orgs/MahApps/people)
+- Approvers: [Owners](https://github.com/orgs/MahApps/people?query=role%3Aowner)
+
+Privacy policy: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
 ## Dev Tools
 
 We want to give some :heart: to this dev tools which makes the work a little bit easier!
@@ -178,34 +214,10 @@ If you're looking for other awesome libraries which are compatible with MahApps,
 
 ## Sponsoring
 
-This framework is free and can be used for free, open source and commercial applications. MahApps.Metro (all code, NuGets and binaries) are under the [MIT License (MIT)](./LICENSE). It's tested, used and contributed by many awesome people. So hit the magic :star: button, we appreciate it!!! :pray:
+MahApps.Metro is free for open source and commercial applications alike, and all of it (code, NuGet packages and binaries) is under the [MIT License](./LICENSE). The people behind it do this work in their free time. If you like it, hit the :star: button.
 
-The core team member(s), MahApps.Metro contributors and contributors in the ecosystem do this open source work in their free time. If you use MahApps.Metro a serious task, and you'd like us to invest more time on it, please donate. This project increases your income/productivity/usability too.
-
-[Become a sponsor](https://github.com/sponsors/punker76) and show your support to this open source project.
+There is no sponsoring program any more. If you still want to support the project, write to me at [@punker76](https://github.com/punker76), or buy me a beer if we ever meet in person :beer:
 
 ### :pray: All OpenCollective Backers (archived) :heart:
 
 [![Backers](https://opencollective.com/mahappsmetro/backers.svg?button=false)](https://opencollective.com/mahappsmetro#section-contributors)
-
-## Screenshots
-
-<div align="center">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h26_59.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h27_24.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h27_45.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h27_55.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h28_34.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h28_56.png">
-
-<img alt="screenshot01" src="./docs/2020-05-23_14h30_24.png">
-
-<img alt="screenshot18" src="./docs/mahapps_v1.6.0.gif">
-
-</div>

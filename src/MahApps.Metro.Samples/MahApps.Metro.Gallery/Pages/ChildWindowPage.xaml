@@ -1,0 +1,81 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.ChildWindowPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <!--
+        A child window opens in the dialog container of the window, not in the card, so these are
+        declared here and taken out of their display when the page loads, the way the flyout page
+        does it. The display has written the markup down by then, and the card finds it by its key.
+    -->
+    <UserControl.Resources>
+        <smtx:XamlDisplay x:Key="PlainChildWindow" UniqueKey="ChildWindow.Plain">
+            <mah:ChildWindow Title="A child window" ChildWindowWidth="360">
+                <StackPanel Margin="16">
+                    <TextBlock Text="It sits in the window over an overlay. Try the options beside the button: move it by its title, take the veil away, let it close by itself." TextWrapping="Wrap" />
+                    <Button Margin="0 16 0 0"
+                            HorizontalAlignment="Right"
+                            Click="OnClose"
+                            Content="Close" />
+                </StackPanel>
+            </mah:ChildWindow>
+        </smtx:XamlDisplay>
+
+
+        <smtx:XamlDisplay x:Key="AnswerChildWindow" UniqueKey="ChildWindow.Answer">
+            <mah:ChildWindow Title="A question" ChildWindowWidth="360">
+                <StackPanel Margin="16">
+                    <TextBlock Text="What is the answer?" />
+                    <StackPanel Margin="0 16 0 0"
+                                HorizontalAlignment="Right"
+                                Orientation="Horizontal">
+                        <Button Click="OnAnswer"
+                                Content="42"
+                                Tag="42" />
+                        <Button Margin="8 0 0 0"
+                                Click="OnAnswer"
+                                Content="I do not know"
+                                Tag="no idea" />
+                    </StackPanel>
+                </StackPanel>
+            </mah:ChildWindow>
+        </smtx:XamlDisplay>
+    </UserControl.Resources>
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="PlainExample"
+                                     Description="A window inside the window. It opens in the container the dialogs use, with an overlay behind it, and closes by a call to Close, by Escape or, if you let it, by a click on the overlay. AllowMove lets the title bar move it as long as it is not stretched, and without IsModal there is no veil behind it."
+                                     Header="A child window"
+                                     UniqueKey="ChildWindow.Plain">
+                <Button Width="200"
+                        HorizontalAlignment="Left"
+                        Click="OnShowPlain"
+                        Content="Show the child window" />
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="AnswerExample"
+                                     Description="Close takes a result, and ShowChildWindowAsync hands it back once the window is gone. Closed without one, by Escape for instance, it hands back the reason instead."
+                                     Header="One with a result"
+                                     UniqueKey="ChildWindow.Answer">
+                <StackPanel Orientation="Horizontal">
+                    <Button Width="200"
+                            Click="OnShowAnswer"
+                            Content="Ask" />
+                    <TextBlock x:Name="AnswerText"
+                               Margin="16 0 0 0"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

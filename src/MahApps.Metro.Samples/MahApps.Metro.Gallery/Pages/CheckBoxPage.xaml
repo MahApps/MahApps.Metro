@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.CheckBoxPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="PlainExample"
+                                     Description="The check box WPF ships with, in the look of the chosen set. IsThreeState adds the middle state for the answer that is neither yes nor no, and IsChecked is null while it stands there. Windows 10 draws the tick thinner and puts the box in the accent once it is ticked. WinUI draws the Fluent 2 box of Windows 11: rounded corners, a hairline round a box that sits a shade off the page, and the label against the top of the row rather than in its middle, so one of several lines starts level with the box. The box itself is shaped through CheckBoxHelper, which also has a brush for every state."
+                                     Header="A check box">
+                <smtx:XamlDisplay UniqueKey="CheckBox.Plain">
+                    <CheckBox x:Name="Plain"
+                              HorizontalAlignment="Left"
+                              Content="Remember this window's size"
+                              IsChecked="True" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

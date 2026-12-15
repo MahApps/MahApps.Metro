@@ -1,0 +1,73 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.ColorPickerPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="PickerExample"
+                                     Description="A box that drops down a set of palettes to pick a colour from, and takes a typed one as well. Behind the second tab of what it drops is the canvas of the next card, with the same parts to show or leave out."
+                                     Header="A colour from a drop down">
+                <smtx:XamlDisplay UniqueKey="ColorPicker.DropDown">
+                    <mah:ColorPicker x:Name="Picker"
+                                     Width="280"
+                                     HorizontalAlignment="Left"
+                                     mah:TextBoxHelper.ClearTextButton="True"
+                                     mah:TextBoxHelper.Watermark="Pick a colour"
+                                     SelectedColor="SteelBlue" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="CanvasExample"
+                                     Description="The same choice without the drop down, for a window that has the room to show it."
+                                     Header="A colour on a canvas">
+                <smtx:XamlDisplay UniqueKey="ColorPicker.Canvas">
+                    <mah:ColorCanvas x:Name="Canvas"
+                                     Width="480"
+                                     HorizontalAlignment="Left"
+                                     SelectedColor="SteelBlue" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="DropperExample"
+                                     Description="The button that takes a colour off the screen. Hold it down, move over whatever you want the colour of, and let go. It is the one standing on the canvas above, and it works on its own as well."
+                                     Header="A colour off the screen">
+                <smtx:XamlDisplay UniqueKey="ColorPicker.EyeDropper">
+                    <mah:ColorEyeDropper x:Name="Dropper"
+                                         HorizontalAlignment="Left"
+                                         SelectedColor="SteelBlue" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="DropperContentExample"
+                                     Description="The dropper takes whatever content you give it in place of the pipette, and its SelectedColor is a two-way binding like any other, so it can hand what it picked straight to something else. This one is bound to the canvas of the card above: press and hold, let go over a colour anywhere on the screen, and the canvas follows."
+                                     Header="A dropper that says what it holds">
+                <smtx:XamlDisplay UniqueKey="ColorPicker.EyeDropper.Content">
+                    <mah:ColorEyeDropper x:Name="DropperWithContent"
+                                         Width="260"
+                                         HorizontalAlignment="Left"
+                                         SelectedColor="{Binding ElementName=Canvas, Path=SelectedColor, Mode=TwoWay}">
+                        <!--  the dropper writes in bold, so the line says so itself and only the colour stays bold  -->
+                        <TextBlock FontWeight="Normal"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap">
+                            <Run Text="You selected this color: " />
+                            <Run FontWeight="Bold" Text="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=mah:ColorEyeDropper}, Path=SelectedColor}" />
+                            <LineBreak />
+                            <Run Text="Press and hold to select a different color from screen." />
+                        </TextBlock>
+                    </mah:ColorEyeDropper>
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -14,6 +14,7 @@ namespace MahApps.Metro.Controls
     /// Represents a border whose contents are clipped within the bounds
     /// of the border. The border may have rounded corners.
     /// </summary>
+    [Obsolete("Use a Border and clip its content instead: put a Grid inside it and bind the Clip of that grid to ClipGeometryConverter, passing the size of the grid and the corner radius, the border thickness and the padding of the border. That is what the styles in here do, and it keeps every feature of the WPF Border.")]
     public sealed class ClipBorder : Decorator
     {
         #region Fields
@@ -300,7 +301,7 @@ namespace MahApps.Metro.Controls
                     GenerateGeometry(ctx, boundRect, outerBorderInfo);
                 }
 
-                // Freeze the geometry for better perfomance
+                // Freeze the geometry for better performance
                 borderGeometry.Freeze();
                 this._borderGeometryCache = borderGeometry;
             }
@@ -320,7 +321,7 @@ namespace MahApps.Metro.Controls
                     GenerateGeometry(ctx, innerRect, innerBorderInfo);
                 }
 
-                // Freeze the geometry for better perfomance
+                // Freeze the geometry for better performance
                 backgroundGeometry.Freeze();
                 this._backgroundGeometryCache = backgroundGeometry;
             }
@@ -342,7 +343,7 @@ namespace MahApps.Metro.Controls
                     GenerateGeometry(ctx, new Rect(0, 0, childRect.Width, childRect.Height), childBorderInfo);
                 }
 
-                // Freeze the geometry for better perfomance
+                // Freeze the geometry for better performance
                 clipGeometry.Freeze();
                 // Apply the clip to the Child
                 child.Clip = clipGeometry;

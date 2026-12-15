@@ -1,11 +1,11 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -69,10 +69,31 @@ namespace MahApps.Metro.Controls
         internal const string PreviousContentPresentationSitePartName = "PreviousContentPresentationSite";
         internal const string CurrentContentPresentationSitePartName = "CurrentContentPresentationSite";
 
+        /// <summary>The suffix on the mirrored twin of a state, the one that fades the other way.</summary>
+        private const string MirroredSuffix = ".Mirrored";
+
+        /// <summary>
+        /// The two presenters the control fades between, under the names the template gives them. The
+        /// names say nothing about which of the two is holding what the viewer sees: that is what
+        /// <see cref="showingInThePreviousSite"/> is for, and it turns over on every change of content.
+        /// </summary>
         private ContentPresenter? currentContentPresentationSite;
+
         private ContentPresenter? previousContentPresentationSite;
+
+        /// <summary>
+        /// Which of the two presenters is holding what the viewer sees. The content on its way out
+        /// stays where it is rather than being handed over, which would have the presenter taking it
+        /// on raise the whole view from its template again only to fade it away.
+        /// </summary>
+        private bool showingInThePreviousSite;
         private bool allowIsTransitioningPropertyWrite;
         private Storyboard? currentTransition;
+
+        /// <summary>
+        /// Raised when a transition starts, while the content that is left is still there.
+        /// </summary>
+        public event RoutedEventHandler? TransitionStarted;
 
         public event RoutedEventHandler? TransitionCompleted;
 
@@ -104,11 +125,30 @@ namespace MahApps.Metro.Controls
             }
         }
 
+        /// <summary>Identifies the <see cref="Transition"/> dependency property.</summary>
+        /// <remarks>
+        /// This is an attached property, so the transition can be set on any element above the control and
+        /// every <see cref="TransitioningContentControl"/> underneath inherits it.
+        /// </remarks>
         public static readonly DependencyProperty TransitionProperty
-            = DependencyProperty.Register(nameof(Transition),
-                                          typeof(TransitionType),
-                                          typeof(TransitioningContentControl),
-                                          new FrameworkPropertyMetadata(TransitionType.Default, FrameworkPropertyMetadataOptions.AffectsArrange | FrameworkPropertyMetadataOptions.Inherits, OnTransitionPropertyChanged));
+            = DependencyProperty.RegisterAttached(nameof(Transition),
+                                                  typeof(TransitionType),
+                                                  typeof(TransitioningContentControl),
+                                                  new FrameworkPropertyMetadata(TransitionType.Default, FrameworkPropertyMetadataOptions.AffectsArrange | FrameworkPropertyMetadataOptions.Inherits, OnTransitionPropertyChanged, CoerceTransition));
+
+        /// <summary>Helper for getting <see cref="TransitionProperty"/> from <paramref name="element"/>.</summary>
+        [AttachedPropertyBrowsableForType(typeof(DependencyObject))]
+        public static TransitionType GetTransition(DependencyObject element)
+        {
+            return (TransitionType)element.GetValue(TransitionProperty);
+        }
+
+        /// <summary>Helper for setting <see cref="TransitionProperty"/> on <paramref name="element"/>.</summary>
+        [AttachedPropertyBrowsableForType(typeof(DependencyObject))]
+        public static void SetTransition(DependencyObject element, TransitionType value)
+        {
+            element.SetValue(TransitionProperty, value);
+        }
 
         /// <summary>
         /// Gets or sets the transition type.
@@ -194,43 +234,66 @@ namespace MahApps.Metro.Controls
                 source.IsTransitioning = (bool)e.OldValue;
                 throw new InvalidOperationException();
             }
+
+            if (e.NewValue is true)
+            {
+                source.TransitionStarted?.Invoke(source, new RoutedEventArgs());
+            }
+        }
+
+        private static object CoerceTransition(DependencyObject d, object? baseValue)
+        {
+            if (baseValue is not TransitionType newTransition)
+            {
+                return DefaultTransitionState;
+            }
+
+            // The property is attached, so it can sit on any element above the control. Only a control
+            // knows its visual states, everything else passes the value on to its children untouched.
+            if (d is not TransitioningContentControl source)
+            {
+                return baseValue;
+            }
+
+            // Could be during initialization of xaml that the presentation group was not yet defined.
+            // The value is checked again in OnApplyTemplate, so take it as it is for now.
+            if (VisualStates.TryGetVisualStateGroup(source, PresentationGroup) is null)
+            {
+                return baseValue;
+            }
+
+            if (source.GetStoryboard(newTransition) is not null)
+            {
+                return baseValue;
+            }
+
+            // The transition could not be found, so keep the transition the control has right now.
+            // Coercing instead of writing the old value back from inside the changed callback leaves
+            // a binding on Transition alone and cannot recurse. If that transition cannot be resolved
+            // either, which happens for a template without any of the known states, fall back to the
+            // default one and let the control live without a transition.
+            var currentTransition = (TransitionType)source.GetValue(TransitionProperty);
+
+            return source.GetStoryboard(currentTransition) is not null
+                ? currentTransition
+                : DefaultTransitionState;
         }
 
         private static void OnTransitionPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            var source = (TransitioningContentControl)d;
-            var oldTransition = (TransitionType)e.OldValue;
-            var newTransition = (TransitionType)e.NewValue;
+            if (d is not TransitioningContentControl source)
+            {
+                return;
+            }
 
             if (source.IsTransitioning)
             {
                 source.AbortTransition();
             }
 
-            // find new transition
-            var newStoryboard = source.GetStoryboard(newTransition);
-
-            // unable to find the transition.
-            if (newStoryboard is null)
-            {
-                // could be during initialization of xaml that presentationgroups was not yet defined
-                if (VisualStates.TryGetVisualStateGroup(source, PresentationGroup) is null)
-                {
-                    // will delay check
-                    source.CurrentTransition = null;
-                }
-                else
-                {
-                    // revert to old value
-                    source.SetValue(TransitionProperty, oldTransition);
-
-                    throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, "Temporary removed exception message", newTransition));
-                }
-            }
-            else
-            {
-                source.CurrentTransition = newStoryboard;
-            }
+            // The value passed the coercion, so it is either a transition that could be found
+            // or one that has to be checked again as soon as the template is applied.
+            source.CurrentTransition = source.GetStoryboard((TransitionType)e.NewValue);
         }
 
         private static void OnRestartTransitionOnContentChangePropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -272,17 +335,21 @@ namespace MahApps.Metro.Controls
             this.previousContentPresentationSite = this.GetTemplateChild(PreviousContentPresentationSitePartName) as ContentPresenter;
             this.currentContentPresentationSite = this.GetTemplateChild(CurrentContentPresentationSitePartName) as ContentPresenter;
 
-            // hookup currenttransition
-            var transition = this.GetStoryboard(this.Transition);
-            this.CurrentTransition = transition;
-            if (transition is null)
-            {
-                var invalidTransition = this.Transition;
-                // revert to default
-                this.Transition = DefaultTransitionState;
+            this.AddMirroredStates();
 
-                throw new MahAppsException($"'{invalidTransition}' transition could not be found!");
+            // a new template brings two empty presenters, so the content goes to whichever of them is
+            // showing and the other is left with nothing. Handing it to both would have the next change
+            // find its content already standing there and reuse it, which is not what a fade wants.
+            if (this.currentContentPresentationSite is not null && this.previousContentPresentationSite is not null)
+            {
+                this.ShowingSite.SetCurrentValue(ContentPresenter.ContentProperty, this.Content);
+                this.ArrivingSite.SetCurrentValue(ContentPresenter.ContentProperty, null);
             }
+
+            // hookup currenttransition
+            // The states are known now, so let the coercion decide whether the current transition survives the new template.
+            this.CoerceValue(TransitionProperty);
+            this.CurrentTransition = this.GetStoryboard(this.Transition);
 
             VisualStateManager.GoToState(this, HiddenState, false);
         }
@@ -303,27 +370,23 @@ namespace MahApps.Metro.Controls
             // both presenters must be available, otherwise a transition is useless.
             if (this.currentContentPresentationSite != null && this.previousContentPresentationSite != null)
             {
-                if (this.RestartTransitionOnContentChange
-                    && this.CurrentTransition is not null)
+                // applying the template puts the content where it belongs, and a binding settling in
+                // afterwards asks for the very same thing. Fading it onto itself would build the view
+                // a second time for nothing.
+                if (ReferenceEquals(this.ShowingSite.Content, newContent))
                 {
-                    this.CurrentTransition.Completed -= this.OnTransitionCompleted;
+                    return;
                 }
 
-                this.currentContentPresentationSite.SetCurrentValue(ContentPresenter.ContentProperty, newContent);
-                this.previousContentPresentationSite.SetCurrentValue(ContentPresenter.ContentProperty, oldContent);
+                // the one arriving goes to whichever presenter is free, and the one leaving stays put
+                this.ArrivingSite.SetCurrentValue(ContentPresenter.ContentProperty, newContent);
+                this.showingInThePreviousSite = !this.showingInThePreviousSite;
 
                 // and start a new transition
                 if (!this.IsTransitioning || this.RestartTransitionOnContentChange)
                 {
-                    if (this.RestartTransitionOnContentChange
-                        && this.CurrentTransition is not null)
-                    {
-                        this.CurrentTransition.Completed += this.OnTransitionCompleted;
-                    }
-
                     this.IsTransitioning = true;
-                    VisualStateManager.GoToState(this, HiddenState, false);
-                    VisualStateManager.GoToState(this, this.GetTransitionName(this.Transition), true);
+                    this.GoToTransitionState();
                 }
             }
         }
@@ -336,25 +399,36 @@ namespace MahApps.Metro.Controls
             // both presenters must be available, otherwise a transition is useless.
             if (this.currentContentPresentationSite != null && this.previousContentPresentationSite != null)
             {
-                if (this.RestartTransitionOnContentChange
-                    && this.CurrentTransition is not null)
-                {
-                    this.CurrentTransition.Completed -= this.OnTransitionCompleted;
-                }
-
                 if (!this.IsTransitioning || this.RestartTransitionOnContentChange)
                 {
-                    if (this.RestartTransitionOnContentChange
-                        && this.CurrentTransition is not null)
-                    {
-                        this.CurrentTransition.Completed += this.OnTransitionCompleted;
-                    }
-
                     this.IsTransitioning = true;
-                    VisualStateManager.GoToState(this, HiddenState, false);
-                    VisualStateManager.GoToState(this, this.GetTransitionName(this.Transition), true);
+                    this.GoToTransitionState();
                 }
             }
+        }
+
+        /// <summary>The presenter holding what the viewer sees.</summary>
+        private ContentPresenter ShowingSite => this.showingInThePreviousSite ? this.previousContentPresentationSite! : this.currentContentPresentationSite!;
+
+        /// <summary>The other one, free to take what arrives next.</summary>
+        private ContentPresenter ArrivingSite => this.showingInThePreviousSite ? this.currentContentPresentationSite! : this.previousContentPresentationSite!;
+
+        /// <summary>
+        /// Runs the transition, taking the mirrored twin of the state whenever the two presenters have
+        /// swapped over, since the states in the template name one presenter as the one arriving.
+        /// </summary>
+        private void GoToTransitionState()
+        {
+            // the twin that runs is the one to wait on, or the control would never hear it finish
+            this.CurrentTransition = this.GetStoryboard(this.Transition);
+
+            VisualStateManager.GoToState(this, this.NameOfState(HiddenState), false);
+            VisualStateManager.GoToState(this, this.NameOfState(this.GetTransitionName(this.Transition)), true);
+        }
+
+        private string NameOfState(string state)
+        {
+            return this.showingInThePreviousSite ? state + MirroredSuffix : state;
         }
 
         private void OnTransitionCompleted(object? sender, EventArgs e)
@@ -370,9 +444,86 @@ namespace MahApps.Metro.Controls
         public void AbortTransition()
         {
             // go to normal state and release our hold on the old content.
-            VisualStateManager.GoToState(this, HiddenState, false);
+            VisualStateManager.GoToState(this, this.NameOfState(HiddenState), false);
             this.IsTransitioning = false;
-            this.previousContentPresentationSite?.SetCurrentValue(ContentPresenter.ContentProperty, null);
+
+            if (this.currentContentPresentationSite is not null && this.previousContentPresentationSite is not null)
+            {
+                this.ArrivingSite.SetCurrentValue(ContentPresenter.ContentProperty, null);
+            }
+        }
+
+        /// <summary>
+        /// Gives every state a twin that fades the other way round. The states in the template name
+        /// one presenter as the one arriving and the other as the one leaving, which only holds while
+        /// the two are in the roles they started in. A twin is the same state with those two names
+        /// swapped, and the control takes it whenever they have changed places.
+        /// </summary>
+        private void AddMirroredStates()
+        {
+            var presentationGroup = VisualStates.TryGetVisualStateGroup(this, PresentationGroup);
+            if (presentationGroup is null)
+            {
+                return;
+            }
+
+            var states = presentationGroup.States.OfType<VisualState>().ToList();
+            if (states.Any(state => state.Name?.EndsWith(MirroredSuffix, StringComparison.Ordinal) == true))
+            {
+                return;
+            }
+
+            foreach (var state in states)
+            {
+                presentationGroup.States.Add(new VisualState
+                                             {
+                                                 Name = state.Name + MirroredSuffix,
+                                                 Storyboard = Mirrored(state.Storyboard)
+                                             });
+            }
+        }
+
+        /// <summary>The same storyboard with the two presenters swapped over.</summary>
+        private static Storyboard? Mirrored(Storyboard? storyboard)
+        {
+            if (storyboard is null)
+            {
+                return null;
+            }
+
+            var mirrored = storyboard.Clone();
+
+            foreach (var timeline in Everything(mirrored))
+            {
+                var target = Storyboard.GetTargetName(timeline);
+                if (target == CurrentContentPresentationSitePartName)
+                {
+                    Storyboard.SetTargetName(timeline, PreviousContentPresentationSitePartName);
+                }
+                else if (target == PreviousContentPresentationSitePartName)
+                {
+                    Storyboard.SetTargetName(timeline, CurrentContentPresentationSitePartName);
+                }
+            }
+
+            return mirrored;
+        }
+
+        /// <summary>Every timeline in a storyboard, however deep it is nested.</summary>
+        private static IEnumerable<Timeline> Everything(TimelineGroup group)
+        {
+            foreach (var timeline in group.Children)
+            {
+                yield return timeline;
+
+                if (timeline is TimelineGroup inside)
+                {
+                    foreach (var deeper in Everything(inside))
+                    {
+                        yield return deeper;
+                    }
+                }
+            }
         }
 
         private Storyboard? GetStoryboard(TransitionType newTransition)
@@ -380,7 +531,7 @@ namespace MahApps.Metro.Controls
             var presentationGroup = VisualStates.TryGetVisualStateGroup(this, PresentationGroup);
             if (presentationGroup != null)
             {
-                var transitionName = this.GetTransitionName(newTransition);
+                var transitionName = this.NameOfState(this.GetTransitionName(newTransition));
                 return presentationGroup.States
                                         .OfType<VisualState>()
                                         .Where(state => state.Name == transitionName)

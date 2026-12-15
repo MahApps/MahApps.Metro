@@ -1,4 +1,4 @@
-
+﻿
 name: ci
 
 on:
@@ -10,31 +10,180 @@ on:
     branches:
       - develop
 
+permissions:
+  # what SignPath reads to see which workflow run an artifact came out of
+  actions: read
+  contents: read
+  # the package list of the organisation, which the signed package goes on
+  packages: write
+  # the check run with the test results
+  checks: write
+
 jobs:
-  windows-latest:
+  build:
     name: windows-latest
     runs-on: windows-latest
+    outputs:
+      package-artifact-id: ${{ steps.unsigned-package.outputs.artifact-id }}
+      templates-artifact-id: ${{ steps.unsigned-templates.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@v1
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v1
+      - uses: actions/checkout@v7
         with:
-          dotnet-version: | 
+          # GitVersion needs the whole history and the branches, not just the one commit
+          fetch-depth: 0
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
             6.x
             8.x
             9.x
+            10.x
       - name: List dotnet sdks
         run: dotnet --info
       - name: Run the Cake script
-        uses: cake-build/cake-action@v1
+        uses: cake-build/cake-action@v4
         with:
           cake-version: tool-manifest
-          verbosity: Normal
+          verbosity: Diagnostic
           script-path: build.cake
           target: ci
-        env:
-          azure-key-vault-url: ${{ secrets.AZURE_KEY_VAULT_URL }}
-          azure-key-vault-client-id: ${{ secrets.AZURE_KEY_VAULT_CLIENT_ID }}
-          azure-key-vault-tenant-id: ${{ secrets.AZURE_KEY_VAULT_TENANT_ID }}
-          azure-key-vault-client-secret: ${{ secrets.AZURE_KEY_VAULT_CLIENT_SECRET }}
-          azure-key-vault-certificate: ${{ secrets.AZURE_KEY_VAULT_CERTIFICATE }}
+
+      # One trx per framework, read into a check run of its own, so a red test shows up with its
+      # framework next to it instead of in the log of the Cake script. A red run is the one that
+      # matters here, so this runs after a failed step too. A pull request from a fork gets a token
+      # that may not write checks, and its results stay in the log.
+      - name: Publish the test results
+        if: ${{ !cancelled() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: EnricoMi/publish-unit-test-result-action/windows@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2.26.0
+        with:
+          check_name: Test results
+          files: TestResults/*.trx
+          comment_mode: off
+
+      # SignPath signs what this workflow hands it, rather than what a build script uploads, and it
+      # reads the repository, the branch, the commit and the run from GitHub itself. That is what
+      # makes the origin of a package something SignPath knows rather than something we claim.
+      # The package goes up as the file it is instead of a zip around it, so that the artifact
+      # configuration on the other side is the one for a NuGet package.
+      - name: Hand the package to GitHub
+        id: unsigned-package
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          path: Publish/*.nupkg
+          archive: false
+          if-no-files-found: error
+
+      # The templates package carries no assembly, only the files a generated project is made of,
+      # so SignPath needs an artifact configuration that signs the package itself and asks for
+      # nothing inside it.
+      - name: Hand the templates package to GitHub
+        id: unsigned-templates
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: unsigned-templates-package
+          path: Publish/templates/*.nupkg
+          archive: false
+          if-no-files-found: error
+
+      # A test run that was cut off for hanging leaves behind the name of the test that stopped
+      # moving, which is of no use on an agent that is about to be thrown away. The dump next to it
+      # stays there: it is a picture of the test host memory, and artifacts of a public repository
+      # are public.
+      - name: Keep what a cut off test run left behind
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            TestResults/*.trx
+            TestResults/**/Sequence_*.xml
+          if-no-files-found: ignore
+
+  # The signing is a job of its own because of the certificate main signs with. That one belongs to
+  # the SignPath Foundation, and every request made with it waits in the SignPath portal until
+  # somebody has looked at it and said yes. develop signs with the test certificate, which needs no
+  # one, so a push there goes through as before. A push to main waits here for the approval
+  # instead, with the build already green above it.
+  sign:
+    name: sign
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # The longest a job may run on a hosted runner, which is the time there is to approve.
+    timeout-minutes: 360
+    env:
+      SIGNING_POLICY: ${{ github.ref == 'refs/heads/main' && 'release-signing' || 'test-signing' }}
+      SIGNING_TIMEOUT: ${{ github.ref == 'refs/heads/main' && '20700' || '600' }}
+    steps:
+      - name: Let SignPath sign it
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_APITOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATIONID }}
+          project-slug: MahApps.Metro
+          signing-policy-slug: ${{ env.SIGNING_POLICY }}
+          artifact-configuration-slug: nuget-package
+          github-artifact-id: ${{ needs.build.outputs.package-artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: ${{ env.SIGNING_TIMEOUT }}
+          output-artifact-directory: Publish/signed
+          # a nupkg is a zip, and what comes back is one file rather than an archive of several,
+          # so unpacking it here would leave us with the contents of the package instead of the
+          # package
+          skip-decompress: true
+
+      - name: Keep the signed package
+        uses: actions/upload-artifact@v7
+        with:
+          name: signed-package
+          path: Publish/signed/*.nupkg
+          if-no-files-found: error
+
+      # And put it on the package list of the organisation, so that what develop is at can be
+      # tried out without waiting for the next release on nuget.org. Every push leaves a version
+      # there; a rerun of the same commit finds its own version already on the shelf, which is
+      # what --skip-duplicate is for.
+      - name: Put the package on the shelf
+        shell: pwsh
+        run: |
+          $package = Get-ChildItem -Path Publish/signed -Filter *.nupkg | Select-Object -First 1
+          if (-not $package) { throw "No package to push in Publish/signed" }
+          dotnet nuget push $package.FullName --source "https://nuget.pkg.github.com/MahApps/index.json" --api-key "${{ secrets.GITHUB_TOKEN }}" --skip-duplicate
+
+      # Until the artifact configuration for the templates is there this step says so and stops,
+      # rather than holding up the package everyone is waiting for. On main it is a second request
+      # in the portal, next to the one for the library.
+      - name: Let SignPath sign the templates package
+        id: sign-templates
+        continue-on-error: true
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_APITOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATIONID }}
+          project-slug: MahApps.Metro
+          signing-policy-slug: ${{ env.SIGNING_POLICY }}
+          artifact-configuration-slug: nuget-package-templates
+          github-artifact-id: ${{ needs.build.outputs.templates-artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: ${{ env.SIGNING_TIMEOUT }}
+          output-artifact-directory: Publish/templates/signed
+          skip-decompress: true
+
+      - name: Keep the signed templates package
+        if: steps.sign-templates.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: signed-templates-package
+          path: Publish/templates/signed/*.nupkg
+          if-no-files-found: error
+
+      - name: Put the templates package on the shelf
+        if: steps.sign-templates.outcome == 'success'
+        shell: pwsh
+        run: |
+          $package = Get-ChildItem -Path Publish/templates/signed -Filter *.nupkg | Select-Object -First 1
+          if (-not $package) { throw "No templates package to push in Publish/templates/signed" }
+          dotnet nuget push $package.FullName --source "https://nuget.pkg.github.com/MahApps/index.json" --api-key "${{ secrets.GITHUB_TOKEN }}" --skip-duplicate

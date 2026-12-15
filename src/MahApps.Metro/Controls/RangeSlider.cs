@@ -6,12 +6,14 @@ using System;
 using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using ControlzEx;
+using MahApps.Metro.Automation.Peers;
 using JetBrains.Annotations;
 using MahApps.Metro.ValueBoxes;
 
@@ -30,6 +32,12 @@ namespace MahApps.Metro.Controls
     [TemplatePart(Name = "PART_RightEdge", Type = typeof(RepeatButton))]
     public class RangeSlider : RangeBase
     {
+        /// <inheritdoc />
+        protected override AutomationPeer OnCreateAutomationPeer()
+        {
+            return new RangeSliderAutomationPeer(this);
+        }
+
         #region Routed UI commands
 
         public static readonly RoutedUICommand MoveBack
@@ -326,8 +334,15 @@ namespace MahApps.Metro.Controls
                                           new FrameworkPropertyMetadata(0d, MinRangeChanged, CoerceMinRange), IsValidMinRange);
 
         /// <summary>
-        /// Get/sets the minimum range that can be selected.
+        /// Get/sets the smallest distance there may be between <see cref="LowerValue"/> and
+        /// <see cref="UpperValue"/>, in the units of <see cref="RangeBase.Minimum"/> and
+        /// <see cref="RangeBase.Maximum"/>. Raising it pushes the two values apart.
+        /// Defaults to 0, which lets them meet.
         /// </summary>
+        /// <remarks>
+        /// This is about the values, and about them alone: where it holds the two apart, the range
+        /// between them is drawn the width that distance is worth on the track.
+        /// </remarks>
         [Bindable(true)]
         [Category("Common")]
         public double MinRange
@@ -338,20 +353,16 @@ namespace MahApps.Metro.Controls
 
         private static void MinRangeChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs e)
         {
-            var value = (double)e.NewValue;
-            if (value < 0)
-            {
-                value = 0;
-            }
-
             var slider = (RangeSlider)dependencyObject;
-            dependencyObject.CoerceValue(MinRangeProperty);
-            slider._internalUpdate = true;
-            slider.UpperValue = Math.Max(slider.UpperValue, slider.LowerValue + value);
-            slider.UpperValue = Math.Min(slider.UpperValue, slider.Maximum);
-            slider._internalUpdate = false;
 
+            // Pushing the upper value out by hand used to write a local value, which beats whatever a
+            // style has to say for the rest of the control's life. Written in XAML before the style,
+            // as a formatter that sorts attributes by name will do, MinRange therefore swallowed the
+            // range the style was about to hand over. Coercing says the same thing without taking the
+            // property away from its owner: CoerceUpperValue keeps it MinRange above the lower one.
+            slider.CoerceValue(MinRangeProperty);
             slider.CoerceValue(UpperValueProperty);
+            slider.CoerceValue(LowerValueProperty);
 
             RaiseValueChangedEvents(dependencyObject);
 
@@ -376,51 +387,33 @@ namespace MahApps.Metro.Controls
         }
 
         /// <summary>Identifies the <see cref="MinRangeWidth"/> dependency property.</summary>
+        [Obsolete(MinRangeWidthIsGone)]
         public static readonly DependencyProperty MinRangeWidthProperty
             = DependencyProperty.Register(nameof(MinRangeWidth),
                                           typeof(double),
                                           typeof(RangeSlider),
-                                          new FrameworkPropertyMetadata(30d, MinRangeWidthChanged, CoerceMinRangeWidth), IsValidMinRange);
+                                          new FrameworkPropertyMetadata(30d));
 
         /// <summary>
-        /// Get/sets the minimal distance between two thumbs.
+        /// Does nothing. It used to be the smallest width the range between the two thumbs could be
+        /// drawn with, and it was taken off the track before the values were laid out on it, which
+        /// moved both thumbs off the tick their value belongs to. A range of nothing is drawn as
+        /// nothing now, and the two thumbs meet; either of them opens the range again when it is
+        /// pulled the way it can go. Setting this changes neither the values nor the drawing.
         /// </summary>
         [Bindable(true)]
         [Category("Common")]
+        [Obsolete(MinRangeWidthIsGone)]
         public double MinRangeWidth
         {
+#pragma warning disable CS0618
             get => (double)this.GetValue(MinRangeWidthProperty);
             set => this.SetValue(MinRangeWidthProperty, value);
+#pragma warning restore CS0618
         }
 
-        private static void MinRangeWidthChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
-        {
-            (sender as RangeSlider)?.ReCalculateSize();
-        }
-
-        [MustUseReturnValue]
-        private static object CoerceMinRangeWidth(DependencyObject d, object? baseValue)
-        {
-            if (d is RangeSlider rangeSlider && baseValue is double value)
-            {
-                if (rangeSlider._leftThumb != null && rangeSlider._rightThumb != null)
-                {
-                    double width;
-                    if (rangeSlider.Orientation == Orientation.Horizontal)
-                    {
-                        width = rangeSlider.ActualWidth - rangeSlider._leftThumb.ActualWidth - rangeSlider._rightThumb.ActualWidth;
-                    }
-                    else
-                    {
-                        width = rangeSlider.ActualHeight - rangeSlider._leftThumb.ActualHeight - rangeSlider._rightThumb.ActualHeight;
-                    }
-
-                    return value > width / 2 ? width / 2 : value;
-                }
-            }
-
-            return baseValue ?? 0D;
-        }
+        private const string MinRangeWidthIsGone
+            = "MinRangeWidth no longer does anything and will be removed. An empty range is drawn as nothing, the two thumbs meet, and either of them opens the range again. Remove it; there is nothing to put in its place.";
 
         private static bool IsValidMinRange(object? value)
         {
@@ -813,7 +806,14 @@ namespace MahApps.Metro.Controls
             return baseValue ?? 0D;
         }
 
-        protected double MovableRange => this.Maximum - this.Minimum - this.MinRange;
+        /// <summary>
+        /// The values the track is shared out over, which is all of them. <see cref="MinRange"/> used to
+        /// be taken off here, and that gave the two thumbs a scale of their own: the lower one reached
+        /// the end of the track at Maximum minus MinRange, so a range of exactly MinRange was drawn as
+        /// a sliver wherever it stood. MinRange says how close the two values may get and nothing about
+        /// where either of them is drawn.
+        /// </summary>
+        protected double MovableRange => this.Maximum - this.Minimum;
 
         #endregion
 
@@ -830,6 +830,7 @@ namespace MahApps.Metro.Controls
         private StackPanel _visualElementsContainer = null!;
         private FrameworkElement _container = null!;
         private double _movableWidth;
+
         private readonly DispatcherTimer _timer;
         private uint _tickCount;
         private double _currentpoint;
@@ -881,6 +882,10 @@ namespace MahApps.Metro.Controls
         static RangeSlider()
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(RangeSlider), new FrameworkPropertyMetadata(typeof(RangeSlider)));
+
+            // the thumbs are what tab stops at, since they are what a key can move; stopping at the
+            // control itself first would only be a halt where no key does anything
+            IsTabStopProperty.OverrideMetadata(typeof(RangeSlider), new FrameworkPropertyMetadata(false));
             MinimumProperty.OverrideMetadata(typeof(RangeSlider), new FrameworkPropertyMetadata(0d, FrameworkPropertyMetadataOptions.AffectsMeasure, MinPropertyChangedCallback, CoerceMinimum));
             MaximumProperty.OverrideMetadata(typeof(RangeSlider), new FrameworkPropertyMetadata(100d, FrameworkPropertyMetadataOptions.AffectsMeasure, MaxPropertyChangedCallback, CoerceMaximum));
         }
@@ -892,6 +897,7 @@ namespace MahApps.Metro.Controls
         protected override void OnMinimumChanged(double oldMinimum, double newMinimum)
         {
             this.CoerceValue(SelectionStartProperty);
+            this.CoerceTheRangeAgainstTheNewEnds();
             this.ReCalculateSize();
         }
 
@@ -903,7 +909,41 @@ namespace MahApps.Metro.Controls
         {
             this.CoerceValue(SelectionStartProperty);
             this.CoerceValue(SelectionEndProperty);
+            this.CoerceTheRangeAgainstTheNewEnds();
             this.ReCalculateSize();
+        }
+
+        /// <summary>
+        /// Asks the three properties that are measured against the ends of the range what they make of
+        /// them now. Until Minimum and Maximum are known, they are the 0 and 1 that RangeBase hands
+        /// out, and anything set before that was cut down to fit into it.
+        /// </summary>
+        private void CoerceTheRangeAgainstTheNewEnds()
+        {
+            this.CoerceValue(MinRangeProperty);
+            this.CoerceValue(LowerValueProperty);
+            this.CoerceValue(UpperValueProperty);
+        }
+
+        /// <summary>
+        /// What a thumb takes out of the track. It hangs over the ends by half its width so that its
+        /// middle is the point its value stands for, and a negative margin is what does that, so the
+        /// room it really occupies is the two put together.
+        /// </summary>
+        private static double RoomTakenBy(FrameworkElement thumb, Orientation orientation)
+        {
+            return orientation == Orientation.Horizontal
+                ? Math.Max(thumb.ActualWidth + thumb.Margin.Left + thumb.Margin.Right, 0)
+                : Math.Max(thumb.ActualHeight + thumb.Margin.Top + thumb.Margin.Bottom, 0);
+        }
+
+        /// <summary>
+        /// How far the middle of a thumb lies from the end of the track it belongs to. With the overhang
+        /// of the templates this is nothing, so the point under the mouse is the value it stands for.
+        /// </summary>
+        private static double HalfOfTheRoomTakenBy(FrameworkElement thumb, Orientation orientation)
+        {
+            return RoomTakenBy(thumb, orientation) / 2;
         }
 
         private static void MoveThumb(FrameworkElement x, FrameworkElement y, double change, Orientation orientation)
@@ -918,17 +958,29 @@ namespace MahApps.Metro.Controls
             }
         }
 
-        private static void MoveThumb(FrameworkElement x, FrameworkElement y, double change, Orientation orientation, out Direction direction)
+        /// <summary>
+        /// Which way a drag moves the value. Standing upright a value grows towards the top, so the
+        /// same movement of the mouse means the opposite of what it means lying down.
+        /// </summary>
+        private static Direction DirectionOf(double change, Orientation orientation)
         {
-            direction = Direction.Increase;
             if (orientation == Orientation.Horizontal)
             {
-                direction = change < 0 ? Direction.Decrease : Direction.Increase;
+                return change < 0 ? Direction.Decrease : Direction.Increase;
+            }
+
+            return change < 0 ? Direction.Increase : Direction.Decrease;
+        }
+
+        private static void MoveThumb(FrameworkElement x, FrameworkElement y, double change, Orientation orientation, out Direction direction)
+        {
+            direction = DirectionOf(change, orientation);
+            if (orientation == Orientation.Horizontal)
+            {
                 MoveThumbHorizontal(x, y, change);
             }
             else if (orientation == Orientation.Vertical)
             {
-                direction = change < 0 ? Direction.Increase : Direction.Decrease;
                 MoveThumbVertical(x, y, change);
             }
         }
@@ -1058,7 +1110,7 @@ namespace MahApps.Metro.Controls
             {
                 if (this.Orientation == Orientation.Horizontal)
                 {
-                    this._movableWidth = Math.Max(this.ActualWidth - this._rightThumb.ActualWidth - this._leftThumb.ActualWidth - this.MinRangeWidth, 1);
+                    this._movableWidth = Math.Max(this.ActualWidth - RoomTakenBy(this._rightThumb, Orientation.Horizontal) - RoomTakenBy(this._leftThumb, Orientation.Horizontal), 1);
                     if (this.MovableRange <= 0)
                     {
                         this._leftButton.Width = double.NaN;
@@ -1070,18 +1122,19 @@ namespace MahApps.Metro.Controls
                         this._rightButton.Width = Math.Max(this._movableWidth * (this.Maximum - this.UpperValue) / this.MovableRange, 0);
                     }
 
+                    var acrossHorizontal = RoomTakenBy(this._rightThumb, Orientation.Horizontal) + RoomTakenBy(this._leftThumb, Orientation.Horizontal);
                     if (IsValidDouble(this._rightButton.Width) && IsValidDouble(this._leftButton.Width))
                     {
-                        this._centerThumb.Width = Math.Max(this.ActualWidth - (this._leftButton.Width + this._rightButton.Width + this._rightThumb.ActualWidth + this._leftThumb.ActualWidth), 0);
+                        this._centerThumb.Width = Math.Max(this.ActualWidth - (this._leftButton.Width + this._rightButton.Width + acrossHorizontal), 0);
                     }
                     else
                     {
-                        this._centerThumb.Width = Math.Max(this.ActualWidth - (this._rightThumb.ActualWidth + this._leftThumb.ActualWidth), 0);
+                        this._centerThumb.Width = Math.Max(this.ActualWidth - acrossHorizontal, 0);
                     }
                 }
                 else if (this.Orientation == Orientation.Vertical)
                 {
-                    this._movableWidth = Math.Max(this.ActualHeight - this._rightThumb.ActualHeight - this._leftThumb.ActualHeight - this.MinRangeWidth, 1);
+                    this._movableWidth = Math.Max(this.ActualHeight - RoomTakenBy(this._rightThumb, Orientation.Vertical) - RoomTakenBy(this._leftThumb, Orientation.Vertical), 1);
                     if (this.MovableRange <= 0)
                     {
                         this._leftButton.Height = double.NaN;
@@ -1093,13 +1146,14 @@ namespace MahApps.Metro.Controls
                         this._rightButton.Height = Math.Max(this._movableWidth * (this.Maximum - this.UpperValue) / this.MovableRange, 0);
                     }
 
+                    var acrossVertical = RoomTakenBy(this._rightThumb, Orientation.Vertical) + RoomTakenBy(this._leftThumb, Orientation.Vertical);
                     if (IsValidDouble(this._rightButton.Height) && IsValidDouble(this._leftButton.Height))
                     {
-                        this._centerThumb.Height = Math.Max(this.ActualHeight - (this._leftButton.Height + this._rightButton.Height + this._rightThumb.ActualHeight + this._leftThumb.ActualHeight), 0);
+                        this._centerThumb.Height = Math.Max(this.ActualHeight - (this._leftButton.Height + this._rightButton.Height + acrossVertical), 0);
                     }
                     else
                     {
-                        this._centerThumb.Height = Math.Max(this.ActualHeight - (this._rightThumb.ActualHeight + this._leftThumb.ActualHeight), 0);
+                        this._centerThumb.Height = Math.Max(this.ActualHeight - acrossVertical, 0);
                     }
                 }
 
@@ -1320,6 +1374,14 @@ namespace MahApps.Metro.Controls
             this._leftThumb = this.GetTemplateChild("PART_LeftThumb") as Thumb ?? throw new MissingRequiredTemplatePartException(this, "PART_LeftThumb");
             this._rightThumb = this.GetTemplateChild("PART_RightThumb") as Thumb ?? throw new MissingRequiredTemplatePartException(this, "PART_RightThumb");
 
+            // a WPF thumb does not take the focus by itself, and without it there is nothing for a key
+            // to talk to, so the two that carry a value are made to take it whatever a template says.
+            // They are the tab stops as well, which leaves tab and shift tab walking in and out again.
+            this._leftThumb.Focusable = true;
+            this._leftThumb.IsTabStop = true;
+            this._rightThumb.Focusable = true;
+            this._rightThumb.IsTabStop = true;
+
             this.InitializeVisualElementsContainer();
             this.ReCalculateSize();
         }
@@ -1365,6 +1427,16 @@ namespace MahApps.Metro.Controls
         //Handler for preview mouse button down for the whole StackPanel container
         private void VisualElementsContainerPreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
+            // A click that lands on one of the two thumbs is somebody taking hold of it, not asking
+            // for a jump. This only asks where the click was, and a thumb hangs over the end of its
+            // part of the track by half its width, so half of it sits where the edge beside it begins:
+            // grabbing a thumb there moved the value by the few pixels between the click and its
+            // middle before the thumb had even been dragged.
+            if (this._leftThumb.IsMouseOver || this._rightThumb.IsMouseOver)
+            {
+                return;
+            }
+
             var position = Mouse.GetPosition(this._visualElementsContainer);
             if (this.Orientation == Orientation.Horizontal)
             {
@@ -1376,8 +1448,8 @@ namespace MahApps.Metro.Controls
                 {
                     this.RightButtonMouseDown();
                 }
-                else if (position.X > (this._leftButton.ActualWidth + this._leftThumb.ActualWidth) &&
-                         position.X < (this.ActualWidth - (this._rightButton.ActualWidth + this._rightThumb.ActualWidth)))
+                else if (position.X > (this._leftButton.ActualWidth + RoomTakenBy(this._leftThumb, Orientation.Horizontal)) &&
+                         position.X < (this.ActualWidth - (this._rightButton.ActualWidth + RoomTakenBy(this._rightThumb, Orientation.Horizontal))))
                 {
                     this.CentralThumbMouseDown();
                 }
@@ -1392,8 +1464,8 @@ namespace MahApps.Metro.Controls
                 {
                     this.RightButtonMouseDown();
                 }
-                else if (position.Y > (this._rightButton.ActualHeight + this._rightButton.ActualHeight) &&
-                         position.Y < (this.ActualHeight - (this._leftButton.ActualHeight + this._leftThumb.ActualHeight)))
+                else if (position.Y > (this._rightButton.ActualHeight + RoomTakenBy(this._rightThumb, Orientation.Vertical)) &&
+                         position.Y < (this.ActualHeight - (this._leftButton.ActualHeight + RoomTakenBy(this._leftThumb, Orientation.Vertical))))
                 {
                     this.CentralThumbMouseDown();
                 }
@@ -1429,8 +1501,8 @@ namespace MahApps.Metro.Controls
             {
                 var p = Mouse.GetPosition(this._visualElementsContainer);
                 var change = this.Orientation == Orientation.Horizontal
-                    ? this._leftButton.ActualWidth - p.X + (this._leftThumb.ActualWidth / 2)
-                    : -(this._leftButton.ActualHeight - (this.ActualHeight - (p.Y + (this._leftThumb.ActualHeight / 2))));
+                    ? this._leftButton.ActualWidth - p.X + HalfOfTheRoomTakenBy(this._leftThumb, Orientation.Horizontal)
+                    : -(this._leftButton.ActualHeight - (this.ActualHeight - (p.Y + HalfOfTheRoomTakenBy(this._leftThumb, Orientation.Vertical))));
                 if (!this.IsSnapToTickEnabled)
                 {
                     if (this.IsMoveToPointEnabled && !this.MoveWholeRange)
@@ -1477,8 +1549,8 @@ namespace MahApps.Metro.Controls
             {
                 var p = Mouse.GetPosition(this._visualElementsContainer);
                 var change = this.Orientation == Orientation.Horizontal
-                    ? this._rightButton.ActualWidth - (this.ActualWidth - (p.X + (this._rightThumb.ActualWidth / 2)))
-                    : -(this._rightButton.ActualHeight - (p.Y - (this._rightThumb.ActualHeight / 2)));
+                    ? this._rightButton.ActualWidth - (this.ActualWidth - (p.X + HalfOfTheRoomTakenBy(this._rightThumb, Orientation.Horizontal)))
+                    : -(this._rightButton.ActualHeight - (p.Y - HalfOfTheRoomTakenBy(this._rightThumb, Orientation.Vertical)));
                 if (!this.IsSnapToTickEnabled)
                 {
                     if (this.IsMoveToPointEnabled && !this.MoveWholeRange)
@@ -1528,8 +1600,8 @@ namespace MahApps.Metro.Controls
                     this._centerThumbBlocked = true;
                     var p = Mouse.GetPosition(this._visualElementsContainer);
                     var change = this.Orientation == Orientation.Horizontal
-                        ? (p.X + (this._leftThumb.ActualWidth / 2) - (this._leftButton.ActualWidth + this._leftThumb.ActualWidth))
-                        : -(this.ActualHeight - ((p.Y + (this._leftThumb.ActualHeight / 2)) + this._leftButton.ActualHeight));
+                        ? (p.X + HalfOfTheRoomTakenBy(this._leftThumb, Orientation.Horizontal) - (this._leftButton.ActualWidth + RoomTakenBy(this._leftThumb, Orientation.Horizontal)))
+                        : -(this.ActualHeight - ((p.Y + HalfOfTheRoomTakenBy(this._leftThumb, Orientation.Vertical)) + this._leftButton.ActualHeight));
                     if (!this.IsSnapToTickEnabled)
                     {
                         if (this.IsMoveToPointEnabled && !this.MoveWholeRange)
@@ -1573,8 +1645,8 @@ namespace MahApps.Metro.Controls
                     this._centerThumbBlocked = true;
                     var p = Mouse.GetPosition(this._visualElementsContainer);
                     var change = this.Orientation == Orientation.Horizontal
-                        ? this.ActualWidth - (p.X + (this._rightThumb.ActualWidth / 2) + this._rightButton.ActualWidth)
-                        : -(p.Y + (this._rightThumb.ActualHeight / 2) - (this._rightButton.ActualHeight + this._rightThumb.ActualHeight));
+                        ? this.ActualWidth - (p.X + HalfOfTheRoomTakenBy(this._rightThumb, Orientation.Horizontal) + this._rightButton.ActualWidth)
+                        : -(p.Y + HalfOfTheRoomTakenBy(this._rightThumb, Orientation.Vertical) - (this._rightButton.ActualHeight + RoomTakenBy(this._rightThumb, Orientation.Vertical)));
                     if (!this.IsSnapToTickEnabled)
                     {
                         if (this.IsMoveToPointEnabled && !this.MoveWholeRange)
@@ -1618,10 +1690,130 @@ namespace MahApps.Metro.Controls
 
         #endregion
 
+        #region Keyboard
+
+        /// <summary>
+        /// A range slider has two values, so a key has to be told which one it means. The thumb that
+        /// was last touched is the one that holds the keyboard, and that is the value a key moves.
+        /// </summary>
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+
+            if (e.Handled)
+            {
+                return;
+            }
+
+            // which thumb holds the focus, not which one holds the keyboard: a key only arrives here
+            // while this window has the keyboard anyway, and the focus a thumb was given survives the
+            // window losing it, so asking for the focus answers in either case
+            var upper = this._rightThumb is not null && this._rightThumb.IsFocused;
+            if (!upper && !(this._leftThumb is not null && this._leftThumb.IsFocused))
+            {
+                return;
+            }
+
+            var value = upper ? this.UpperValue : this.LowerValue;
+            double moved;
+
+            switch (e.Key)
+            {
+                case Key.Left when this.Orientation == Orientation.Horizontal:
+                case Key.Down when this.Orientation == Orientation.Vertical:
+                    moved = value - this.SmallChange;
+                    break;
+                case Key.Right when this.Orientation == Orientation.Horizontal:
+                case Key.Up when this.Orientation == Orientation.Vertical:
+                    moved = value + this.SmallChange;
+                    break;
+                case Key.PageDown:
+                    moved = value - this.LargeChange;
+                    break;
+                case Key.PageUp:
+                    moved = value + this.LargeChange;
+                    break;
+                case Key.Home:
+                    moved = this.Minimum;
+                    break;
+                case Key.End:
+                    moved = this.Maximum;
+                    break;
+                default:
+                    return;
+            }
+
+            // how far it really gets is up to the coercion, which knows about MinRange and the other
+            // value. It is set rather than handed over as a current value, because a later coercion
+            // would otherwise read the property again from whatever the control was given, and a key
+            // press would fall back to that.
+            if (upper)
+            {
+                this.UpperValue = moved;
+            }
+            else
+            {
+                this.LowerValue = moved;
+            }
+
+            e.Handled = true;
+        }
+
+        /// <summary>
+        /// Somebody focusing the control itself leaves nothing for a key to move, so the lower thumb
+        /// takes it from there. A focus arriving from one of the thumbs is tab walking out of the
+        /// control and is left alone, otherwise it could never leave.
+        /// </summary>
+        protected override void OnGotKeyboardFocus(KeyboardFocusChangedEventArgs e)
+        {
+            base.OnGotKeyboardFocus(e);
+
+            if (ReferenceEquals(e.NewFocus, this)
+                && !ReferenceEquals(e.OldFocus, this._leftThumb)
+                && !ReferenceEquals(e.OldFocus, this._rightThumb)
+                && this._leftThumb is not null)
+            {
+                this._leftThumb.Focus();
+            }
+        }
+
+        /// <summary>
+        /// A click anywhere on the control hands the keyboard to the thumb nearest to it, so that the
+        /// arrow keys have something to move afterwards. Without this they would be left to the focus
+        /// navigation, which walks off to the next control instead.
+        /// </summary>
+        protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
+        {
+            base.OnPreviewMouseLeftButtonDown(e);
+
+            if (this._leftThumb is null || this._rightThumb is null || this.IsKeyboardFocusWithin)
+            {
+                return;
+            }
+
+            var at = e.GetPosition(this);
+            var lower = this.MiddleOf(this._leftThumb);
+            var upper = this.MiddleOf(this._rightThumb);
+            var along = this.Orientation == Orientation.Horizontal ? at.X : at.Y;
+
+            (Math.Abs(along - lower) <= Math.Abs(along - upper) ? this._leftThumb : this._rightThumb).Focus();
+        }
+
+        /// <summary>Where the middle of a thumb sits, measured along the track.</summary>
+        private double MiddleOf(FrameworkElement thumb)
+        {
+            var origin = thumb.TranslatePoint(new Point(thumb.ActualWidth / 2, thumb.ActualHeight / 2), this);
+
+            return this.Orientation == Orientation.Horizontal ? origin.X : origin.Y;
+        }
+
+        #endregion
+
         #region Thumb Drag event handlers
 
         private void LeftThumbDragStart(object sender, DragStartedEventArgs e)
         {
+            this._leftThumb?.Focus();
             this._isMoved = true;
             if (this.AutoToolTipPlacement != AutoToolTipPlacement.None)
             {
@@ -1641,6 +1833,7 @@ namespace MahApps.Metro.Controls
         private void LeftThumbDragDelta(object sender, DragDeltaEventArgs e)
         {
             var change = this.Orientation == Orientation.Horizontal ? e.HorizontalChange : e.VerticalChange;
+
             if (!this.IsSnapToTickEnabled)
             {
                 MoveThumb(this._leftButton, this._centerThumb, change, this.Orientation, out this._direction);
@@ -1653,7 +1846,7 @@ namespace MahApps.Metro.Controls
                 var currentPoint = Mouse.GetPosition(this._container);
                 if (this.Orientation == Orientation.Horizontal)
                 {
-                    if (currentPoint.X >= 0 && currentPoint.X < this._container.ActualWidth - (this._rightButton.ActualWidth + this._rightThumb.ActualWidth + this._centerThumb.MinWidth))
+                    if (currentPoint.X >= 0 && currentPoint.X < this._container.ActualWidth - (this._rightButton.ActualWidth + RoomTakenBy(this._rightThumb, Orientation.Horizontal) + this._centerThumb.MinWidth))
                     {
                         localDirection = currentPoint.X > this._basePoint.X ? Direction.Increase : Direction.Decrease;
                         this.JumpToNextTick(localDirection, ButtonType.BottomLeft, change, this.LowerValue, false);
@@ -1661,7 +1854,7 @@ namespace MahApps.Metro.Controls
                 }
                 else
                 {
-                    if (currentPoint.Y <= this._container.ActualHeight && currentPoint.Y > this._rightButton.ActualHeight + this._rightThumb.ActualHeight + this._centerThumb.MinHeight)
+                    if (currentPoint.Y <= this._container.ActualHeight && currentPoint.Y > this._rightButton.ActualHeight + RoomTakenBy(this._rightThumb, Orientation.Vertical) + this._centerThumb.MinHeight)
                     {
                         localDirection = currentPoint.Y < this._basePoint.Y ? Direction.Increase : Direction.Decrease;
                         this.JumpToNextTick(localDirection, ButtonType.BottomLeft, -change, this.LowerValue, false);
@@ -1695,6 +1888,7 @@ namespace MahApps.Metro.Controls
 
         private void RightThumbDragStart(object sender, DragStartedEventArgs e)
         {
+            this._rightThumb?.Focus();
             this._isMoved = true;
             if (this.AutoToolTipPlacement != AutoToolTipPlacement.None)
             {
@@ -1714,6 +1908,7 @@ namespace MahApps.Metro.Controls
         private void RightThumbDragDelta(object sender, DragDeltaEventArgs e)
         {
             var change = this.Orientation == Orientation.Horizontal ? e.HorizontalChange : e.VerticalChange;
+
             if (!this.IsSnapToTickEnabled)
             {
                 MoveThumb(this._centerThumb, this._rightButton, change, this.Orientation, out this._direction);
@@ -1726,7 +1921,7 @@ namespace MahApps.Metro.Controls
                 var currentPoint = Mouse.GetPosition(this._container);
                 if (this.Orientation == Orientation.Horizontal)
                 {
-                    if (currentPoint.X < this._container.ActualWidth && currentPoint.X > this._leftButton.ActualWidth + this._leftThumb.ActualWidth + this._centerThumb.MinWidth)
+                    if (currentPoint.X < this._container.ActualWidth && currentPoint.X > this._leftButton.ActualWidth + RoomTakenBy(this._leftThumb, Orientation.Horizontal) + this._centerThumb.MinWidth)
                     {
                         localDirection = currentPoint.X > this._basePoint.X ? Direction.Increase : Direction.Decrease;
                         this.JumpToNextTick(localDirection, ButtonType.TopRight, change, this.UpperValue, false);
@@ -1734,7 +1929,7 @@ namespace MahApps.Metro.Controls
                 }
                 else
                 {
-                    if (currentPoint.Y >= 0 && currentPoint.Y < this._container.ActualHeight - (this._leftButton.ActualHeight + this._leftThumb.ActualHeight + this._centerThumb.MinHeight))
+                    if (currentPoint.Y >= 0 && currentPoint.Y < this._container.ActualHeight - (this._leftButton.ActualHeight + RoomTakenBy(this._leftThumb, Orientation.Vertical) + this._centerThumb.MinHeight))
                     {
                         localDirection = currentPoint.Y < this._basePoint.Y ? Direction.Increase : Direction.Decrease;
                         this.JumpToNextTick(localDirection, ButtonType.TopRight, -change, this.UpperValue, false);
@@ -1879,7 +2074,7 @@ namespace MahApps.Metro.Controls
             {
                 if (type == ButtonType.BottomLeft || (type == ButtonType.Both && this._isInsideRange))
                 {
-                    d = this.Orientation == Orientation.Horizontal ? this._leftButton.ActualWidth + this._leftThumb.ActualWidth : this.ActualHeight - (this._leftButton.ActualHeight + this._leftThumb.ActualHeight);
+                    d = this.Orientation == Orientation.Horizontal ? this._leftButton.ActualWidth + RoomTakenBy(this._leftThumb, Orientation.Horizontal) : this.ActualHeight - (this._leftButton.ActualHeight + RoomTakenBy(this._leftThumb, Orientation.Vertical));
                 }
                 else if (type == ButtonType.TopRight || (type == ButtonType.Both && !this._isInsideRange))
                 {
@@ -1894,7 +2089,7 @@ namespace MahApps.Metro.Controls
                 }
                 else if (type == ButtonType.TopRight || (type == ButtonType.Both && this._isInsideRange))
                 {
-                    d = this.Orientation == Orientation.Horizontal ? this.ActualWidth - this._rightButton.ActualWidth - this._rightThumb.ActualWidth : this._rightButton.ActualHeight + this._rightThumb.ActualHeight;
+                    d = this.Orientation == Orientation.Horizontal ? this.ActualWidth - this._rightButton.ActualWidth - RoomTakenBy(this._rightThumb, Orientation.Horizontal) : this._rightButton.ActualHeight + RoomTakenBy(this._rightThumb, Orientation.Vertical);
                 }
             }
 
@@ -2161,21 +2356,32 @@ namespace MahApps.Metro.Controls
         //Move thumb to next calculated Tick and update corresponding value
         private void JumpToNextTick(Direction direction, ButtonType type, double distance, double checkingValue, bool jumpDirectlyToTick)
         {
-            //find the difference between current value and next value
-            var difference = this.CalculateNextTick(direction, checkingValue, distance, false);
-            var p = Mouse.GetPosition(this._visualElementsContainer);
-            var pos = this.Orientation == Orientation.Horizontal ? p.X : p.Y;
-            var widthHeight = this.Orientation == Orientation.Horizontal ? this.ActualWidth : this.ActualHeight;
-            var tickIntervalInPixels = direction == Direction.Increase
-                ? this.TickFrequency * this._density
-                : -this.TickFrequency * this._density;
-
             if (jumpDirectlyToTick)
             {
-                this.SnapToTickHandle(type, direction, difference);
+                // A click named a place on the track, and the tick nearest to that place is the one it
+                // meant. Taking the next tick beyond it, the way this used to, answered a click just
+                // short of a tick with the tick before it, a whole interval away from what was pointed
+                // at. Standing upright a value grows towards the top while the pixels the click is
+                // measured in grow downwards, so the two run against each other there.
+                var from = checkingValue - this.Minimum;
+                var asked = from + ((this.Orientation == Orientation.Horizontal ? distance : -distance) / this._density);
+                var nearest = Math.Round(asked / this.TickFrequency, MidpointRounding.AwayFromZero) * this.TickFrequency;
+
+                this.SnapToTickHandle(type,
+                                      nearest > from ? Direction.Increase : Direction.Decrease,
+                                      Math.Abs(nearest - from));
             }
             else
             {
+                //find the difference between current value and next value
+                var difference = this.CalculateNextTick(direction, checkingValue, distance, false);
+                var p = Mouse.GetPosition(this._visualElementsContainer);
+                var pos = this.Orientation == Orientation.Horizontal ? p.X : p.Y;
+                var widthHeight = this.Orientation == Orientation.Horizontal ? this.ActualWidth : this.ActualHeight;
+                var tickIntervalInPixels = direction == Direction.Increase
+                    ? this.TickFrequency * this._density
+                    : -this.TickFrequency * this._density;
+
                 if (direction == Direction.Increase)
                 {
                     if (!this.IsDoubleCloseToInt(checkingValue / this.TickFrequency))

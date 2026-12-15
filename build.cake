@@ -1,9 +1,7 @@
-///////////////////////////////////////////////////////////////////////////////
+﻿///////////////////////////////////////////////////////////////////////////////
 // TOOLS / ADDINS
 ///////////////////////////////////////////////////////////////////////////////
 
-#tool dotnet:?package=NuGetKeyVaultSignTool&version=3.2.3
-#tool dotnet:?package=AzureSignTool&version=4.0.1
 #tool dotnet:?package=GitReleaseManager.Tool&version=0.15.0
 #tool dotnet:?package=XamlStyler.Console&version=3.2404.2
 #tool nuget:?package=GitVersion.CommandLine&version=5.12.0
@@ -206,78 +204,34 @@ Task("Pack")
 
     var project = "./src/MahApps.Metro/MahApps.Metro.csproj";
     DotNetPack(project, settings);
-});
 
-Task("Sign")
-    .WithCriteria<BuildData>((context, data) => !data.IsPullRequest)
-    .ContinueOnError()
-    .Does(() =>
-{
-    var files = GetFiles("./src/MahApps.Metro/bin/**/*/MahApps.Metro*.dll");
-    SignFiles(files, "MahApps.Metro, a toolkit for creating Metro / Modern UI styled WPF applications.");
-
-    files = GetFiles("./src/MahApps.Metro.Samples/**/bin/**/*.exe");
-    SignFiles(files, "Demo application of MahApps.Metro, a toolkit for creating Metro / Modern UI styled WPF applications.");
-});
-
-Task("SignNuGet")
-    .WithCriteria<BuildData>((context, data) => !data.IsPullRequest)
-    .WithCriteria<BuildData>((context, data) => DirectoryExists(Directory(publishDir)))
-    .ContinueOnError()
-    .Does(() =>
-{
-    var vurl = EnvironmentVariable("azure-key-vault-url");
-    if(string.IsNullOrWhiteSpace(vurl)) {
-        Error("Could not resolve signing url.");
-        return;
-    }
-
-    var vcid = EnvironmentVariable("azure-key-vault-client-id");
-    if(string.IsNullOrWhiteSpace(vcid)) {
-        Error("Could not resolve signing client id.");
-        return;
-    }
-
-    var vctid = EnvironmentVariable("azure-key-vault-tenant-id");
-    if(string.IsNullOrWhiteSpace(vctid)) {
-        Error("Could not resolve signing client tenant id.");
-        return;
-    }
-
-    var vcs = EnvironmentVariable("azure-key-vault-client-secret");
-    if(string.IsNullOrWhiteSpace(vcs)) {
-        Error("Could not resolve signing client secret.");
-        return;
-    }
-
-    var vc = EnvironmentVariable("azure-key-vault-certificate");
-    if(string.IsNullOrWhiteSpace(vc)) {
-        Error("Could not resolve signing certificate.");
-        return;
-    }
-
-    var nugetFiles = GetFiles(publishDir + "/*.nupkg");
-    var signTool = Context.Tools.Resolve("NuGetKeyVaultSignTool.exe");
-
-    foreach(var file in nugetFiles)
+    // The templates go into a package of their own, and into a folder of their own: the step that
+    // hands the library package to the signing service takes whatever lies directly in Publish, and
+    // a second file there would travel in the same request. The properties are the ones above minus
+    // the two that belong to the library, since a package of templates carries no assembly at all
+    // and says what it is in its own project file.
+    var templateMSBuildSettings = new DotNetMSBuildSettings
     {
-        Information($"Sign file: {file}");
-
-        ExecuteProcess(signTool,
-                        new ProcessArgumentBuilder()
-                            .Append("sign")
-                            .Append(MakeAbsolute(file).FullPath)
-                            .Append("--force")
-                            .AppendSwitchQuoted("--file-digest", "sha256")
-                            .AppendSwitchQuoted("--timestamp-rfc3161", "http://timestamp.digicert.com")
-                            .AppendSwitchQuoted("--timestamp-digest", "sha256")
-                            .AppendSwitchQuoted("--azure-key-vault-url", vurl)
-                            .AppendSwitchQuotedSecret("--azure-key-vault-client-id", vcid)
-                            .AppendSwitchQuotedSecret("--azure-key-vault-tenant-id", vctid)
-                            .AppendSwitchQuotedSecret("--azure-key-vault-client-secret", vcs)
-                            .AppendSwitchQuotedSecret("--azure-key-vault-certificate", vc)
-                        );
+      MaxCpuCount = 0,
+      Version = data.GitVersion.NuGetVersion,
+      AssemblyVersion = data.GitVersion.AssemblySemVer,
+      FileVersion = data.GitVersion.AssemblySemFileVer,
+      InformationalVersion = data.GitVersion.InformationalVersion
     }
+    .WithProperty("RepositoryBranch", data.GitVersion.BranchName)
+    .WithProperty("RepositoryCommit", data.GitVersion.Sha)
+    ;
+
+    var templateSettings = new DotNetPackSettings
+    {
+      Configuration = data.Configuration,
+      OutputDirectory = MakeAbsolute(Directory(publishDir + "/templates")).FullPath,
+      MSBuildSettings = templateMSBuildSettings,
+      NoBuild = true,
+      NoRestore = true
+    };
+
+    DotNetPack("./src/MahApps.Metro.Templates/MahApps.Metro.Templates.csproj", templateSettings);
 });
 
 Task("Zip")
@@ -287,25 +241,47 @@ Task("Zip")
 
     Zip("./src/MahApps.Metro.Samples/MahApps.Metro.Demo/bin/" + data.Configuration, publishDir + "/MahApps.Metro.Demo-v" + data.GitVersion.NuGetVersion + ".zip");
     Zip("./src/MahApps.Metro.Samples/MahApps.Metro.Caliburn.Demo/bin/" + data.Configuration, publishDir + "/MahApps.Metro.Caliburn.Demo-v" + data.GitVersion.NuGetVersion + ".zip");
+    Zip("./src/MahApps.Metro.Samples/MahApps.Metro.Gallery/bin/" + data.Configuration, publishDir + "/MahApps.Metro.Gallery-v" + data.GitVersion.NuGetVersion + ".zip");
 });
 
 Task("Tests")
-    .ContinueOnError()
+    // Without this, a run of this target alone tests whatever happens to be in bin: run-tests.ps1
+    // passes --no-build --no-restore, since building four frameworks four times over is what the
+    // Build target is already for.
+    .IsDependentOn("Build")
     .Does<BuildData>(data =>
 {
     CleanDirectory(testResultsDir);
 
-    var settings = new DotNetTestSettings
-        {
-            Configuration = data.Configuration,
-            NoBuild = true,
-            NoRestore = true,
-            Loggers = new[] { "trx" },
-            ResultsDirectory = testResultsDir,
-            Verbosity = data.DotNetVerbosity
-        };
+    // One test host per framework, each on a desktop of its own, which is what run-tests.ps1 is
+    // for. These are UI tests and what they need is per desktop rather than per process: the
+    // foreground window, the keyboard focus, the mouse capture that keeps a popup up. Two hosts
+    // sharing a desktop take those from one another and a test fails with nobody having touched
+    // it. A process is handed its desktop when it is created and .NET has no way to pass one on,
+    // so the starting happens over there, along with the arguments for the run.
+    var exitCode = StartProcess("powershell",
+                                new ProcessSettings
+                                    {
+                                        Arguments = new ProcessArgumentBuilder()
+                                            .Append("-NoProfile")
+                                            .Append("-ExecutionPolicy")
+                                            .Append("Bypass")
+                                            .Append("-File")
+                                            .AppendQuoted("./run-tests.ps1")
+                                            .Append("-Project")
+                                            .AppendQuoted("./src/Mahapps.Metro.Tests/Mahapps.Metro.Tests.csproj")
+                                            .Append("-Configuration")
+                                            .Append(data.Configuration)
+                                            .Append("-ResultsDirectory")
+                                            .AppendQuoted(testResultsDir.ToString())
+                                            .Append("-Verbosity")
+                                            .Append(data.DotNetVerbosity.ToString())
+                                    });
 
-    DotNetTest("./src/Mahapps.Metro.Tests/Mahapps.Metro.Tests.csproj", settings);
+    if (exitCode != 0)
+    {
+        throw new Exception($"The tests failed with exit code {exitCode}.");
+    }
 });
 
 Task("StyleXaml")
@@ -313,7 +289,7 @@ Task("StyleXaml")
     .Does(() =>
 {
     Func<IFileSystemInfo, bool> exclude_Dir =
-        fileSystemInfo => !fileSystemInfo.Path.Segments.Contains("obj") && !fileSystemInfo.Path.ToString().Contains("Styles/Themes");
+        fileSystemInfo => !fileSystemInfo.Path.Segments.Contains("obj") && !fileSystemInfo.Path.ToString().Contains("Styles/Themes") && !fileSystemInfo.Path.ToString().Contains("Styles/ThemeBase");
 
     var files = GetFiles(srcDir + "/**/*.xaml", new GlobberSettings { Predicate = exclude_Dir });
     Information("\nChecking " + files.Count() + " file(s) for XAML Structure");
@@ -342,59 +318,6 @@ Task("CreateRelease")
 ///////////////////////////////////////////////////////////////////////////////
 // HELPER
 ///////////////////////////////////////////////////////////////////////////////
-
-void SignFiles(IEnumerable<FilePath> files, string description)
-{
-    var vurl = EnvironmentVariable("azure-key-vault-url");
-    if(string.IsNullOrWhiteSpace(vurl)) {
-        Error("Could not resolve signing url.");
-        return;
-    }
-
-    var vcid = EnvironmentVariable("azure-key-vault-client-id");
-    if(string.IsNullOrWhiteSpace(vcid)) {
-        Error("Could not resolve signing client id.");
-        return;
-    }
-
-    var vctid = EnvironmentVariable("azure-key-vault-tenant-id");
-    if(string.IsNullOrWhiteSpace(vctid)) {
-        Error("Could not resolve signing client tenant id.");
-        return;
-    }
-
-    var vcs = EnvironmentVariable("azure-key-vault-client-secret");
-    if(string.IsNullOrWhiteSpace(vcs)) {
-        Error("Could not resolve signing client secret.");
-        return;
-    }
-
-    var vc = EnvironmentVariable("azure-key-vault-certificate");
-    if(string.IsNullOrWhiteSpace(vc)) {
-        Error("Could not resolve signing certificate.");
-        return;
-    }
-
-    var filesToSign = string.Join(" ", files.Select(f => MakeAbsolute(f).FullPath));
-    var azureSignTool = Context.Tools.Resolve("azuresigntool.exe");
-
-    ExecuteProcess(azureSignTool,
-                    new ProcessArgumentBuilder()
-                        .Append("sign")
-                        .Append(filesToSign)
-                        .AppendSwitchQuoted("--file-digest", "sha256")
-                        .AppendSwitchQuoted("--description", description)
-                        .AppendSwitchQuoted("--description-url", "https://github.com/MahApps/MahApps.Metro")
-                        .Append("--no-page-hashing")
-                        .AppendSwitchQuoted("--timestamp-rfc3161", "http://timestamp.digicert.com")
-                        .AppendSwitchQuoted("--timestamp-digest", "sha256")
-                        .AppendSwitchQuoted("--azure-key-vault-url", vurl)
-                        .AppendSwitchQuotedSecret("--azure-key-vault-client-id", vcid)
-                        .AppendSwitchQuotedSecret("--azure-key-vault-tenant-id", vctid)
-                        .AppendSwitchQuotedSecret("--azure-key-vault-client-secret", vcs)
-                        .AppendSwitchQuotedSecret("--azure-key-vault-certificate", vc)
-                    );
-}
 
 void ExecuteProcess(FilePath fileName, ProcessArgumentBuilder arguments, string workingDirectory = null)
 {
@@ -455,11 +378,11 @@ Task("Default")
     .IsDependentOn("Tests")
     ;
 
+// The signing happens after this, in the workflow itself, because SignPath only verifies where a
+// build came from when the request is made by the build system rather than by a script it ran.
 Task("ci")
     .IsDependentOn("Default")
-    .IsDependentOn("Sign")
     .IsDependentOn("Pack")
-    .IsDependentOn("SignNuGet")
     .IsDependentOn("Zip")
     ;
 

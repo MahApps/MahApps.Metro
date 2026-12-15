@@ -1,0 +1,105 @@
+﻿// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for more information.
+
+using System;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Interop;
+using MahApps.Metro.Controls;
+using MahApps.Metro.Tests.TestHelpers;
+using NUnit.Framework;
+
+namespace MahApps.Metro.Tests.Tests
+{
+    /// <summary>
+    /// GH-4153: a button in the drop-down that puts the picker on the here and now, date and time in
+    /// one go, so somebody does not have to walk the calendar and three lists to say what the clock
+    /// on the wall already says.
+    /// </summary>
+    [TestFixture]
+    public class PickerNowButtonTests : WindowTestFixture<TestWindow>
+    {
+        private static readonly DateTime LongAgo = new DateTime(2003, 6, 2, 8, 15, 30);
+
+        [Test]
+        [Description("The button is there to be seen without anybody asking for it.")]
+        public void ThePickerShowsTheButtonWithoutBeingAsked()
+        {
+            var picker = this.window.Show(new DateTimePicker());
+
+            Assert.That(picker.IsNowButtonVisible, Is.True, "the picker should say it shows one");
+            Assert.That(picker.NowButton().Visibility, Is.EqualTo(Visibility.Visible), "and the button should be visible");
+        }
+
+        [Test]
+        [Description("Pressing it puts the picker on the here and now, the time of day along with the date.")]
+        public void PressingTheButtonSetsBothTheDateAndTheTime()
+        {
+            var picker = this.window.Show(new DateTimePicker { SelectedDateTime = LongAgo });
+
+            var before = DateTime.Now;
+            picker.NowButton().RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            var after = DateTime.Now;
+
+            Assert.That(picker.SelectedDateTime, Is.Not.Null);
+            Assert.That(picker.SelectedDateTime, Is.InRange(before, after), "the picker should stand at the moment the button was pressed");
+        }
+
+        [Test]
+        [Description("A picker told to do without it does without it, so a form that has no use for one is not given one.")]
+        public void APickerToldToDoWithoutTheButtonHidesIt()
+        {
+            var picker = this.window.Show(new DateTimePicker { IsNowButtonVisible = false });
+
+            Assert.That(picker.NowButton().Visibility, Is.Not.EqualTo(Visibility.Visible));
+        }
+
+        [Test]
+        [Description("The caption is the picker's to hand out, since Now is a word that wants translating.")]
+        public void TheCaptionIsThePickersToHandOut()
+        {
+            var picker = this.window.Show(new DateTimePicker { NowButtonContent = "Jetzt" });
+
+            Assert.That(picker.NowButton().Content, Is.EqualTo("Jetzt"));
+        }
+
+        [Test]
+        [Description("The plain time picker carries one as well, and pressing it lands on the time of day.")]
+        public void TheTimePickerCarriesOneToo()
+        {
+            var picker = this.window.Show(new TimePicker { SelectedDateTime = LongAgo });
+
+            var before = DateTime.Now;
+            picker.NowButton().RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            var after = DateTime.Now;
+
+            Assert.That(picker.SelectedDateTime, Is.InRange(before, after));
+        }
+
+        [Test]
+        [Description("Escape closes the drop-down and puts back what was there before, whether the keyboard is on one of the lists or on this button.")]
+        public void EscapeOnTheButtonClosesTheDropDownAndPutsBackWhatWasThere()
+        {
+            var picker = this.window.Show(new DateTimePicker { SelectedDateTime = LongAgo });
+
+            picker.SetCurrentValue(TimePickerBase.IsDropDownOpenProperty, true);
+            this.window.Settle();
+
+            var button = picker.NowButton();
+            button.Focus();
+            this.window.Settle();
+
+            button.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, new HwndSource(0, 0, 0, 0, 0, string.Empty, IntPtr.Zero), 0, Key.Escape)
+                              {
+                                  RoutedEvent = Keyboard.PreviewKeyDownEvent
+                              });
+            this.window.Settle();
+
+            Assert.That(picker.IsDropDownOpen, Is.False, "the drop-down should be shut");
+            Assert.That(picker.SelectedDateTime, Is.EqualTo(LongAgo), "and the value should be the one it had before");
+        }
+    }
+}

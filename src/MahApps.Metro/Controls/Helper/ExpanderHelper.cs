@@ -1,4 +1,4 @@
-// Licensed to the .NET Foundation under one or more agreements.
+﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using MahApps.Metro.ValueBoxes;
 
@@ -47,6 +48,186 @@ namespace MahApps.Metro.Controls
         public static void SetShowToggleButton(DependencyObject element, bool value)
         {
             element.SetValue(ShowToggleButtonProperty, BooleanBoxes.Box(value));
+        }
+
+        public static readonly DependencyProperty ToggleButtonForegroundProperty
+            = DependencyProperty.RegisterAttached("ToggleButtonForeground",
+                                                  typeof(Brush),
+                                                  typeof(ExpanderHelper),
+                                                  new PropertyMetadata(null));
+
+        /// <summary>Helper for getting <see cref="ToggleButtonForegroundProperty"/> from <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to read <see cref="ToggleButtonForegroundProperty"/> from.</param>
+        /// <remarks>Gets the brush the circle and the arrow of the toggle button are drawn with at rest. Left unset, they take the foreground of the header, which is the colour that reads on whatever the header is painted with.</remarks>
+        /// <returns>ToggleButtonForeground property value.</returns>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static Brush? GetToggleButtonForeground(DependencyObject element)
+        {
+            return (Brush?)element.GetValue(ToggleButtonForegroundProperty);
+        }
+
+        /// <summary>Helper for setting <see cref="ToggleButtonForegroundProperty"/> on <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to set <see cref="ToggleButtonForegroundProperty"/> on.</param>
+        /// <param name="value">ToggleButtonForeground property value.</param>
+        /// <remarks>Sets the brush the circle and the arrow of the toggle button are drawn with at rest. Left unset, they take the foreground of the header, which is the colour that reads on whatever the header is painted with.</remarks>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static void SetToggleButtonForeground(DependencyObject element, Brush? value)
+        {
+            element.SetValue(ToggleButtonForegroundProperty, value);
+        }
+
+        public static readonly DependencyProperty ToggleButtonForegroundMouseOverProperty
+            = DependencyProperty.RegisterAttached("ToggleButtonForegroundMouseOver",
+                                                  typeof(Brush),
+                                                  typeof(ExpanderHelper),
+                                                  new PropertyMetadata(null));
+
+        /// <summary>Helper for getting <see cref="ToggleButtonForegroundMouseOverProperty"/> from <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to read <see cref="ToggleButtonForegroundMouseOverProperty"/> from.</param>
+        /// <remarks>Gets the brush the circle and the arrow of the toggle button are drawn with while the mouse is over the header. Left unset, they keep the colour they have at rest.</remarks>
+        /// <returns>ToggleButtonForegroundMouseOver property value.</returns>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static Brush? GetToggleButtonForegroundMouseOver(DependencyObject element)
+        {
+            return (Brush?)element.GetValue(ToggleButtonForegroundMouseOverProperty);
+        }
+
+        /// <summary>Helper for setting <see cref="ToggleButtonForegroundMouseOverProperty"/> on <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to set <see cref="ToggleButtonForegroundMouseOverProperty"/> on.</param>
+        /// <param name="value">ToggleButtonForegroundMouseOver property value.</param>
+        /// <remarks>Sets the brush the circle and the arrow of the toggle button are drawn with while the mouse is over the header. Left unset, they keep the colour they have at rest.</remarks>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static void SetToggleButtonForegroundMouseOver(DependencyObject element, Brush? value)
+        {
+            element.SetValue(ToggleButtonForegroundMouseOverProperty, value);
+        }
+
+        public static readonly DependencyProperty ToggleButtonForegroundPressedProperty
+            = DependencyProperty.RegisterAttached("ToggleButtonForegroundPressed",
+                                                  typeof(Brush),
+                                                  typeof(ExpanderHelper),
+                                                  new PropertyMetadata(null));
+
+        /// <summary>Helper for getting <see cref="ToggleButtonForegroundPressedProperty"/> from <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to read <see cref="ToggleButtonForegroundPressedProperty"/> from.</param>
+        /// <remarks>Gets the brush the circle and the arrow of the toggle button are drawn with while the expander is open. Left unset, they keep the colour they have at rest.</remarks>
+        /// <returns>ToggleButtonForegroundPressed property value.</returns>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static Brush? GetToggleButtonForegroundPressed(DependencyObject element)
+        {
+            return (Brush?)element.GetValue(ToggleButtonForegroundPressedProperty);
+        }
+
+        /// <summary>Helper for setting <see cref="ToggleButtonForegroundPressedProperty"/> on <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to set <see cref="ToggleButtonForegroundPressedProperty"/> on.</param>
+        /// <param name="value">ToggleButtonForegroundPressed property value.</param>
+        /// <remarks>Sets the brush the circle and the arrow of the toggle button are drawn with while the expander is open. Left unset, they keep the colour they have at rest.</remarks>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static void SetToggleButtonForegroundPressed(DependencyObject element, Brush? value)
+        {
+            element.SetValue(ToggleButtonForegroundPressedProperty, value);
+        }
+
+        public static readonly DependencyProperty ToggleButtonBackgroundProperty
+            = DependencyProperty.RegisterAttached("ToggleButtonBackground",
+                                                  typeof(Brush),
+                                                  typeof(ExpanderHelper),
+                                                  new PropertyMetadata(null));
+
+        /// <summary>Helper for getting <see cref="ToggleButtonBackgroundProperty"/> from <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to read <see cref="ToggleButtonBackgroundProperty"/> from.</param>
+        /// <remarks>Gets the brush behind the toggle button of the header at rest. Left unset, nothing is drawn behind it and what shows is the header.</remarks>
+        /// <returns>ToggleButtonBackground property value.</returns>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static Brush? GetToggleButtonBackground(DependencyObject element)
+        {
+            return (Brush?)element.GetValue(ToggleButtonBackgroundProperty);
+        }
+
+        /// <summary>Helper for setting <see cref="ToggleButtonBackgroundProperty"/> on <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to set <see cref="ToggleButtonBackgroundProperty"/> on.</param>
+        /// <param name="value">ToggleButtonBackground property value.</param>
+        /// <remarks>Sets the brush behind the toggle button of the header at rest. Left unset, nothing is drawn behind it and what shows is the header.</remarks>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static void SetToggleButtonBackground(DependencyObject element, Brush? value)
+        {
+            element.SetValue(ToggleButtonBackgroundProperty, value);
+        }
+
+        public static readonly DependencyProperty ToggleButtonBackgroundMouseOverProperty
+            = DependencyProperty.RegisterAttached("ToggleButtonBackgroundMouseOver",
+                                                  typeof(Brush),
+                                                  typeof(ExpanderHelper),
+                                                  new PropertyMetadata(null));
+
+        /// <summary>Helper for getting <see cref="ToggleButtonBackgroundMouseOverProperty"/> from <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to read <see cref="ToggleButtonBackgroundMouseOverProperty"/> from.</param>
+        /// <remarks>Gets the brush behind the toggle button of the header while the mouse is over it. Left unset, it keeps what it has at rest.</remarks>
+        /// <returns>ToggleButtonBackgroundMouseOver property value.</returns>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static Brush? GetToggleButtonBackgroundMouseOver(DependencyObject element)
+        {
+            return (Brush?)element.GetValue(ToggleButtonBackgroundMouseOverProperty);
+        }
+
+        /// <summary>Helper for setting <see cref="ToggleButtonBackgroundMouseOverProperty"/> on <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to set <see cref="ToggleButtonBackgroundMouseOverProperty"/> on.</param>
+        /// <param name="value">ToggleButtonBackgroundMouseOver property value.</param>
+        /// <remarks>Sets the brush behind the toggle button of the header while the mouse is over it. Left unset, it keeps what it has at rest.</remarks>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static void SetToggleButtonBackgroundMouseOver(DependencyObject element, Brush? value)
+        {
+            element.SetValue(ToggleButtonBackgroundMouseOverProperty, value);
+        }
+
+        public static readonly DependencyProperty ToggleButtonBackgroundPressedProperty
+            = DependencyProperty.RegisterAttached("ToggleButtonBackgroundPressed",
+                                                  typeof(Brush),
+                                                  typeof(ExpanderHelper),
+                                                  new PropertyMetadata(null));
+
+        /// <summary>Helper for getting <see cref="ToggleButtonBackgroundPressedProperty"/> from <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to read <see cref="ToggleButtonBackgroundPressedProperty"/> from.</param>
+        /// <remarks>Gets the brush behind the toggle button of the header while it is held down. Left unset, it keeps what it has at rest.</remarks>
+        /// <returns>ToggleButtonBackgroundPressed property value.</returns>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static Brush? GetToggleButtonBackgroundPressed(DependencyObject element)
+        {
+            return (Brush?)element.GetValue(ToggleButtonBackgroundPressedProperty);
+        }
+
+        /// <summary>Helper for setting <see cref="ToggleButtonBackgroundPressedProperty"/> on <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to set <see cref="ToggleButtonBackgroundPressedProperty"/> on.</param>
+        /// <param name="value">ToggleButtonBackgroundPressed property value.</param>
+        /// <remarks>Sets the brush behind the toggle button of the header while it is held down. Left unset, it keeps what it has at rest.</remarks>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(Expander))]
+        [AttachedPropertyBrowsableForType(typeof(ToggleButton))]
+        public static void SetToggleButtonBackgroundPressed(DependencyObject element, Brush? value)
+        {
+            element.SetValue(ToggleButtonBackgroundPressedProperty, value);
         }
 
         public static readonly DependencyProperty HeaderUpStyleProperty
@@ -339,6 +520,38 @@ namespace MahApps.Metro.Controls
             element.SetValue(CollapseStoryboardProperty, value);
         }
 
+        /// <summary>Identifies the <see cref="P:ContentSlide"/> attached property.</summary>
+        public static readonly DependencyProperty ContentSlideProperty
+            = DependencyProperty.RegisterAttached("ContentSlide",
+                                                  typeof(double),
+                                                  typeof(ExpanderHelper),
+                                                  new PropertyMetadata(0d));
+
+        /// <summary>Helper for getting <see cref="ContentSlideProperty"/> from <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to read <see cref="ContentSlideProperty"/> from.</param>
+        /// <remarks>Gets how much of the content area still stands behind the header, as a part of its own size.</remarks>
+        /// <returns>ContentSlide property value.</returns>
+        [Category(AppName.MahApps)]
+        public static double GetContentSlide(DependencyObject element)
+        {
+            return (double)element.GetValue(ContentSlideProperty);
+        }
+
+        /// <summary>Helper for setting <see cref="ContentSlideProperty"/> on <paramref name="element"/>.</summary>
+        /// <param name="element"><see cref="DependencyObject"/> to set <see cref="ContentSlideProperty"/> on.</param>
+        /// <param name="value">ContentSlide property value.</param>
+        /// <remarks>
+        /// Sets how much of the content area still stands behind the header, as a part of its own size: 1 is
+        /// all of it, 0 is none. The template of the expander moves its content site by that much of its height,
+        /// or of its width when it opens sideways, towards the header. A storyboard cannot be told how tall the
+        /// content is, so the storyboards of the Windows sets animate this instead of the transform itself.
+        /// </remarks>
+        [Category(AppName.MahApps)]
+        public static void SetContentSlide(DependencyObject element, double value)
+        {
+            element.SetValue(ContentSlideProperty, value);
+        }
+
         internal static FrameworkElement? GetExpandSite(Expander? expander)
         {
             if (expander is null)
@@ -346,8 +559,10 @@ namespace MahApps.Metro.Controls
                 return null;
             }
 
+            // the site remembered belongs to the template it was found in; once a new template has
+            // come, that one is gone and its storyboards would look for their names in it in vain
             var expandSite = GetExpandSiteControl(expander);
-            if (expandSite is null)
+            if (expandSite is null || !ReferenceEquals(expander.Template?.FindName("ExpandSite", expander), expandSite))
             {
                 expander.ApplyTemplate();
                 expandSite = expander.Template?.FindName("ExpandSite", expander) as FrameworkElement;

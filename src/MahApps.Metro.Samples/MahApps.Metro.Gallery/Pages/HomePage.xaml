@@ -1,0 +1,760 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:MahApps.Metro.Gallery.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters;assembly=MahApps.Metro"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pages="clr-namespace:MahApps.Metro.Gallery.Pages"
+             d:DataContext="{d:DesignInstance Type={x:Type pages:HomePage}}"
+             d:DesignHeight="900"
+             d:DesignWidth="1000"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+
+        <!--  the white on the banner, which stays white whatever the theme, since the banner is the accent in either  -->
+        <SolidColorBrush x:Key="OnBanner" Color="#FFFFFFFF" />
+        <SolidColorBrush x:Key="OnBannerSecondary" Color="#D9FFFFFF" />
+
+        <Style x:Key="SectionHeading" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Display.WinUI}" />
+            <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Subtitle.WinUI}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}" />
+            <Setter Property="Margin" Value="0 36 0 4" />
+        </Style>
+
+        <Style x:Key="SectionText" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextSecondary}" />
+            <Setter Property="Margin" Value="0 0 0 16" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style x:Key="FeatureTitle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.BodyLarge.WinUI}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}" />
+            <Setter Property="Margin" Value="0 0 0 6" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style x:Key="FeatureText" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextSecondary}" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="LineHeight" Value="21" />
+            <Setter Property="MaxWidth" Value="720" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <!--  the lines a thing takes, set in the type of code on a ground a shade off the page  -->
+        <Style x:Key="Snippet" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.SubtleFillSecondary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.WinUI.CardStrokeDefault}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="14 10" />
+        </Style>
+
+        <Style x:Key="SnippetText" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <!--  a colour to pick: a dot with a ring of the text colour round it under the pointer  -->
+        <Style x:Key="Swatch" TargetType="{x:Type Button}">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource MahApps.Styles.FocusVisualStyle.WinUI}" />
+            <Setter Property="Margin" Value="0 0 8 8" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Ring"
+                                Padding="2"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                BorderThickness="2"
+                                CornerRadius="18">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Ring" Property="Opacity" Value="0.7" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  a card that is not a button: the fill and the frame Windows 11 gives a card  -->
+        <Style x:Key="Card" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.CardBackgroundFillDefault}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.WinUI.CardStrokeDefault}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+
+        <!--
+            A card that is a button. It lifts a little under the pointer and fills a shade darker, and
+            settles back while it is held, so it reads as something to click rather than something to read.
+        -->
+        <Style x:Key="CardButton" TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.CardBackgroundFillDefault}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.WinUI.CardStrokeDefault}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource MahApps.Styles.FocusVisualStyle.WinUI}" />
+            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <TranslateTransform />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Chrome"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.ControlFillSecondary}" />
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.WinUI.ControlStrokeSecondary}" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                             To="-2"
+                                                             Duration="0:0:0.15">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                             To="0"
+                                                             Duration="0:0:0.2">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource MahApps.Brushes.WinUI.ControlFillTertiary}" />
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.9" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+
+        <!--  a page in the overview at the foot: an icon and the name, small enough for all of them to fit on a screen  -->
+        <Style x:Key="Chip"
+               BasedOn="{StaticResource CardButton}"
+               TargetType="{x:Type Button}">
+            <Setter Property="Margin" Value="0 0 8 8" />
+            <Setter Property="Padding" Value="10 6 12 6" />
+        </Style>
+
+        <!--  the two buttons on the banner, in white on the accent rather than in the colours of a button on the page  -->
+        <Style x:Key="BannerButton" TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="{StaticResource OnBanner}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.SystemAccentDark2}" />
+            <Setter Property="Padding" Value="18 9" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Chrome"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.9" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.75" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BannerButtonSecondary"
+               BasedOn="{StaticResource BannerButton}"
+               TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="#1FFFFFFF" />
+            <Setter Property="BorderBrush" Value="#80FFFFFF" />
+            <Setter Property="Foreground" Value="{StaticResource OnBanner}" />
+        </Style>
+
+        <!--  the same few controls for each set, written once, so that what changes between the three cards is the set and nothing else  -->
+        <DataTemplate x:Key="SetSample">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button MinWidth="80" Content="Save" />
+                    <mah:ToggleSwitch Margin="16 0 0 0"
+                                      VerticalAlignment="Center"
+                                      IsOn="True"
+                                      OffContent=""
+                                      OnContent="" />
+                </StackPanel>
+                <TextBox Margin="0 12 0 0"
+                         mah:TextBoxHelper.Watermark="What are you looking for"
+                         Text="42" />
+                <CheckBox Margin="0 12 0 0"
+                          Content="Remember me"
+                          IsChecked="True" />
+                <Slider Margin="0 12 0 0"
+                        Maximum="100"
+                        Value="42" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer x:Name="Scroller"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+        <Grid MaxWidth="1180"
+              Margin="24 24 24 36"
+              HorizontalAlignment="Stretch">
+            <StackPanel>
+
+                <!--  ========================================  the banner  ========================================  -->
+                <Border x:Name="Banner"
+                        MinHeight="260"
+                        CornerRadius="8">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0 0" EndPoint="1 1">
+                            <GradientStop Offset="0" Color="{DynamicResource MahApps.Colors.SystemAccentDark3}" />
+                            <GradientStop Offset="0.55" Color="{DynamicResource MahApps.Colors.SystemAccentDark1}" />
+                            <GradientStop Offset="1" Color="{DynamicResource MahApps.Colors.SystemAccent}" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid x:Name="BannerContent">
+                        <Grid.Clip>
+                            <!--  a border does not cut what it holds to its corners, so the circles behind the text are cut to them here  -->
+                            <MultiBinding Converter="{x:Static mahConverters:ClipGeometryConverter.Instance}">
+                                <Binding ElementName="BannerContent" Path="ActualWidth" />
+                                <Binding ElementName="BannerContent" Path="ActualHeight" />
+                                <Binding ElementName="Banner" Path="CornerRadius" />
+                                <Binding ElementName="Banner" Path="BorderThickness" />
+                                <Binding ElementName="Banner" Path="Padding" />
+                            </MultiBinding>
+                        </Grid.Clip>
+
+                        <!--  light falling on the banner from the top right  -->
+                        <Ellipse Width="520"
+                                 Height="520"
+                                 Margin="0 -260 -160 0"
+                                 HorizontalAlignment="Right"
+                                 VerticalAlignment="Top"
+                                 Fill="#14FFFFFF" />
+                        <Ellipse Width="300"
+                                 Height="300"
+                                 Margin="0 0 120 -170"
+                                 HorizontalAlignment="Right"
+                                 VerticalAlignment="Bottom"
+                                 Fill="#0FFFFFFF" />
+                        <Ellipse Width="180"
+                                 Height="180"
+                                 Margin="-60 -70 0 0"
+                                 HorizontalAlignment="Left"
+                                 VerticalAlignment="Top"
+                                 Fill="#0AFFFFFF" />
+
+                        <Grid Margin="40 36">
+                            <StackPanel MaxWidth="560"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center">
+                                <Border Padding="10 4"
+                                        HorizontalAlignment="Left"
+                                        Background="#26FFFFFF"
+                                        BorderBrush="#33FFFFFF"
+                                        BorderThickness="1"
+                                        CornerRadius="12">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial Width="12"
+                                                                    Height="12"
+                                                                    VerticalAlignment="Center"
+                                                                    Foreground="{StaticResource OnBanner}"
+                                                                    Kind="TagOutline" />
+                                        <TextBlock Margin="6 0 0 0"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   Foreground="{StaticResource OnBanner}"
+                                                   Text="{Binding Version}" />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Margin="0 14 0 0"
+                                           FontFamily="{DynamicResource MahApps.Fonts.Family.Display.WinUI}"
+                                           FontSize="{DynamicResource MahApps.Font.Size.TitleLarge.WinUI}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource OnBanner}"
+                                           Text="MahApps.Metro Gallery"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Margin="0 10 0 0"
+                                           FontSize="{DynamicResource MahApps.Font.Size.BodyLarge.WinUI}"
+                                           Foreground="{StaticResource OnBannerSecondary}"
+                                           LineHeight="26"
+                                           Text="Every control and style of the library, live, with the XAML right beside it, and the look of Metro, Windows 10 and WinUI one click apart."
+                                           TextWrapping="Wrap" />
+
+                                <WrapPanel Margin="0 24 0 0">
+                                    <Button Margin="0 0 12 8"
+                                            AutomationProperties.Name="Browse the controls"
+                                            Command="{x:Static core:GalleryCommands.ShowPage}"
+                                            CommandParameter="{Binding FirstControl}"
+                                            Style="{StaticResource BannerButton}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Browse the controls" />
+                                            <iconPacks:PackIconMaterial Width="12"
+                                                                        Height="12"
+                                                                        Margin="8 0 0 0"
+                                                                        VerticalAlignment="Center"
+                                                                        Kind="ArrowRight" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Margin="0 0 12 8"
+                                            AutomationProperties.Name="Read the documentation"
+                                            Command="{x:Static core:GalleryCommands.OpenLink}"
+                                            CommandParameter="{x:Static core:GalleryPage.DocumentationHome}"
+                                            Style="{StaticResource BannerButtonSecondary}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <iconPacks:PackIconMaterial Width="14"
+                                                                        Height="14"
+                                                                        Margin="0 0 8 0"
+                                                                        VerticalAlignment="Center"
+                                                                        Kind="BookOpenPageVariantOutline" />
+                                            <TextBlock Text="Documentation" />
+                                        </StackPanel>
+                                    </Button>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!--  ========================================  what sets it apart  ========================================  -->
+                <TextBlock Style="{StaticResource SectionHeading}" Text="What sets MahApps.Metro apart" />
+                <TextBlock Style="{StaticResource SectionText}" Text="A few things WPF does not do on its own, each with the lines it takes and something to try." />
+
+                <TextBlock Margin="0 8 0 6"
+                           Style="{StaticResource FeatureTitle}"
+                           Text="Plain WPF controls, three looks" />
+                <TextBlock Style="{StaticResource FeatureText}" Text="Merge one dictionary and every Button, TextBox and ListBox under it takes that look, without a change to the markup. The three cards below hold the same lines of XAML; what tells them apart is the dictionary above them." />
+                <Border Margin="0 12 0 16"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource Snippet}">
+                    <TextBlock Style="{StaticResource SnippetText}" Text="&lt;ResourceDictionary Source=&quot;pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Controls.xaml&quot; /&gt;" />
+                </Border>
+                <UniformGrid x:Name="Looks"
+                             Margin="-6 0"
+                             Columns="3">
+                    <Border Margin="6" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Margin="20 16 20 12">
+                                <TextBlock FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}"
+                                           Text="Metro" />
+                                <TextBlock FontFamily="Consolas"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource MahApps.Brushes.WinUI.TextTertiary}"
+                                           Text="Styles/Controls.xaml" />
+                            </StackPanel>
+                            <ContentControl x:Name="MetroSample"
+                                            Padding="20"
+                                            ContentTemplate="{StaticResource SetSample}"
+                                            Focusable="False"
+                                            IsTabStop="False">
+                                <ContentControl.Template>
+                                    <ControlTemplate TargetType="{x:Type ContentControl}">
+                                        <Border Padding="{TemplateBinding Padding}"
+                                                Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                                                BorderBrush="{DynamicResource MahApps.Brushes.WinUI.DividerStrokeDefault}"
+                                                BorderThickness="0 1 0 0"
+                                                CornerRadius="0 0 8 8">
+                                            <ContentPresenter />
+                                        </Border>
+                                    </ControlTemplate>
+                                </ContentControl.Template>
+                            </ContentControl>
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="6" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Margin="20 16 20 12">
+                                <TextBlock FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}"
+                                           Text="Windows 10" />
+                                <TextBlock FontFamily="Consolas"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource MahApps.Brushes.WinUI.TextTertiary}"
+                                           Text="Styles/Win10/Controls.xaml" />
+                            </StackPanel>
+                            <ContentControl x:Name="Win10Sample"
+                                            Padding="20"
+                                            ContentTemplate="{StaticResource SetSample}"
+                                            Focusable="False"
+                                            IsTabStop="False">
+                                <ContentControl.Template>
+                                    <ControlTemplate TargetType="{x:Type ContentControl}">
+                                        <Border Padding="{TemplateBinding Padding}"
+                                                Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                                                BorderBrush="{DynamicResource MahApps.Brushes.WinUI.DividerStrokeDefault}"
+                                                BorderThickness="0 1 0 0"
+                                                CornerRadius="0 0 8 8">
+                                            <ContentPresenter />
+                                        </Border>
+                                    </ControlTemplate>
+                                </ContentControl.Template>
+                            </ContentControl>
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="6" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Margin="20 16 20 12">
+                                <TextBlock FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}"
+                                           Text="WinUI" />
+                                <TextBlock FontFamily="Consolas"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource MahApps.Brushes.WinUI.TextTertiary}"
+                                           Text="Styles/WinUI/Controls.xaml" />
+                            </StackPanel>
+                            <ContentControl x:Name="WinUISample"
+                                            Padding="20"
+                                            ContentTemplate="{StaticResource SetSample}"
+                                            Focusable="False"
+                                            IsTabStop="False">
+                                <ContentControl.Template>
+                                    <ControlTemplate TargetType="{x:Type ContentControl}">
+                                        <Border Padding="{TemplateBinding Padding}"
+                                                Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                                                BorderBrush="{DynamicResource MahApps.Brushes.WinUI.DividerStrokeDefault}"
+                                                BorderThickness="0 1 0 0"
+                                                CornerRadius="0 0 8 8">
+                                            <ContentPresenter />
+                                        </Border>
+                                    </ControlTemplate>
+                                </ContentControl.Template>
+                            </ContentControl>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!--  the accent and the base colour, changed for the whole gallery while it runs  -->
+                <UniformGrid x:Name="ThemeRow"
+                             Margin="0 48 0 0"
+                             Columns="2">
+                    <StackPanel Margin="0 0 32 16">
+                        <TextBlock Style="{StaticResource FeatureTitle}" Text="Any accent, light or dark, at run time" />
+                        <TextBlock Style="{StaticResource FeatureText}" Text="The themes come through the ThemeManager of ControlzEx: 23 accents in light and dark ship with the library, any other colour can be made while the application runs, and an application can follow the accent and the mode Windows is set to. Pick one here and the whole gallery follows." />
+                        <Border Margin="0 12 0 0"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource Snippet}">
+                            <TextBlock Style="{StaticResource SnippetText}" Text="ThemeManager.Current.ChangeTheme(Application.Current, &quot;Dark.Teal&quot;);" />
+                        </Border>
+                    </StackPanel>
+                    <Border Padding="24 20" Style="{StaticResource Card}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Margin="0 0 0 10"
+                                       Foreground="{DynamicResource MahApps.Brushes.WinUI.TextSecondary}"
+                                       Text="Accent" />
+                            <ItemsControl Focusable="False" ItemsSource="{Binding Accents}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type pages:HomePageAccent}">
+                                        <Button AutomationProperties.Name="{Binding Name}"
+                                                Click="OnAccentClick"
+                                                Style="{StaticResource Swatch}"
+                                                Tag="{Binding Name}"
+                                                ToolTip="{Binding Name}">
+                                            <Ellipse Width="28"
+                                                     Height="28"
+                                                     Fill="{Binding Brush}" />
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <mah:ToggleSwitch x:Name="DarkSwitch"
+                                              Margin="0 14 0 0"
+                                              Content="Dark"
+                                              Toggled="OnDarkToggled" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!--  the window  -->
+                <UniformGrid x:Name="WindowRow"
+                             Margin="0 40 0 0"
+                             Columns="2">
+                    <StackPanel Margin="0 0 32 16">
+                        <TextBlock Style="{StaticResource FeatureTitle}" Text="A window of its own" />
+                        <TextBlock Style="{StaticResource FeatureText}" Text="MetroWindow draws its own title bar and keeps what Windows gives a window: snapping, the shadow or the glow around it and the buttons in the corner. Window commands put any control into the title bar, and flyouts slide in over the content." />
+                        <Border Margin="0 12 0 0"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource Snippet}">
+                            <TextBlock Style="{StaticResource SnippetText}" Text="&lt;mah:MetroWindow x:Class=&quot;MyApp.MainWindow&quot;&#x0a;                 Title=&quot;MyApp&quot;&#x0a;                 ShowIconOnTitleBar=&quot;True&quot;&gt;" />
+                        </Border>
+                    </StackPanel>
+                    <Border Padding="24 20" Style="{StaticResource Card}">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <iconPacks:PackIconMaterial Width="36"
+                                                        Height="36"
+                                                        HorizontalAlignment="Center"
+                                                        Foreground="{DynamicResource MahApps.Brushes.WinUI.AccentTextFillPrimary}"
+                                                        Kind="DockWindow" />
+                            <Button Margin="0 16 0 0"
+                                    Click="OnOpenWindowClick"
+                                    Content="Open a MetroWindow" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!--  the dialogs  -->
+                <UniformGrid x:Name="DialogRow"
+                             Margin="0 40 0 0"
+                             Columns="2">
+                    <StackPanel Margin="0 0 32 16">
+                        <TextBlock Style="{StaticResource FeatureTitle}" Text="Dialogs you await" />
+                        <TextBlock Style="{StaticResource FeatureText}" Text="The dialogs are part of the window rather than windows of their own, and showing one is a task to await. A view model does the same through an IDialogCoordinator, without knowing the window." />
+                        <Border Margin="0 12 0 0"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource Snippet}">
+                            <TextBlock Style="{StaticResource SnippetText}" Text="var answer = await this.ShowMessageAsync(&#x0a;    &quot;Save the changes?&quot;, &quot;42 of them are waiting.&quot;,&#x0a;    MessageDialogStyle.AffirmativeAndNegative);" />
+                        </Border>
+                    </StackPanel>
+                    <Border Padding="24 20" Style="{StaticResource Card}">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Button HorizontalAlignment="Center"
+                                    Click="OnAskClick"
+                                    Content="Ask"
+                                    Style="{DynamicResource MahApps.Styles.Button.Accent.WinUI}" />
+                            <TextBlock x:Name="Answer"
+                                       Margin="0 12 0 0"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{DynamicResource MahApps.Brushes.WinUI.TextSecondary}"
+                                       Text="Nothing asked yet." />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!--  the helpers  -->
+                <UniformGrid x:Name="HelperRow"
+                             Margin="0 40 0 0"
+                             Columns="2">
+                    <StackPanel Margin="0 0 32 16">
+                        <TextBlock Style="{StaticResource FeatureTitle}" Text="Attached properties, not new controls" />
+                        <TextBlock Style="{StaticResource FeatureText}" Text="Most of what a style can be asked for is an attached property rather than a control of its own: a watermark, a button that clears the box, the radius of the corners. They work on the WPF controls you already have." />
+                        <Border Margin="0 12 0 0"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource Snippet}">
+                            <TextBlock Style="{StaticResource SnippetText}" Text="&lt;TextBox mah:TextBoxHelper.Watermark=&quot;Search&quot;&#x0a;         mah:TextBoxHelper.ClearTextButton=&quot;True&quot;&#x0a;         mah:ControlsHelper.CornerRadius=&quot;8&quot; /&gt;" />
+                        </Border>
+                    </StackPanel>
+                    <Border Padding="24 20" Style="{StaticResource Card}">
+                        <TextBox Width="260"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"
+                                 mah:ControlsHelper.CornerRadius="8"
+                                 mah:TextBoxHelper.ClearTextButton="True"
+                                 mah:TextBoxHelper.Watermark="Search" />
+                    </Border>
+                </UniformGrid>
+
+                <TextBlock Margin="0 28 0 0"
+                           FontSize="12"
+                           Foreground="{DynamicResource MahApps.Brushes.WinUI.TextTertiary}"
+                           Text="One package for .NET Framework 4.6.2 and for modern .NET, open source under the MIT licence."
+                           TextWrapping="Wrap" />
+
+
+                <!--  ========================================  where to start  ========================================  -->
+                <TextBlock Style="{StaticResource SectionHeading}" Text="Start here" />
+                <TextBlock Style="{StaticResource SectionText}" Text="A few of the controls people come to MahApps.Metro for." />
+                <ItemsControl Margin="-6 0"
+                              Focusable="False"
+                              ItemsSource="{Binding Featured}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="{Binding RelativeSource={RelativeSource AncestorType={x:Type pages:HomePage}}, Path=FeaturedColumns}" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type pages:HomePageTile}">
+                            <Button Margin="6"
+                                    AutomationProperties.Name="{Binding Page.Title}"
+                                    Command="{x:Static core:GalleryCommands.ShowPage}"
+                                    CommandParameter="{Binding Page}"
+                                    Style="{StaticResource CardButton}">
+                                <StackPanel>
+                                    <Border Width="40"
+                                            Height="40"
+                                            HorizontalAlignment="Left"
+                                            Background="{DynamicResource MahApps.Brushes.WinUI.SubtleFillSecondary}"
+                                            CornerRadius="8">
+                                        <iconPacks:PackIconMaterial Width="20"
+                                                                    Height="20"
+                                                                    HorizontalAlignment="Center"
+                                                                    VerticalAlignment="Center"
+                                                                    Foreground="{DynamicResource MahApps.Brushes.WinUI.AccentTextFillPrimary}"
+                                                                    Kind="{Binding Page.Icon}" />
+                                    </Border>
+                                    <TextBlock Margin="0 14 0 0"
+                                               FontWeight="SemiBold"
+                                               Text="{Binding Page.Title}" />
+                                    <TextBlock Margin="0 4 0 0"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource MahApps.Brushes.WinUI.TextSecondary}"
+                                               Text="{Binding Text}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!--  ========================================  everything  ========================================  -->
+                <TextBlock Style="{StaticResource SectionHeading}" Text="Everything in the gallery" />
+                <TextBlock Style="{StaticResource SectionText}" Text="The controls MahApps.Metro brings along, and the WPF controls it gives a look to." />
+                <ItemsControl Focusable="False" ItemsSource="{Binding Categories}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type pages:HomePageCategory}">
+                            <StackPanel Margin="0 0 0 12">
+                                <StackPanel Margin="0 0 0 10" Orientation="Horizontal">
+                                    <TextBlock FontWeight="SemiBold"
+                                               Foreground="{DynamicResource MahApps.Brushes.WinUI.TextPrimary}"
+                                               Text="{Binding Name}" />
+                                    <Border Margin="8 0 0 0"
+                                            Padding="7 1"
+                                            VerticalAlignment="Center"
+                                            Background="{DynamicResource MahApps.Brushes.WinUI.SubtleFillSecondary}"
+                                            CornerRadius="8">
+                                        <TextBlock FontSize="12"
+                                                   Foreground="{DynamicResource MahApps.Brushes.WinUI.TextSecondary}"
+                                                   Text="{Binding Pages.Count}" />
+                                    </Border>
+                                </StackPanel>
+                                <ItemsControl Focusable="False" ItemsSource="{Binding Pages}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type core:GalleryPage}">
+                                            <Button AutomationProperties.Name="{Binding Title}"
+                                                    Command="{x:Static core:GalleryCommands.ShowPage}"
+                                                    CommandParameter="{Binding}"
+                                                    Style="{StaticResource Chip}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <iconPacks:PackIconMaterial Width="14"
+                                                                                Height="14"
+                                                                                VerticalAlignment="Center"
+                                                                                Foreground="{DynamicResource MahApps.Brushes.WinUI.AccentTextFillPrimary}"
+                                                                                Kind="{Binding Icon}" />
+                                                    <TextBlock Margin="8 0 0 0"
+                                                               VerticalAlignment="Center"
+                                                               Text="{Binding Title}" />
+                                                </StackPanel>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!--  ========================================  the links  ========================================  -->
+                <TextBlock Style="{StaticResource SectionHeading}" Text="Around the library" />
+                <TextBlock Style="{StaticResource SectionText}" Text="Where the library lives, and where to read about it." />
+                <ItemsControl Margin="-6 0"
+                              Focusable="False"
+                              ItemsSource="{Binding Links}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="{Binding RelativeSource={RelativeSource AncestorType={x:Type pages:HomePage}}, Path=LinkColumns}" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type pages:HomePageLink}">
+                            <Button Margin="6"
+                                    AutomationProperties.Name="{Binding Title}"
+                                    Command="{x:Static core:GalleryCommands.OpenLink}"
+                                    CommandParameter="{Binding Uri}"
+                                    Style="{StaticResource CardButton}"
+                                    ToolTip="{Binding Uri}">
+                                <DockPanel>
+                                    <iconPacks:PackIconMaterial Width="20"
+                                                                Height="20"
+                                                                VerticalAlignment="Top"
+                                                                DockPanel.Dock="Left"
+                                                                Foreground="{DynamicResource MahApps.Brushes.WinUI.AccentTextFillPrimary}"
+                                                                Kind="{Binding Icon}" />
+                                    <iconPacks:PackIconMaterial Width="12"
+                                                                Height="12"
+                                                                VerticalAlignment="Top"
+                                                                DockPanel.Dock="Right"
+                                                                Foreground="{DynamicResource MahApps.Brushes.WinUI.TextTertiary}"
+                                                                Kind="OpenInNew" />
+                                    <StackPanel Margin="12 0 8 0">
+                                        <TextBlock FontWeight="SemiBold" Text="{Binding Title}" />
+                                        <TextBlock Margin="0 4 0 0"
+                                                   FontSize="12"
+                                                   Foreground="{DynamicResource MahApps.Brushes.WinUI.TextSecondary}"
+                                                   Text="{Binding Text}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

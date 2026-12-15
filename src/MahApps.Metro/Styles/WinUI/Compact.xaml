@@ -1,0 +1,54 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        The compact density of the WinUI set. Merged after Styles/WinUI/Controls.xaml, into the
+        application, a window or a single panel, it makes the dense controls in there lower, the way
+        DensityStyles/Compact.xaml of WinUI does. The values are Microsoft's, applied to where our
+        templates put the text; buttons, menus and the rest keep their size, as they do in WinUI.
+    -->
+
+    <!--
+        Microsoft takes the text box from 32 to 24 and its padding from 10,5,6,6 to 2,2,6,1, nothing in
+        its template adding to the two on the left. The text stays three from the top edge and two from
+        the bottom one, which with our frame of 1,1,1,2 is two above and nothing below.
+    -->
+    <system:Double x:Key="MahApps.Sizes.TextControl.MinHeight.WinUI">24</system:Double>
+    <Thickness x:Key="MahApps.Thickness.TextControl.Padding.WinUI">2,2,6,0</Thickness>
+
+    <!--
+        The combo box goes from 32 to 24 as well, Microsoft taking four off above and below its text
+        (12,5,0,7 to 12,1,0,3). The box that takes several items starts with less above and below,
+        so it ends at nothing rather than below it.
+    -->
+    <system:Double x:Key="MahApps.Sizes.ComboBox.MinHeight.WinUI">24</system:Double>
+    <Thickness x:Key="MahApps.Thickness.ComboBox.Padding.WinUI">10,2,6,1</Thickness>
+    <!--
+        A box that can be typed into leaves nothing above and below its text, as Microsoft's
+        ComboBoxEditableTextPadding (10,0,30,0) does. The text box takes a line twenty units high at
+        96 dpi, and with the padding of the other box around it the whole came out at 25.
+    -->
+    <Thickness x:Key="MahApps.Thickness.ComboBox.EditablePadding.WinUI">10,0,6,0</Thickness>
+    <Thickness x:Key="MahApps.Thickness.MultiSelectionComboBox.Padding.WinUI">10,0,6,0</Thickness>
+
+    <!--
+        A row of a list and an item of the navigation pane go from 40 to 32, as Microsoft's
+        ListViewItemMinHeight and NavigationViewItemOnLeftMinHeight do. WinUI has no grid of its own;
+        the rows of ours follow the rows of the list, and its cells, edited in the text and combo
+        boxes above, follow them.
+    -->
+    <system:Double x:Key="MahApps.Sizes.ListView.RowHeight.WinUI">32</system:Double>
+    <system:Double x:Key="MahApps.Sizes.DataGrid.RowHeight.WinUI">32</system:Double>
+    <system:Double x:Key="MahApps.Sizes.HamburgerMenu.ItemHeight.WinUI">32</system:Double>
+    <!--  a cell being edited keeps its text where the cell had it, and loses only the height  -->
+    <Thickness x:Key="MahApps.Thickness.DataGrid.EditingTextPadding.WinUI">10,2,6,0</Thickness>
+
+    <!--
+        The date and time pickers go from 32 to 24 as well, Microsoft's host padding taking two off
+        above and four below the text (0,3,0,6 to 0,1,0,2), which leaves nothing below ours.
+    -->
+    <system:Double x:Key="MahApps.Sizes.DatePicker.MinHeight.WinUI">24</system:Double>
+    <Thickness x:Key="MahApps.Thickness.DatePicker.Padding.WinUI">8,2,8,0</Thickness>
+
+</ResourceDictionary>

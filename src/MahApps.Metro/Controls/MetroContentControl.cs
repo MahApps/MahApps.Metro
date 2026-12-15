@@ -200,32 +200,37 @@ namespace MahApps.Metro.Controls
                 return;
             }
 
-            if (this.ReverseTransition)
-            {
-                VisualStateManager.GoToState(this, "BeforeLoaded", true);
-                VisualStateManager.GoToState(this, "AfterUnLoadedReverse", true);
-            }
-            else
-            {
-                VisualStateManager.GoToState(this, "BeforeLoaded", true);
-                VisualStateManager.GoToState(this, "AfterLoaded", true);
-            }
+            VisualStateManager.GoToState(this, "BeforeLoaded", true);
+            VisualStateManager.GoToState(this, this.ReverseTransition ? "AfterLoadedReverse" : "AfterLoaded", true);
         }
 
         /// <inheritdoc />
         public override void OnApplyTemplate()
         {
+            this.UnsetStoryboardEvents();
+
             base.OnApplyTemplate();
 
             this.afterLoadedStoryboard = this.GetTemplateChild("AfterLoadedStoryboard") as Storyboard;
             this.afterLoadedReverseStoryboard = this.GetTemplateChild("AfterLoadedReverseStoryboard") as Storyboard;
+
+            // A template starts with its content hidden and the load brings it in. A control that is
+            // handed a new template while it is loaded, by a set of styles merged above it for
+            // instance, is not loaded again, so it does here what the load would have done.
+            if (this.IsLoaded)
+            {
+                this.transitionLoaded = false;
+                this.MetroContentControlLoaded(this, new RoutedEventArgs(LoadedEvent, this));
+            }
         }
 
         private void AfterLoadedStoryboardCurrentTimeInvalidated(object? sender, System.EventArgs e)
         {
             if (sender is Clock clock)
             {
-                if (clock.CurrentState == ClockState.Active)
+                // This runs on every frame while the clock is ticking, so the transition has only
+                // started when the control was not transitioning before.
+                if (clock.CurrentState == ClockState.Active && !this.IsTransitioning)
                 {
                     this.SetValue(IsTransitioningPropertyKey, BooleanBoxes.TrueBox);
                     this.RaiseEvent(new RoutedEventArgs(TransitionStartedEvent));

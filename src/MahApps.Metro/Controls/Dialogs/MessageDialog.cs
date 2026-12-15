@@ -13,7 +13,7 @@ using ControlzEx;
 namespace MahApps.Metro.Controls.Dialogs
 {
     /// <summary>
-    /// An internal control that represents a message dialog. Please use MetroWindow.ShowMessage instead!
+    /// An internal control that represents a message dialog. Please use MetroWindow.ShowMessageAsync instead!
     /// </summary>
     [TemplatePart(Name = nameof(PART_AffirmativeButton), Type = typeof(Button))]
     [TemplatePart(Name = nameof(PART_NegativeButton), Type = typeof(Button))]
@@ -187,7 +187,8 @@ namespace MahApps.Metro.Controls.Dialogs
 
         private void ApplyDefaultButtonFocus()
         {
-            var defaultButtonFocus = this.DialogSettings.DefaultButtonFocus;
+            // told nothing, it is the one that says no, unless that is the only button there is
+            var defaultButtonFocus = this.DialogSettings.DefaultButtonFocus ?? MessageDialogResult.Negative;
 
             //Ensure it's a valid option
             if (!this.IsApplicable(defaultButtonFocus))

@@ -1,0 +1,64 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.MetroTabItemPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="CloseExample"
+                                     Description="A tab with a button to close it. The tab does not close itself, it asks: CloseTabCommand is where an application decides what closing means, which is usually asking first and then removing the item. In WinUI the button is the cross the TabView draws, and it waits for the pointer unless the tab is the one showing."
+                                     Header="A tab that can be closed">
+                <smtx:XamlDisplay UniqueKey="MetroTabItem.Closeable">
+                    <mah:MetroTabControl x:Name="Tabs"
+                                         Width="480"
+                                         Height="150"
+                                         HorizontalAlignment="Left">
+                        <mah:MetroTabItem x:Name="First"
+                                          CloseButtonEnabled="True"
+                                          Header="first">
+                            <TextBlock Margin="12" Text="Close this one and the next takes over" />
+                        </mah:MetroTabItem>
+                        <mah:MetroTabItem CloseButtonEnabled="{Binding ElementName=First, Path=CloseButtonEnabled}" Header="second">
+                            <TextBlock Margin="12" Text="And this one is here as well" />
+                        </mah:MetroTabItem>
+                        <mah:MetroTabItem CloseButtonEnabled="{Binding ElementName=First, Path=CloseButtonEnabled}" Header="third">
+                            <TextBlock Margin="12" Text="42" />
+                        </mah:MetroTabItem>
+                    </mah:MetroTabControl>
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="AskExample"
+                                     Description="A tab does not have to go the moment its button is clicked. A handler of TabItemClosing says no by setting Cancel on the event args, and one that has to ask somebody first takes a deferral, awaits the answer and sets Cancel once it has it. Close a tab here and the dialog decides. Without the deferral the handler would have to answer before it could ask. The dialog comes up in the set chosen for this card."
+                                     Header="A tab that asks before it goes">
+                <smtx:XamlDisplay UniqueKey="MetroTabItem.Asking">
+                    <mah:MetroTabControl x:Name="AskingTabs"
+                                         Width="480"
+                                         Height="150"
+                                         HorizontalAlignment="Left"
+                                         TabItemClosing="AskBeforeTheTabGoes">
+                        <mah:MetroTabItem CloseButtonEnabled="True" Header="notes">
+                            <TextBox Margin="12"
+                                     VerticalAlignment="Top"
+                                     Text="42" />
+                        </mah:MetroTabItem>
+                        <mah:MetroTabItem CloseButtonEnabled="True" Header="more notes">
+                            <TextBox Margin="12"
+                                     VerticalAlignment="Top"
+                                     Text="Close this one and say no" />
+                        </mah:MetroTabItem>
+                    </mah:MetroTabControl>
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

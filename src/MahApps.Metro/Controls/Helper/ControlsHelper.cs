@@ -2,6 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -29,7 +30,7 @@ namespace MahApps.Metro.Controls
         [Category(AppName.MahApps)]
         [AttachedPropertyBrowsableForType(typeof(TextBoxBase))]
         [AttachedPropertyBrowsableForType(typeof(PasswordBox))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         public static Visibility GetDisabledVisualElementVisibility(UIElement element)
         {
@@ -42,7 +43,7 @@ namespace MahApps.Metro.Controls
         [Category(AppName.MahApps)]
         [AttachedPropertyBrowsableForType(typeof(TextBoxBase))]
         [AttachedPropertyBrowsableForType(typeof(PasswordBox))]
-        [AttachedPropertyBrowsableForType(typeof(NumericUpDown))]
+        [AttachedPropertyBrowsableForType(typeof(NumericUpDownBase))]
         [AttachedPropertyBrowsableForType(typeof(MultiSelectionComboBox))]
         public static void SetDisabledVisualElementVisibility(UIElement element, Visibility value)
         {
@@ -153,6 +154,8 @@ namespace MahApps.Metro.Controls
             obj.SetValue(FocusBorderBrushProperty, value);
         }
 
+        /// <summary>Identifies the FocusBorderThickness attached property.</summary>
+        [Obsolete("Changing the border thickness on focus makes the control jump, because the content has to move with it. Set FocusBorderBrush instead, which colours the border it already has.")]
         public static readonly DependencyProperty FocusBorderThicknessProperty
             = DependencyProperty.RegisterAttached(
                 "FocusBorderThickness",
@@ -161,8 +164,9 @@ namespace MahApps.Metro.Controls
                 new FrameworkPropertyMetadata(default(Thickness), FrameworkPropertyMetadataOptions.AffectsRender | FrameworkPropertyMetadataOptions.Inherits));
 
         /// <summary>
-        /// Gets the brush used to draw the focus border.
+        /// Gets the thickness the border is drawn with while the control has the focus.
         /// </summary>
+        [Obsolete("Changing the border thickness on focus makes the control jump, because the content has to move with it. Set FocusBorderBrush instead, which colours the border it already has.")]
         [Category(AppName.MahApps)]
         [AttachedPropertyBrowsableForType(typeof(TextBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
@@ -174,8 +178,9 @@ namespace MahApps.Metro.Controls
         }
 
         /// <summary>
-        /// Sets the brush used to draw the focus border.
+        /// Sets the thickness the border is drawn with while the control has the focus.
         /// </summary>
+        [Obsolete("Changing the border thickness on focus makes the control jump, because the content has to move with it. Set FocusBorderBrush instead, which colours the border it already has.")]
         [Category(AppName.MahApps)]
         [AttachedPropertyBrowsableForType(typeof(TextBox))]
         [AttachedPropertyBrowsableForType(typeof(DatePicker))]
@@ -221,6 +226,83 @@ namespace MahApps.Metro.Controls
         public static void SetMouseOverBorderBrush(DependencyObject obj, Brush value)
         {
             obj.SetValue(MouseOverBorderBrushProperty, value);
+        }
+
+        public static readonly DependencyProperty DisabledBorderBrushProperty
+            = DependencyProperty.RegisterAttached(
+                "DisabledBorderBrush",
+                typeof(Brush),
+                typeof(ControlsHelper),
+                new FrameworkPropertyMetadata(Brushes.Transparent, FrameworkPropertyMetadataOptions.AffectsRender | FrameworkPropertyMetadataOptions.Inherits));
+
+        /// <summary>
+        /// Gets the brush used to draw the disabled border brush.
+        /// </summary>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(TextBox))]
+        [AttachedPropertyBrowsableForType(typeof(CheckBox))]
+        [AttachedPropertyBrowsableForType(typeof(RadioButton))]
+        [AttachedPropertyBrowsableForType(typeof(DatePicker))]
+        [AttachedPropertyBrowsableForType(typeof(ComboBox))]
+        [AttachedPropertyBrowsableForType(typeof(Tile))]
+        public static Brush GetDisabledBorderBrush(DependencyObject obj)
+        {
+            return (Brush)obj.GetValue(DisabledBorderBrushProperty);
+        }
+
+        /// <summary>
+        /// Sets the brush used to draw the disabled border brush.
+        /// </summary>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(TextBox))]
+        [AttachedPropertyBrowsableForType(typeof(CheckBox))]
+        [AttachedPropertyBrowsableForType(typeof(RadioButton))]
+        [AttachedPropertyBrowsableForType(typeof(DatePicker))]
+        [AttachedPropertyBrowsableForType(typeof(ComboBox))]
+        [AttachedPropertyBrowsableForType(typeof(Tile))]
+        public static void SetDisabledBorderBrush(DependencyObject obj, Brush value)
+        {
+            obj.SetValue(DisabledBorderBrushProperty, value);
+        }
+
+        /// <summary>Identifies the <see cref="GetBottomBorderBrush(DependencyObject)"/> attached property.</summary>
+        /// <remarks>
+        /// The WinUI look draws the bottom edge of a text control a little stronger than the rest of
+        /// its frame, and the accent while the control has the caret. That edge is a border of its
+        /// own in the template, so the brush for it is a knob of its own as well, and a set that
+        /// draws no such edge leaves it unset.
+        /// </remarks>
+        public static readonly DependencyProperty BottomBorderBrushProperty
+            = DependencyProperty.RegisterAttached(
+                "BottomBorderBrush",
+                typeof(Brush),
+                typeof(ControlsHelper),
+                new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+
+        /// <summary>
+        /// Gets the brush used to draw the bottom edge of the border.
+        /// </summary>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(TextBox))]
+        [AttachedPropertyBrowsableForType(typeof(PasswordBox))]
+        [AttachedPropertyBrowsableForType(typeof(RichTextBox))]
+        [AttachedPropertyBrowsableForType(typeof(DatePicker))]
+        public static Brush? GetBottomBorderBrush(DependencyObject obj)
+        {
+            return (Brush?)obj.GetValue(BottomBorderBrushProperty);
+        }
+
+        /// <summary>
+        /// Sets the brush used to draw the bottom edge of the border.
+        /// </summary>
+        [Category(AppName.MahApps)]
+        [AttachedPropertyBrowsableForType(typeof(TextBox))]
+        [AttachedPropertyBrowsableForType(typeof(PasswordBox))]
+        [AttachedPropertyBrowsableForType(typeof(RichTextBox))]
+        [AttachedPropertyBrowsableForType(typeof(DatePicker))]
+        public static void SetBottomBorderBrush(DependencyObject obj, Brush? value)
+        {
+            obj.SetValue(BottomBorderBrushProperty, value);
         }
 
         /// <summary>

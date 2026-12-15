@@ -4,10 +4,6 @@
                     xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters"
                     xmlns:system="clr-namespace:System;assembly=mscorlib">
 
-    <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Themes/ColorPicker/ColorComponentSlider.xaml" />
-    </ResourceDictionary.MergedDictionaries>
-
     <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 
     <DrawingBrush x:Key="MahApps.Brushes.Tile"
@@ -105,8 +101,21 @@
                                     Margin="5"
                                     Background="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectedHSVColor, Converter={x:Static mahConverters:HSVColorChannel2BrushConverter.Default}, ConverterParameter={x:Static mahConverters:HSVColorChannelType.SVMax}}"
                                     BorderBrush="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                    BorderThickness="1">
-                                <Grid SnapsToDevicePixels="True" UseLayoutRounding="False">
+                                    BorderThickness="1"
+                                    CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}">
+                                <Grid x:Name="SaturationValueGrid"
+                                      SnapsToDevicePixels="True"
+                                      UseLayoutRounding="False">
+                                    <Grid.Clip>
+                                        <!--  a clip lives in the coordinates of the element it sits on, so it takes the size of this grid and the corners the border leaves over  -->
+                                        <MultiBinding Converter="{x:Static mahConverters:ClipGeometryConverter.Instance}">
+                                            <Binding ElementName="SaturationValueGrid" Path="ActualWidth" />
+                                            <Binding ElementName="SaturationValueGrid" Path="ActualHeight" />
+                                            <Binding ElementName="PART_SaturationValueBox" Path="CornerRadius" />
+                                            <Binding ElementName="PART_SaturationValueBox" Path="BorderThickness" />
+                                            <Binding ElementName="PART_SaturationValueBox" Path="Padding" />
+                                        </MultiBinding>
+                                    </Grid.Clip>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Saturation, Converter={x:Static mahConverters:PercentageToGridLengthConverter.Default}}" />
                                         <ColumnDefinition Width="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Saturation, Converter={x:Static mahConverters:PercentageToGridLengthConverter.Default}, ConverterParameter={x:Static system:Boolean.TrueString}}" />
@@ -186,8 +195,9 @@
                                         Margin="5 0 0 0"
                                         Background="{DynamicResource MahApps.Brushes.Tile}"
                                         BorderBrush="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                        BorderThickness="1">
-                                    <Rectangle Fill="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedColor, Converter={x:Static mahConverters:ColorToSolidColorBrushConverter.DefaultInstance}}" />
+                                        BorderThickness="1"
+                                        CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}">
+                                    <Border Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedColor, Converter={x:Static mahConverters:ColorToSolidColorBrushConverter.DefaultInstance}}" CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}" />
                                 </Border>
 
                                 <ContentControl x:Name="PART_NoColorPreview"
@@ -211,7 +221,10 @@
                                                               MinWidth="{DynamicResource MahApps.Font.Size.Content}"
                                                               SharedSizeGroup="Label" />
                                             <ColumnDefinition Width="*" MinWidth="50" />
-                                            <ColumnDefinition Width="Auto" MinWidth="100" />
+                                            <!--  shared, so that the boxes of all three groups stand in one column however wide the widest of them has to be  -->
+                                            <ColumnDefinition Width="Auto"
+                                                              MinWidth="100"
+                                                              SharedSizeGroup="Value" />
                                         </Grid.ColumnDefinitions>
 
                                         <Grid.RowDefinitions>
@@ -223,16 +236,21 @@
                                         <!--  R  -->
                                         <ContentPresenter Grid.Row="0"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelRedChannel}" />
                                         <Slider Grid.Row="0"
                                                 Grid.Column="1"
+                                                mah:ControlsHelper.CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                                                AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelRedChannel}"
                                                 Background="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectedColor, Converter={x:Static mahConverters:ColorChannel2GradientBrushConverter.Default}, ConverterParameter={x:Static mahConverters:ColorChannelType.R}}"
                                                 Style="{DynamicResource MahApps.Styles.Slider.ColorComponent.ARGB}"
                                                 Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=R}" />
                                         <mah:NumericUpDown Grid.Row="0"
                                                            Grid.Column="2"
                                                            Margin="2"
+                                                           AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelRedChannel}"
                                                            Maximum="255"
                                                            Minimum="0"
                                                            Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=R}" />
@@ -240,16 +258,21 @@
                                         <!--  G  -->
                                         <ContentPresenter Grid.Row="1"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelGreenChannel}" />
                                         <Slider Grid.Row="1"
                                                 Grid.Column="1"
+                                                mah:ControlsHelper.CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                                                AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelGreenChannel}"
                                                 Background="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectedColor, Converter={x:Static mahConverters:ColorChannel2GradientBrushConverter.Default}, ConverterParameter={x:Static mahConverters:ColorChannelType.G}}"
                                                 Style="{DynamicResource MahApps.Styles.Slider.ColorComponent.ARGB}"
                                                 Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=G}" />
                                         <mah:NumericUpDown Grid.Row="1"
                                                            Grid.Column="2"
                                                            Margin="2"
+                                                           AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelGreenChannel}"
                                                            Maximum="255"
                                                            Minimum="0"
                                                            Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=G}" />
@@ -257,16 +280,21 @@
                                         <!--  B  -->
                                         <ContentPresenter Grid.Row="2"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelBlueChannel}" />
                                         <Slider Grid.Row="2"
                                                 Grid.Column="1"
+                                                mah:ControlsHelper.CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                                                AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelBlueChannel}"
                                                 Background="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectedColor, Converter={x:Static mahConverters:ColorChannel2GradientBrushConverter.Default}, ConverterParameter={x:Static mahConverters:ColorChannelType.B}}"
                                                 Style="{DynamicResource MahApps.Styles.Slider.ColorComponent.ARGB}"
                                                 Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=B}" />
                                         <mah:NumericUpDown Grid.Row="2"
                                                            Grid.Column="2"
                                                            Margin="2"
+                                                           AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelBlueChannel}"
                                                            Maximum="255"
                                                            Minimum="0"
                                                            Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=B}" />
@@ -278,7 +306,10 @@
                                                               MinWidth="{DynamicResource MahApps.Font.Size.Content}"
                                                               SharedSizeGroup="Label" />
                                             <ColumnDefinition Width="*" MinWidth="50" />
-                                            <ColumnDefinition Width="Auto" MinWidth="100" />
+                                            <!--  shared, so that the boxes of all three groups stand in one column however wide the widest of them has to be  -->
+                                            <ColumnDefinition Width="Auto"
+                                                              MinWidth="100"
+                                                              SharedSizeGroup="Value" />
                                         </Grid.ColumnDefinitions>
 
                                         <Grid.RowDefinitions>
@@ -290,15 +321,20 @@
                                         <!--  H  -->
                                         <ContentPresenter Grid.Row="0"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelHueChannel}" />
                                         <Slider Grid.Row="0"
                                                 Grid.Column="1"
+                                                mah:ControlsHelper.CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                                                AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelHueChannel}"
                                                 Style="{DynamicResource MahApps.Styles.Slider.ColorComponent.Hue}"
                                                 Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Hue, UpdateSourceTrigger=PropertyChanged}" />
                                         <mah:NumericUpDown Grid.Row="0"
                                                            Grid.Column="2"
                                                            Margin="2"
+                                                           AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelHueChannel}"
                                                            Maximum="360"
                                                            Minimum="0"
                                                            StringFormat="0.# °"
@@ -307,16 +343,21 @@
                                         <!--  S  -->
                                         <ContentPresenter Grid.Row="1"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelSaturationChannel}" />
                                         <Slider Grid.Row="1"
                                                 Grid.Column="1"
+                                                mah:ControlsHelper.CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                                                AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelSaturationChannel}"
                                                 Background="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectedHSVColor, Converter={x:Static mahConverters:HSVColorChannel2GradientBrushConverter.Default}, ConverterParameter={x:Static mahConverters:HSVColorChannelType.S}}"
                                                 Style="{DynamicResource MahApps.Styles.Slider.ColorComponent.SV}"
                                                 Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Saturation}" />
                                         <mah:NumericUpDown Grid.Row="1"
                                                            Grid.Column="2"
                                                            Margin="2"
+                                                           AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelSaturationChannel}"
                                                            Interval="0.01"
                                                            Maximum="1"
                                                            Minimum="0"
@@ -326,16 +367,21 @@
                                         <!--  Value  -->
                                         <ContentPresenter Grid.Row="2"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelValueChannel}" />
                                         <Slider Grid.Row="2"
                                                 Grid.Column="1"
+                                                mah:ControlsHelper.CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                                                AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelValueChannel}"
                                                 Background="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectedHSVColor, Converter={x:Static mahConverters:HSVColorChannel2GradientBrushConverter.Default}, ConverterParameter={x:Static mahConverters:HSVColorChannelType.V}}"
                                                 Style="{DynamicResource MahApps.Styles.Slider.ColorComponent.SV}"
                                                 Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Value}" />
                                         <mah:NumericUpDown Grid.Row="2"
                                                            Grid.Column="2"
                                                            Margin="2"
+                                                           AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelValueChannel}"
                                                            Interval="0.01"
                                                            Maximum="1"
                                                            Minimum="0"
@@ -349,22 +395,30 @@
                                                               MinWidth="{DynamicResource MahApps.Font.Size.Content}"
                                                               SharedSizeGroup="Label" />
                                             <ColumnDefinition Width="*" MinWidth="50" />
-                                            <ColumnDefinition Width="Auto" MinWidth="100" />
+                                            <!--  shared, so that the boxes of all three groups stand in one column however wide the widest of them has to be  -->
+                                            <ColumnDefinition Width="Auto"
+                                                              MinWidth="100"
+                                                              SharedSizeGroup="Value" />
                                         </Grid.ColumnDefinitions>
 
                                         <!--  A  -->
                                         <ContentPresenter Grid.Row="0"
                                                           Grid.Column="0"
+                                                          Margin="0 0 5 0"
+                                                          HorizontalAlignment="Right"
                                                           VerticalAlignment="Center"
                                                           Content="{TemplateBinding LabelAlphaChannel}" />
                                         <Slider Grid.Row="0"
                                                 Grid.Column="1"
+                                                mah:ControlsHelper.CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                                                AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelAlphaChannel}"
                                                 Background="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=SelectedColor, Converter={x:Static mahConverters:ColorChannel2GradientBrushConverter.Default}, ConverterParameter={x:Static mahConverters:ColorChannelType.A}}"
                                                 Style="{DynamicResource MahApps.Styles.Slider.ColorComponent.ARGB}"
                                                 Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=A}" />
                                         <mah:NumericUpDown Grid.Row="0"
                                                            Grid.Column="2"
                                                            Margin="2"
+                                                           AutomationProperties.Name="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=LabelAlphaChannel}"
                                                            Maximum="255"
                                                            Minimum="0"
                                                            Value="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=A}" />
@@ -387,6 +441,8 @@
                                 </Grid.ColumnDefinitions>
 
                                 <ContentPresenter Grid.Column="0"
+                                                  Margin="0 0 5 0"
+                                                  HorizontalAlignment="Right"
                                                   VerticalAlignment="Center"
                                                   Content="{TemplateBinding LabelColorName}" />
 
@@ -444,6 +500,45 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!--
+        The canvas of the two Windows sets. What stands on it is a row of boxes and a bar beside each
+        of them, so a set says here what it says about its text box and its up-down box, and it says
+        it in Style.Resources rather than in the application: a lookup from inside a template walks up
+        to the Style.Resources of the templated parent, so the canvas sees it and nothing else does.
+        That is what lets a picker wear a set on its own, without the application having merged it.
+    -->
+    <Style x:Key="MahApps.Styles.ColorCanvas.Win10"
+           BasedOn="{StaticResource MahApps.Styles.ColorCanvas}"
+           TargetType="{x:Type mah:ColorCanvas}">
+        <Style.Resources>
+            <Style BasedOn="{StaticResource MahApps.Styles.TextBox.Win10}" TargetType="{x:Type TextBox}" />
+            <Style BasedOn="{StaticResource MahApps.Styles.NumericUpDown.Win10}" TargetType="{x:Type mah:NumericUpDown}" />
+            <Style x:Key="MahApps.Styles.ColorEyeDropper.ColorCanvas"
+                   BasedOn="{StaticResource MahApps.Styles.ColorEyeDropper.ColorCanvas.Win10}"
+                   TargetType="{x:Type mah:ColorEyeDropper}" />
+        </Style.Resources>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.Win10}" />
+    </Style>
+
+    <!--  WinUI rounds the square, the preview and the bars, the way it rounds the boxes beside them.  -->
+    <Style x:Key="MahApps.Styles.ColorCanvas.WinUI"
+           BasedOn="{StaticResource MahApps.Styles.ColorCanvas}"
+           TargetType="{x:Type mah:ColorCanvas}">
+        <Style.Resources>
+            <Style BasedOn="{StaticResource MahApps.Styles.TextBox.WinUI}" TargetType="{x:Type TextBox}" />
+            <Style BasedOn="{StaticResource MahApps.Styles.NumericUpDown.WinUI}" TargetType="{x:Type mah:NumericUpDown}" />
+            <Style x:Key="MahApps.Styles.ColorEyeDropper.ColorCanvas"
+                   BasedOn="{StaticResource MahApps.Styles.ColorEyeDropper.ColorCanvas.WinUI}"
+                   TargetType="{x:Type mah:ColorEyeDropper}" />
+        </Style.Resources>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
+        <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
+        <Setter Property="mah:ControlsHelper.CornerRadius" Value="{DynamicResource MahApps.CornerRadius.WinUI.Control}" />
     </Style>
 
 </ResourceDictionary>

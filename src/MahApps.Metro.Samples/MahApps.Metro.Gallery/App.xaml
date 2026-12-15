@@ -1,0 +1,22 @@
+﻿<Application x:Class="MahApps.Metro.Gallery.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+
+    <Application.Resources>
+        <!--
+            The gallery wears the WinUI set, the look Windows 11 draws. A sample stands in the
+            default set instead, which ControlExample puts around it, so the code shown under a
+            sample still gives the look shown above it.
+        -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro.Gallery;component/Themes/ControlExample.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro.Gallery;component/Themes/SettingsCard.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.MetroProgressBarPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="ProgressExample"
+                                     Description="A bar for something that knows how far it has got, or with IsIndeterminate for something that only knows it is not finished. Metro and Windows 10 draw that as running dots, which EllipseDiameter and EllipseOffset size and space, the one thing this control has that a plain ProgressBar has not. WinUI has no dots and sends two bars along a line at a stagger instead, so the two say nothing there. Work that has been held up or has gone wrong is said through ProgressBarHelper.ShowPaused and ShowError, in the sets that have a look for it."
+                                     Header="How far along something is">
+                <smtx:XamlDisplay UniqueKey="MetroProgressBar.Value">
+                    <mah:MetroProgressBar x:Name="Bar"
+                                          Width="360"
+                                          HorizontalAlignment="Left"
+                                          Maximum="100"
+                                          Minimum="0"
+                                          Value="42" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

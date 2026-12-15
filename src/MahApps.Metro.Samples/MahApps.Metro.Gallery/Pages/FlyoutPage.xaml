@@ -1,0 +1,52 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.FlyoutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <!--
+        A flyout belongs to a MetroWindow, so it is declared here and hung into the Flyouts of the
+        window when the page is loaded. It sits in a XamlDisplay all the same, which is how the
+        build writes its markup down, and the card below takes it from the key rather than from
+        its own content.
+    -->
+    <UserControl.Resources>
+        <smtx:XamlDisplay x:Key="SideFlyout" UniqueKey="Flyout.Side">
+            <mah:Flyout Width="280"
+                        Header="Settings"
+                        Position="Right"
+                        Theme="Adapt">
+                <StackPanel Margin="16">
+                    <TextBlock Style="{DynamicResource MahApps.Styles.TextBlock}"
+                               Text="A flyout is the place for what a window can do to itself: settings, a filter, the details of whatever is selected."
+                               TextWrapping="Wrap" />
+                    <mah:ToggleSwitch Margin="0 16 0 0" Header="Something to turn" />
+                    <mah:NumericUpDown Margin="0 12 0 0" Value="42" />
+                </StackPanel>
+            </mah:Flyout>
+        </smtx:XamlDisplay>
+
+    </UserControl.Resources>
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="FlyoutExample"
+                                     Description="A panel that slides in over the window, which stays where it is: the place for what a window can do to itself, settings, a filter, the details of whatever is selected. Position says from which edge it comes, Width or Height how far it reaches, and Theme whether it wears the theme of the window, the other one (Inverse), or Dark or Light whatever the window wears. Everything it holds is in the style set you picked."
+                                     Header="A flyout"
+                                     UniqueKey="Flyout.Side">
+                <Button Width="200"
+                        HorizontalAlignment="Left"
+                        Click="OnShow"
+                        Content="Show the flyout" />
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

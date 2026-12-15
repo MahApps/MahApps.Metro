@@ -1,32 +1,37 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controlzEx="urn:controlzex"
+                    xmlns:controlzex="urn:controlzex"
                     xmlns:mah="clr-namespace:MahApps.Metro.Controls"
                     xmlns:mahConverters="clr-namespace:MahApps.Metro.Converters">
-
-    <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.TextBlock.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Themes/Thumb.xaml" />
-    </ResourceDictionary.MergedDictionaries>
 
     <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
     <mahConverters:ThicknessBindingConverter x:Key="ThicknessBindingConverter" />
     <mahConverters:ThicknessToDoubleConverter x:Key="ThicknessToDoubleConverter" />
 
     <ControlTemplate x:Key="MahApps.Templates.MetroWindow" TargetType="{x:Type mah:MetroWindow}">
-        <mah:ClipBorder x:Name="PART_Border"
-                        Margin="{TemplateBinding Padding}"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{Binding Path=GlowColor, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static mahConverters:ColorToSolidColorBrushConverter.DefaultInstance}}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
-                        UseLayoutRounding="True">
+        <Border x:Name="PART_Border"
+                Margin="{TemplateBinding Padding}"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{Binding Path=GlowColor, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static mahConverters:ColorToSolidColorBrushConverter.DefaultInstance}}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                UseLayoutRounding="True">
             <AdornerDecorator UseLayoutRounding="False">
-                <Grid Background="{x:Null}"
+                <Grid x:Name="ContentGrid"
                       LayoutTransform="{Binding LayoutTransform, RelativeSource={RelativeSource TemplatedParent}}"
                       RenderTransform="{Binding RenderTransform, RelativeSource={RelativeSource TemplatedParent}}"
                       SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                       UseLayoutRounding="False">
+                    <Grid.Clip>
+                        <!--  a clip lives in the coordinates of the element it sits on, so it takes the size of this grid and the corners the border leaves over  -->
+                        <MultiBinding Converter="{x:Static mahConverters:ClipGeometryConverter.Instance}">
+                            <Binding ElementName="ContentGrid" Path="ActualWidth" />
+                            <Binding ElementName="ContentGrid" Path="ActualHeight" />
+                            <Binding ElementName="PART_Border" Path="CornerRadius" />
+                            <Binding ElementName="PART_Border" Path="BorderThickness" />
+                            <Binding ElementName="PART_Border" Path="Padding" />
+                        </MultiBinding>
+                    </Grid.Clip>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <!--  icon  -->
@@ -58,7 +63,7 @@
                                         HorizontalContentAlignment="Stretch"
                                         VerticalContentAlignment="Stretch"
                                         Panel.ZIndex="1"
-                                        controlzEx:WindowChrome.IsHitTestVisibleInChrome="True"
+                                        controlzex:WindowChrome.IsHitTestVisibleInChrome="True"
                                         Content="{TemplateBinding Icon}"
                                         ContentTemplate="{TemplateBinding IconTemplate}"
                                         Focusable="False"
@@ -137,6 +142,26 @@
                             <mah:ContentPresenterEx x:Name="PART_ContentPresenter" />
                         </mah:MetroContentControl>
 
+                        <!--
+                            the info bars, over the top of the content and without a ZIndex, so that the cover of a
+                            modal flyout, the flyouts, the overlay and the dialogs, all declared after them, lie over them;
+                            without a title bar the window buttons stand over the content, and the spacer keeps the bars
+                            under them, so that a click on the close button of a bar never reaches the one of the window
+                        -->
+                        <StackPanel x:Name="PART_InfoBarsArea"
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="3"
+                                    VerticalAlignment="Top">
+                            <FrameworkElement x:Name="PART_InfoBarsTitleSpacer"
+                                              Height="{Binding ElementName=PART_WindowButtonCommands, Path=ActualHeight, Mode=OneWay}"
+                                              Visibility="Collapsed" />
+                            <ContentControl x:Name="PART_InfoBars"
+                                            Content="{Binding InfoBars, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                                            Focusable="False"
+                                            IsTabStop="False" />
+                        </StackPanel>
+
                         <!--  disables the main content when a modal flyout is shown  -->
                         <Rectangle Name="PART_FlyoutModal"
                                    Grid.Row="0"
@@ -199,13 +224,13 @@
                     <ResizeGrip x:Name="WindowResizeGrip"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Bottom"
-                                controlzEx:WindowChrome.ResizeGripDirection="BottomRight"
+                                controlzex:WindowChrome.ResizeGripDirection="BottomRight"
                                 IsTabStop="False"
                                 UseLayoutRounding="True"
                                 Visibility="Collapsed" />
                 </Grid>
             </AdornerDecorator>
-        </mah:ClipBorder>
+        </Border>
 
         <ControlTemplate.Triggers>
             <Trigger Property="ShowDialogsOverTitleBar" Value="False">
@@ -221,12 +246,26 @@
                 <Setter TargetName="PART_Flyouts" Property="Panel.ZIndex" Value="6" />
             </Trigger>
 
+            <!--
+                Mica and Tabbed leave the window itself see through, and ClearType needs something
+                opaque under it, so the content brings a fill of its own and the material keeps to
+                where it is meant to be seen, along the title bar and the border. The word that
+                turns the sub pixel rendering back on is said once, by the window, in the style.
+            -->
+            <Trigger Property="controlzex:WindowBackdropManager.CurrentBackdropType" Value="Mica">
+                <Setter TargetName="PART_Content" Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background.Backdrop.Content}" />
+            </Trigger>
+            <Trigger Property="controlzex:WindowBackdropManager.CurrentBackdropType" Value="Tabbed">
+                <Setter TargetName="PART_Content" Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background.Backdrop.Content}" />
+            </Trigger>
+
             <Trigger Property="WindowStyle" Value="None">
                 <Setter TargetName="PART_FlyoutModalDragMoveThumb" Property="Grid.RowSpan" Value="2" />
                 <Setter TargetName="PART_WindowTitleThumb" Property="Grid.RowSpan" Value="2" />
             </Trigger>
             <Trigger Property="ShowTitleBar" Value="False">
                 <Setter TargetName="PART_FlyoutModalDragMoveThumb" Property="Grid.RowSpan" Value="2" />
+                <Setter TargetName="PART_InfoBarsTitleSpacer" Property="Visibility" Value="Visible" />
                 <Setter TargetName="PART_WindowTitleThumb" Property="Grid.RowSpan" Value="2" />
             </Trigger>
             <!--  handle active/inactive state  -->
@@ -260,19 +299,29 @@
     </ControlTemplate>
 
     <ControlTemplate x:Key="MahApps.Templates.MetroWindow.Center" TargetType="{x:Type mah:MetroWindow}">
-        <mah:ClipBorder x:Name="PART_Border"
-                        Margin="{TemplateBinding Padding}"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{Binding Path=GlowColor, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static mahConverters:ColorToSolidColorBrushConverter.DefaultInstance}}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
-                        UseLayoutRounding="True">
+        <Border x:Name="PART_Border"
+                Margin="{TemplateBinding Padding}"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{Binding Path=GlowColor, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static mahConverters:ColorToSolidColorBrushConverter.DefaultInstance}}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                UseLayoutRounding="True">
             <AdornerDecorator UseLayoutRounding="False">
-                <Grid Background="{x:Null}"
+                <Grid x:Name="ContentGrid"
                       LayoutTransform="{Binding LayoutTransform, RelativeSource={RelativeSource TemplatedParent}}"
                       RenderTransform="{Binding RenderTransform, RelativeSource={RelativeSource TemplatedParent}}"
                       SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                       UseLayoutRounding="True">
+                    <Grid.Clip>
+                        <!--  a clip lives in the coordinates of the element it sits on, so it takes the size of this grid and the corners the border leaves over  -->
+                        <MultiBinding Converter="{x:Static mahConverters:ClipGeometryConverter.Instance}">
+                            <Binding ElementName="ContentGrid" Path="ActualWidth" />
+                            <Binding ElementName="ContentGrid" Path="ActualHeight" />
+                            <Binding ElementName="PART_Border" Path="CornerRadius" />
+                            <Binding ElementName="PART_Border" Path="BorderThickness" />
+                            <Binding ElementName="PART_Border" Path="Padding" />
+                        </MultiBinding>
+                    </Grid.Clip>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <!--  icon  -->
@@ -304,7 +353,7 @@
                                         HorizontalContentAlignment="Stretch"
                                         VerticalContentAlignment="Stretch"
                                         Panel.ZIndex="1"
-                                        controlzEx:WindowChrome.IsHitTestVisibleInChrome="True"
+                                        controlzex:WindowChrome.IsHitTestVisibleInChrome="True"
                                         Content="{TemplateBinding Icon}"
                                         ContentTemplate="{TemplateBinding IconTemplate}"
                                         Focusable="False"
@@ -390,6 +439,26 @@
                             <mah:ContentPresenterEx x:Name="PART_ContentPresenter" />
                         </mah:MetroContentControl>
 
+                        <!--
+                            the info bars, over the top of the content and without a ZIndex, so that the cover of a
+                            modal flyout, the flyouts, the overlay and the dialogs, all declared after them, lie over them;
+                            without a title bar the window buttons stand over the content, and the spacer keeps the bars
+                            under them, so that a click on the close button of a bar never reaches the one of the window
+                        -->
+                        <StackPanel x:Name="PART_InfoBarsArea"
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="3"
+                                    VerticalAlignment="Top">
+                            <FrameworkElement x:Name="PART_InfoBarsTitleSpacer"
+                                              Height="{Binding ElementName=PART_WindowButtonCommands, Path=ActualHeight, Mode=OneWay}"
+                                              Visibility="Collapsed" />
+                            <ContentControl x:Name="PART_InfoBars"
+                                            Content="{Binding InfoBars, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                                            Focusable="False"
+                                            IsTabStop="False" />
+                        </StackPanel>
+
                         <!--  disables the main content when a modal flyout is shown  -->
                         <Rectangle Name="PART_FlyoutModal"
                                    Grid.Row="0"
@@ -452,13 +521,13 @@
                     <ResizeGrip x:Name="WindowResizeGrip"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Bottom"
-                                controlzEx:WindowChrome.ResizeGripDirection="BottomRight"
+                                controlzex:WindowChrome.ResizeGripDirection="BottomRight"
                                 IsTabStop="False"
                                 UseLayoutRounding="True"
                                 Visibility="Collapsed" />
                 </Grid>
             </AdornerDecorator>
-        </mah:ClipBorder>
+        </Border>
 
         <ControlTemplate.Resources>
             <Storyboard x:Key="OverlayFastSemiFadeIn"
@@ -491,12 +560,26 @@
                 <Setter TargetName="PART_Flyouts" Property="Panel.ZIndex" Value="6" />
             </Trigger>
 
+            <!--
+                Mica and Tabbed leave the window itself see through, and ClearType needs something
+                opaque under it, so the content brings a fill of its own and the material keeps to
+                where it is meant to be seen, along the title bar and the border. The word that
+                turns the sub pixel rendering back on is said once, by the window, in the style.
+            -->
+            <Trigger Property="controlzex:WindowBackdropManager.CurrentBackdropType" Value="Mica">
+                <Setter TargetName="PART_Content" Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background.Backdrop.Content}" />
+            </Trigger>
+            <Trigger Property="controlzex:WindowBackdropManager.CurrentBackdropType" Value="Tabbed">
+                <Setter TargetName="PART_Content" Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background.Backdrop.Content}" />
+            </Trigger>
+
             <Trigger Property="WindowStyle" Value="None">
                 <Setter TargetName="PART_FlyoutModalDragMoveThumb" Property="Grid.RowSpan" Value="2" />
                 <Setter TargetName="PART_WindowTitleThumb" Property="Grid.RowSpan" Value="2" />
             </Trigger>
             <Trigger Property="ShowTitleBar" Value="False">
                 <Setter TargetName="PART_FlyoutModalDragMoveThumb" Property="Grid.RowSpan" Value="2" />
+                <Setter TargetName="PART_InfoBarsTitleSpacer" Property="Visibility" Value="Visible" />
                 <Setter TargetName="PART_WindowTitleThumb" Property="Grid.RowSpan" Value="2" />
             </Trigger>
             <!--  handle active/inactive state  -->
@@ -574,7 +657,17 @@
             </Setter.Value>
         </Setter>
         <Setter Property="WindowTitleBrush" Value="{DynamicResource MahApps.Brushes.WindowTitle}" />
-        <Setter Property="controlzEx:WindowBackdropManager.BackdropType" Value="Mica" />
+        <!--
+            A material behind the window costs the text its ClearType, since WPF draws no sub pixel
+            rendering onto a surface it can see through, so a window asks for one rather than being
+            given one. What it takes to have both is in the MetroWindow page of the gallery.
+            
+            Even with the word that turns it back on, dark text keeps its ClearType only where it stands
+            on something opaque inside its own layer. Behind a clip, a scroll viewer to begin with, or on
+            a fill that lets something through, it comes out grey in a light theme, while light text in a
+            dark one keeps its colours.
+        -->
+        <Setter Property="controlzex:WindowBackdropManager.BackdropType" Value="None" />
         <Style.Triggers>
             <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Icon, Mode=OneWay, Converter={x:Static mahConverters:IsNullConverter.Instance}}" Value="False">
                 <Setter Property="IconTemplate">
@@ -596,22 +689,64 @@
             <Trigger Property="UseNativeCaptionButtons" Value="True">
                 <Setter Property="GlassFrameThickness" Value="-1" />
             </Trigger>
-            <Trigger Property="controlzEx:WindowBackdropManager.CurrentBackdropType" Value="Acrylic">
+            <Trigger Property="controlzex:WindowBackdropManager.CurrentBackdropType" Value="Acrylic">
                 <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background.Backdrop.Acrylic}" />
                 <Setter Property="GlassFrameThickness" Value="-1" />
             </Trigger>
-            <Trigger Property="controlzEx:WindowBackdropManager.CurrentBackdropType" Value="Auto">
+            <Trigger Property="controlzex:WindowBackdropManager.CurrentBackdropType" Value="Auto">
                 <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background.Backdrop.Auto}" />
                 <Setter Property="GlassFrameThickness" Value="-1" />
             </Trigger>
-            <Trigger Property="controlzEx:WindowBackdropManager.CurrentBackdropType" Value="Mica">
+            <!--  a see through window is where ClearType stops, so the window says it is back on, and every element under it hears that  -->
+            <Trigger Property="controlzex:WindowBackdropManager.CurrentBackdropType" Value="Mica">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="GlassFrameThickness" Value="-1" />
+                <Setter Property="RenderOptions.ClearTypeHint" Value="Enabled" />
             </Trigger>
-            <Trigger Property="controlzEx:WindowBackdropManager.CurrentBackdropType" Value="Tabbed">
+            <Trigger Property="controlzex:WindowBackdropManager.CurrentBackdropType" Value="Tabbed">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="GlassFrameThickness" Value="-1" />
+                <Setter Property="RenderOptions.ClearTypeHint" Value="Enabled" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <!--
+        The windows of the two Windows sets. The content takes the font of the set, and the title the
+        one Windows writes its title bars in, 12 in Segoe UI or in the small cut of Segoe UI Variable.
+        A set hands them out by type, so a window derived from MetroWindow names its style itself.
+    -->
+    <Style x:Key="MahApps.Styles.MetroWindow.Win10" TargetType="{x:Type mah:MetroWindow}">
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.Win10}" />
+        <Setter Property="TextElement.FontSize" Value="{DynamicResource MahApps.Font.Size.Control.Win10}" />
+        <Setter Property="TitleTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock Margin="8 -1 1 0"
+                               VerticalAlignment="Center"
+                               FontFamily="{DynamicResource MahApps.Fonts.Family.Window.Title.Win10}"
+                               FontSize="{DynamicResource MahApps.Font.Size.Window.Title.Win10}"
+                               Text="{TemplateBinding Content}"
+                               TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MahApps.Styles.MetroWindow.WinUI" TargetType="{x:Type mah:MetroWindow}">
+        <Setter Property="FontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control.WinUI}" />
+        <Setter Property="TextElement.FontSize" Value="{DynamicResource MahApps.Font.Size.Control.WinUI}" />
+        <Setter Property="TitleTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock Margin="8 -1 1 0"
+                               VerticalAlignment="Center"
+                               FontFamily="{DynamicResource MahApps.Fonts.Family.Window.Title.WinUI}"
+                               FontSize="{DynamicResource MahApps.Font.Size.Window.Title.WinUI}"
+                               Text="{TemplateBinding Content}"
+                               TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 </ResourceDictionary>

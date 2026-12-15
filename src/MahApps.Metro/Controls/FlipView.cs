@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -14,6 +15,8 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using JetBrains.Annotations;
 using MahApps.Metro.ValueBoxes;
+
+using MahApps.Metro.Automation.Peers;
 
 namespace MahApps.Metro.Controls
 {
@@ -30,8 +33,14 @@ namespace MahApps.Metro.Controls
     [TemplatePart(Name = PART_Index, Type = typeof(ListBox))]
     [StyleTypedProperty(Property = nameof(NavigationButtonStyle), StyleTargetType = typeof(Button))]
     [StyleTypedProperty(Property = nameof(IndexItemContainerStyle), StyleTargetType = typeof(ListBoxItem))]
-    public class FlipView : Selector
+    public partial class FlipView : Selector
     {
+        /// <inheritdoc />
+        protected override AutomationPeer OnCreateAutomationPeer()
+        {
+            return new FlipViewAutomationPeer(this);
+        }
+
         /// <summary>Identifies the <see cref="MouseHoverBorderBrush"/> dependency property.</summary>
         public static readonly DependencyProperty MouseHoverBorderBrushProperty
             = DependencyProperty.Register(nameof(MouseHoverBorderBrush),
@@ -105,6 +114,7 @@ namespace MahApps.Metro.Controls
 
         /// <summary>
         /// Gets or sets a style for the navigation index items.
+        /// Has no effect in the WinUI look, which shows a <see cref="PipsPager"/> instead.
         /// </summary>
         public Style? IndexItemContainerStyle
         {
@@ -202,7 +212,12 @@ namespace MahApps.Metro.Controls
             = DependencyProperty.Register(nameof(Orientation),
                                           typeof(Orientation),
                                           typeof(FlipView),
-                                          new PropertyMetadata(Orientation.Horizontal, (d, e) => ((FlipView)d).DetectControlButtonsStatus()));
+                                          new PropertyMetadata(Orientation.Horizontal, (d, e) =>
+                                              {
+                                                  var flipView = (FlipView)d;
+                                                  flipView.ResetSwipe();
+                                                  flipView.DetectControlButtonsStatus();
+                                              }));
 
         /// <summary>
         /// Gets or sets the orientation of the navigation.
@@ -787,12 +802,17 @@ namespace MahApps.Metro.Controls
         /// </summary>
         public void GoBack()
         {
+            this.GoBack(this.Orientation == Orientation.Horizontal ? this.RightTransition : this.UpTransition);
+        }
+
+        private void GoBack(TransitionType transition)
+        {
             this.allowSelectedIndexChangedCallback = false;
             try
             {
                 if (this.presenter is not null)
                 {
-                    this.presenter.Transition = this.Orientation == Orientation.Horizontal ? this.RightTransition : this.UpTransition;
+                    this.presenter.Transition = transition;
                 }
 
                 if (this.SelectedIndex > 0)
@@ -818,14 +838,19 @@ namespace MahApps.Metro.Controls
         /// </summary>
         public void GoForward()
         {
+            this.GoForward(this.Orientation == Orientation.Horizontal ? this.LeftTransition : this.DownTransition);
+        }
+
+        private void GoForward(TransitionType transition)
+        {
             this.allowSelectedIndexChangedCallback = false;
             try
             {
                 if (this.presenter is not null)
                 {
-                    this.presenter.Transition = this.Orientation == Orientation.Horizontal ? this.LeftTransition : this.DownTransition;
+                    this.presenter.Transition = transition;
                 }
-                
+
                 if (this.SelectedIndex < this.Items.Count - 1)
                 {
                     this.SelectedIndex++;
@@ -860,6 +885,21 @@ namespace MahApps.Metro.Controls
             this.ExecuteWhenLoaded(() => this.DetectControlButtonsStatus(Visibility.Hidden));
         }
 
+        /// <inheritdoc />
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            if (e.Property == TemplateProperty)
+            {
+                // The banner grows from the height its template gives it. While the old template is taken
+                // apart that height is no number any more, and a banner animation still holding it would
+                // throw, so the animations go first. OnTemplateChanged comes too late for that.
+                this.bannerGrid?.BeginAnimation(HeightProperty, null);
+                this.bannerLabel?.BeginAnimation(OpacityProperty, null);
+            }
+
+            base.OnPropertyChanged(e);
+        }
+
         public override void OnApplyTemplate()
         {
             base.OnApplyTemplate();
@@ -870,7 +910,9 @@ namespace MahApps.Metro.Controls
             this.showControlStoryboard = ((Storyboard)this.Template.Resources["ShowControlStoryboard"]).Clone();
             this.hideControlStoryboard = ((Storyboard)this.Template.Resources["HideControlStoryboard"]).Clone();
 
+            this.ResetSwipe();
             this.presenter = this.GetTemplateChild(PART_Presenter) as TransitioningContentControl;
+            this.AttachSwipeTransform();
 
             if (this.indexListBox != null)
             {
@@ -930,6 +972,12 @@ namespace MahApps.Metro.Controls
             if (this.bannerLabel != null)
             {
                 this.bannerLabel.Opacity = this.IsBannerEnabled ? 1d : 0d;
+            }
+
+            // a new template on a flip view that is already up, a change of look for instance, starts with its banner down
+            if (this.loaded)
+            {
+                this.ShowBanner();
             }
 
             this.ExecuteWhenLoaded(() =>

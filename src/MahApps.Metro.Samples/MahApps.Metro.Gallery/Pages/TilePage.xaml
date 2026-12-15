@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.TilePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="TileExample"
+                                     Description="A button the size of a start screen tile, with a title in one corner, whatever you put in it in the middle and a Count beside that, the number that says why the tile is worth a look. Since it is a Button, it has a Command and a Click like any other. Windows 10 draws the medium tile of its start menu, a square of 150 in the accent with the name small in the lower left corner, a line round it under the pointer and a little sinking when pressed. Windows 11 has no tiles any more, so WinUI draws a card instead, the surface its settings and its gallery put a thing to click on, with rounded corners and a fill that darkens under the pointer."
+                                     Header="A tile">
+                <smtx:XamlDisplay UniqueKey="Tile.Title">
+                    <mah:Tile x:Name="Simple"
+                              Title="Downloads"
+                              HorizontalAlignment="Left"
+                              Count="42">
+                        <iconPacks:PackIconMaterial Width="42"
+                                                    Height="42"
+                                                    Margin="0 0 8 0"
+                                                    Kind="DownloadOutline" />
+                    </mah:Tile>
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,49 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.NumericUpDownPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="NumberExample"
+                                     Description="A text box that takes a number and nothing else, with a pair of buttons to step it. StringFormat shows the value the way it is meant, P2 for a share of 0.42 as 42.00 %, and SnapToMultipleOfInterval holds it to a whole number of steps however it was typed. In Windows 10 the box is the text box of that set with the buttons standing in it, which carry no fill of their own until the pointer is over one of them. WinUI rounds the corners and draws the edge along the bottom a touch stronger, turning it into the accent while the caret is in, and its chevrons stand in the quieter of the two text colours until the pointer reaches them. Switched off, every set says so with its colours rather than with a veil over the box."
+                                     Header="A number to step through">
+                <smtx:XamlDisplay UniqueKey="NumericUpDown.Number">
+                    <mah:NumericUpDown x:Name="Number"
+                                       Width="220"
+                                       HorizontalAlignment="Left"
+                                       mah:TextBoxHelper.ClearTextButton="True"
+                                       mah:TextBoxHelper.Watermark="How many"
+                                       Interval="1"
+                                       Maximum="100"
+                                       Minimum="0"
+                                       Value="42" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="TimeSpanExample"
+                                     Description="The same control over a TimeSpan, for how long something runs rather than for a count. Interval is a TimeSpan as well, so the step is fixed wherever the caret stands: 00:00:30 counts in half minutes, 01:00:00 in hours. What is typed is read the way a TimeSpan is written, so a bare number is a count of days."
+                                     Header="A length of time">
+                <smtx:XamlDisplay UniqueKey="NumericUpDown.TimeSpan">
+                    <mah:TimeSpanUpDown x:Name="Duration"
+                                        Width="220"
+                                        HorizontalAlignment="Left"
+                                        mah:TextBoxHelper.ClearTextButton="True"
+                                        Interval="00:00:30"
+                                        Maximum="1.00:00:00"
+                                        Minimum="00:00:00"
+                                        Value="00:30:00" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

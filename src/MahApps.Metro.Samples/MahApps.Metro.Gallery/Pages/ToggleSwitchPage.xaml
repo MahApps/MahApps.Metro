@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.ToggleSwitchPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="SwitchExample"
+                                     Description="A switch for something that takes effect at once, rather than a check box waiting for an OK. Header says what is being switched and IsOn says which way it stands. OnContent and OffContent are what the switch reads beside the knob, so it can say what each side means in its own words, and ContentDirection puts the knob on the other end. Windows 10 draws a pill in outline while it is off and filled with the accent once it is on, with a 10 unit knob. WinUI differs only in the knob: a 12 unit circle that grows to 14 under the pointer and stretches into a pill towards the middle of the track while the button is held."
+                                     Header="On or off">
+                <smtx:XamlDisplay UniqueKey="ToggleSwitch.IsOn">
+                    <mah:ToggleSwitch x:Name="Switch"
+                                      HorizontalAlignment="Left"
+                                      Header="Notifications"
+                                      IsOn="True"
+                                      OffContent="Silent"
+                                      OnContent="Audible" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

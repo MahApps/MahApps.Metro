@@ -1,0 +1,298 @@
+﻿<mah:MetroWindow x:Class="MetroDemo.ExampleWindows.StyleSetsDemo"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                 xmlns:system="clr-namespace:System;assembly=mscorlib"
+                 Title="The three style sets"
+                 Width="1000"
+                 Height="720"
+                 Icon="..\mahapps.metro.logo2.ico"
+                 ShowIconOnTitleBar="True"
+                 WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <ResourceDictionary>
+
+            <Style x:Key="SetHeader" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.SubHeader}" />
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                <Setter Property="Margin" Value="0 0 0 4" />
+            </Style>
+
+            <Style x:Key="SetCaption" TargetType="{x:Type TextBlock}">
+                <Setter Property="Margin" Value="0 0 0 16" />
+                <Setter Property="Opacity" Value="0.75" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+
+            <!--
+                The focus ring of the two Windows sets is drawn three units outside the control it
+                belongs to, and a ScrollViewer clips whatever leaves its viewport, so a control
+                sitting against the edge of a column would lose the side of its ring that hangs
+                over. Four units of room all round is enough for the whole of it.
+            -->
+            <Style x:Key="Column" TargetType="{x:Type ContentControl}">
+                <Setter Property="Margin" Value="4" />
+            </Style>
+
+            <Style x:Key="Row" TargetType="{x:Type StackPanel}">
+                <Setter Property="Margin" Value="0 0 0 14" />
+            </Style>
+
+            <Style x:Key="RowLabel" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="{DynamicResource MahApps.Font.Size.Content}" />
+                <Setter Property="Margin" Value="0 0 0 3" />
+                <Setter Property="Opacity" Value="0.6" />
+            </Style>
+
+            <!--  the same controls in each of the three columns  -->
+            <DataTemplate x:Key="TheSameControls">
+                <StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="Button" />
+                        <Button Content="Launch" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="ToggleButton" />
+                        <ToggleButton Content="Bold" IsChecked="True" />
+                        <ToggleButton Content="Italic" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="SplitButton" />
+                        <mah:SplitButton HorizontalAlignment="Left" SelectedIndex="0">
+                            <x:Array Type="{x:Type system:String}">
+                                <system:String>Launch</system:String>
+                                <system:String>Launch and wait</system:String>
+                                <system:String>Launch in 42 seconds</system:String>
+                            </x:Array>
+                        </mah:SplitButton>
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="DropDownButton" />
+                        <mah:DropDownButton HorizontalAlignment="Left" Content="Export">
+                            <mah:DropDownButton.Items>
+                                <MenuItem Header="As a picture" />
+                                <MenuItem Header="As a table" />
+                                <Separator />
+                                <MenuItem Header="As it is" />
+                            </mah:DropDownButton.Items>
+                        </mah:DropDownButton>
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="Menu" />
+                        <Menu HorizontalAlignment="Left">
+                            <MenuItem Header="_File">
+                                <MenuItem Header="New" InputGestureText="Ctrl+N" />
+                                <MenuItem Header="Open" InputGestureText="Ctrl+O" />
+                                <Separator />
+                                <MenuItem Header="Export as">
+                                    <MenuItem Header="PDF" />
+                                    <MenuItem Header="HTML" />
+                                </MenuItem>
+                                <MenuItem Header="Print"
+                                          InputGestureText="Ctrl+P"
+                                          IsEnabled="False" />
+                            </MenuItem>
+                            <MenuItem Header="_View">
+                                <MenuItem Header="Word wrap"
+                                          IsCheckable="True"
+                                          IsChecked="True" />
+                                <MenuItem Header="Show line numbers" IsCheckable="True" />
+                            </MenuItem>
+                            <MenuItem Header="_Help">
+                                <MenuItem Header="About" />
+                            </MenuItem>
+                        </Menu>
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="TextBox" />
+                        <TextBox mah:TextBoxHelper.ClearTextButton="True"
+                                 mah:TextBoxHelper.Watermark="Type a name"
+                                 Text="Konrad Zuse" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="ComboBox" />
+                        <ComboBox SelectedIndex="1">
+                            <ComboBoxItem Content="Warp 1" />
+                            <ComboBoxItem Content="Warp 6" />
+                            <ComboBoxItem Content="Warp 9.975" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="ListBox" />
+                        <ListBox SelectedIndex="1">
+                            <ListBoxItem Content="Enterprise" />
+                            <ListBoxItem Content="Voyager" />
+                            <ListBoxItem Content="Defiant" />
+                        </ListBox>
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="AutoSuggestBox" />
+                        <mah:AutoSuggestBox mah:TextBoxHelper.ClearTextButton="True"
+                                            mah:TextBoxHelper.Watermark="Search a control"
+                                            Text="Konrad Zuse" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="MultiSelectionComboBox" />
+                        <mah:MultiSelectionComboBox mah:TextBoxHelper.Watermark="Pick a ship or two" SelectionMode="Multiple">
+                            <system:String>Enterprise</system:String>
+                            <system:String>Voyager</system:String>
+                            <system:String>Defiant</system:String>
+                        </mah:MultiSelectionComboBox>
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="HotKeyBox" />
+                        <mah:HotKeyBox mah:TextBoxHelper.ClearTextButton="True"
+                                       mah:TextBoxHelper.Watermark="Press a shortcut"
+                                       AreModifierKeysRequired="True" />
+                    </StackPanel>
+
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="ColorPicker" />
+                        <mah:ColorPicker mah:TextBoxHelper.ClearTextButton="True"
+                                         mah:TextBoxHelper.Watermark="Pick a colour"
+                                         SelectedColor="SteelBlue" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="DatePicker" />
+                        <DatePicker mah:TextBoxHelper.ClearTextButton="True" SelectedDate="{x:Static system:DateTime.Now}" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="NumericUpDown" />
+                        <mah:NumericUpDown Value="42" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="CheckBox" />
+                        <CheckBox Content="On" IsChecked="True" />
+                        <CheckBox Content="Off" />
+                        <CheckBox Content="Neither"
+                                  IsChecked="{x:Null}"
+                                  IsThreeState="True" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="RadioButton" />
+                        <RadioButton Content="This one" IsChecked="True" />
+                        <RadioButton Content="Or this one" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="Slider" />
+                        <Slider Maximum="100" Value="42" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="RangeSlider" />
+                        <mah:RangeSlider LowerValue="20"
+                                         Maximum="100"
+                                         Minimum="0"
+                                         UpperValue="65" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="Expander" />
+                        <Expander Header="What is in here" IsExpanded="True">
+                            <TextBlock Text="42 of them, and room for more." TextWrapping="Wrap" />
+                        </Expander>
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="ToggleSwitch" />
+                        <mah:ToggleSwitch IsOn="True"
+                                          OffContent="Off"
+                                          OnContent="On" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="ProgressBar" />
+                        <ProgressBar Value="42" />
+                        <ProgressBar Margin="0 12 0 0" IsIndeterminate="True" />
+                        <ProgressBar Margin="0 12 0 0"
+                                     mah:ProgressBarHelper.ShowError="True"
+                                     Value="42" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="MetroProgressBar" />
+                        <mah:MetroProgressBar Value="42" />
+                        <mah:MetroProgressBar Margin="0 12 0 0" IsIndeterminate="True" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Row}">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="ProgressRing" />
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <mah:ProgressRing VerticalAlignment="Center" />
+                            <mah:ProgressRing Margin="16 0 0 0"
+                                              VerticalAlignment="Center"
+                                              IsIndeterminate="False"
+                                              Value="42" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </DataTemplate>
+
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <!--  the three headings hold their place while the controls under them scroll  -->
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  the default set, which is what the window already has  -->
+        <StackPanel Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="0 0 16 0">
+            <TextBlock Style="{StaticResource SetHeader}" Text="Default" />
+            <TextBlock Style="{StaticResource SetCaption}" Text="Styles/Controls.xaml, the look the library has always drawn." />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1"
+                      Grid.Column="0"
+                      Margin="0 0 16 0"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <ContentControl ContentTemplate="{StaticResource TheSameControls}" Style="{StaticResource Column}" />
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="0 0 16 0">
+            <TextBlock Style="{StaticResource SetHeader}" Text="Win10" />
+            <TextBlock Style="{StaticResource SetCaption}" Text="Styles/Win10/Controls.xaml, merged into this column alone." />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1"
+                      Grid.Column="1"
+                      Margin="0 0 16 0"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <ContentControl ContentTemplate="{StaticResource TheSameControls}" Style="{StaticResource Column}">
+                <ContentControl.Resources>
+                    <ResourceDictionary>
+                        <ResourceDictionary.MergedDictionaries>
+                            <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Win10/Controls.xaml" />
+                        </ResourceDictionary.MergedDictionaries>
+                    </ResourceDictionary>
+                </ContentControl.Resources>
+            </ContentControl>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="0" Grid.Column="2">
+            <TextBlock Style="{StaticResource SetHeader}" Text="WinUI" />
+            <TextBlock Style="{StaticResource SetCaption}" Text="Styles/WinUI/Controls.xaml, which stands on the Win10 one." />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1"
+                      Grid.Column="2"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <ContentControl ContentTemplate="{StaticResource TheSameControls}" Style="{StaticResource Column}">
+                <ContentControl.Resources>
+                    <ResourceDictionary>
+                        <ResourceDictionary.MergedDictionaries>
+                            <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/WinUI/Controls.xaml" />
+                        </ResourceDictionary.MergedDictionaries>
+                    </ResourceDictionary>
+                </ContentControl.Resources>
+            </ContentControl>
+        </ScrollViewer>
+
+    </Grid>
+</mah:MetroWindow>

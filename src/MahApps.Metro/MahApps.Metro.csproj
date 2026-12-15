@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
     <!-- Project properties -->
     <PropertyGroup>
@@ -15,6 +15,7 @@
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageProjectUrl>https://github.com/MahApps/MahApps.Metro</PackageProjectUrl>
         <PackageIcon>mahapps.metro.logo.png</PackageIcon>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>WPF;UI;Metro;Modern;Material;XAML;Toolkit;Library;.NET;OSS;OpenSource</PackageTags>
         <PackageReleaseNotes>https://github.com/MahApps/MahApps.Metro/releases</PackageReleaseNotes>
         <RepositoryUrl>https://github.com/MahApps/MahApps.Metro.git</RepositoryUrl>
@@ -48,6 +49,10 @@
             <Pack>True</Pack>
             <PackagePath></PackagePath>
         </None>
+        <None Include="README.md">
+            <Pack>True</Pack>
+            <PackagePath></PackagePath>
+        </None>
     </ItemGroup>
 
     <ItemGroup>
@@ -66,9 +71,18 @@
           <AutoGen>True</AutoGen>
           <DependentUpon>MultiSelectionComboBox.resx</DependentUpon>
         </Compile>
+        <Compile Update="Lang\Automation.Designer.cs">
+          <DesignTime>True</DesignTime>
+          <AutoGen>True</AutoGen>
+          <DependentUpon>Automation.resx</DependentUpon>
+        </Compile>
         <EmbeddedResource Update="Lang\ColorNames.resx">
             <Generator>ResXFileCodeGenerator</Generator>
             <LastGenOutput>ColorNames.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <EmbeddedResource Update="Lang\Automation.resx">
+          <Generator>PublicResXFileCodeGenerator</Generator>
+          <LastGenOutput>Automation.Designer.cs</LastGenOutput>
         </EmbeddedResource>
         <EmbeddedResource Update="Lang\MultiSelectionComboBox.resx">
           <Generator>PublicResXFileCodeGenerator</Generator>
@@ -76,11 +90,58 @@
         </EmbeddedResource>
     </ItemGroup>
 
+    <!--
+        Every dictionary named here is combined into one, Themes\Styles.xaml, so the library carries
+        one compiled dictionary instead of eighty odd and a resource is found in one step instead of
+        by walking a tree of merged ones. XAMLTools works the order out itself from what each
+        dictionary takes from the others, so the list below is a set and not a sequence.
+        Styles\Fonts.xaml stays out of it, because an application merges that one by name.
+    -->
+    <PropertyGroup>
+        <FilesForXamlCombine>Styles\Controls.*.xaml;Themes\*.xaml;Themes\ColorPicker\*.xaml;Themes\Dialogs\*.xaml</FilesForXamlCombine>
+        <!--
+            In Release the dictionaries that went into the combined one are dropped from the pages of
+            the assembly, which is the point of combining them. In Debug they stay, so that the
+            designer still has something to show and the files can be worked on one at a time. What
+            the application merges is Themes\Styles.xaml either way, so the pages that stay are
+            carried along unused.
+        -->
+        <RemoveXAMLCombineItemsFromPages Condition="'$(Configuration)' != 'Debug'">true</RemoveXAMLCombineItemsFromPages>
+        <RemoveXAMLCombineItemsFromPages Condition="'$(Configuration)' == 'Debug'">false</RemoveXAMLCombineItemsFromPages>
+    </PropertyGroup>
+
     <ItemGroup>
+        <XAMLCombineItems Include="$(FilesForXamlCombine)" Exclude="Themes\Generic.xaml;Themes\Styles.xaml">
+            <TargetFile>Themes\Styles.xaml</TargetFile>
+            <Visible>False</Visible>
+        </XAMLCombineItems>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!--
+            What every theme of one base colour shares goes into Styles\ThemeBase\Light.xaml and
+            Dark.xaml, which each theme merges. It sits in a folder of its own, outside one named
+            themes, so ControlzEx does not load it while it looks for themes.
+        -->
+        <XAMLColorSchemeGeneratorItems Include="Styles\ThemeBase\Theme.Base.Template.xaml">
+            <ParametersFile>Styles\ThemeBase\GeneratorParameters.Base.json</ParametersFile>
+            <OutputPath>Styles\ThemeBase</OutputPath>
+        </XAMLColorSchemeGeneratorItems>
         <XAMLColorSchemeGeneratorItems Include="Styles\Themes\Theme.Template.xaml">
             <ParametersFile>Styles\Themes\GeneratorParameters.json</ParametersFile>
             <OutputPath>Styles\Themes</OutputPath>
         </XAMLColorSchemeGeneratorItems>
     </ItemGroup>
+
+    <!--
+        The template and the parameters of the themes go into the assembly, since a theme made at
+        run time is generated from them. The base is merged by that theme as it is built, so its
+        inputs would only add weight.
+    -->
+    <Target Name="RemoveThemeBaseGeneratorInputs" BeforeTargets="PrepareResourceNames">
+        <ItemGroup>
+            <EmbeddedResource Remove="Styles\ThemeBase\Theme.Base.Template.xaml;Styles\ThemeBase\GeneratorParameters.Base.json" />
+        </ItemGroup>
+    </Target>
 
 </Project>

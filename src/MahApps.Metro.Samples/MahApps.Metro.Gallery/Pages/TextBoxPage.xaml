@@ -1,0 +1,88 @@
+﻿<UserControl x:Class="MahApps.Metro.Gallery.Pages.TextBoxPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MahApps.Metro.Gallery.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
+             d:DesignHeight="600"
+             d:DesignWidth="900"
+             mc:Ignorable="d">
+
+    <ScrollViewer Padding="24 8 24 24" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <controls:ControlExample x:Name="PlainExample"
+                                     Description="Every text box is styled without any markup on your side, and everything beyond that comes from TextBoxHelper: the watermark that stands in the empty box, the floating one that moves above the text and stays there, and the button. The button is there when the clear button is switched on or when a command of your own is set, and it is 22 units wide in Metro unless told otherwise. The set decides the rest. Windows 10 gives the box a fill darker than the page and a two-unit frame all the way round, and turns it white with the accent around it once the caret is in. WinUI is nearly the opposite: a light translucent fill, a border you have to look for that is a touch stronger along its bottom edge, and with the caret a solid fill, a line of accent underneath and rounded corners. In both the clear button behaves the way the UWP box does, there only while the caret is in and something is written."
+                                     Header="The box you get">
+                <smtx:XamlDisplay UniqueKey="TextBox.Plain">
+                    <TextBox x:Name="Plain"
+                             Width="260"
+                             HorizontalAlignment="Left"
+                             mah:TextBoxHelper.ClearTextButton="True"
+                             mah:TextBoxHelper.Watermark="What are you looking for" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="SearchExample"
+                                     Description="The search box is the text box with a magnifier in the button and the library's own search command behind it. The command carries the box as its parameter, so a handler of your own gets the control without anything being passed to it. It is asked for as MahApps.Styles.TextBox.Search, and the two Windows sets hand over their own under that key, with the query button of the UWP AutoSuggestBox: the Find glyph of the symbol font, there all the time rather than only while something is written."
+                                     Header="The search box">
+                <smtx:XamlDisplay UniqueKey="TextBox.Search">
+                    <TextBox x:Name="Search"
+                             Width="260"
+                             HorizontalAlignment="Left"
+                             mah:TextBoxHelper.Watermark="Search"
+                             Style="{DynamicResource MahApps.Styles.TextBox.Search}" />
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="ButtonsExample"
+                                     Description="Beside the clear button the box takes buttons of your own, written into TextBoxHelper.Buttons. Each one is a MahApps TextBoxButton, which is a Button and nothing else, so it carries the content, the command and the tool tip a button carries, and what it looks like comes from the box it stands in. ButtonsPlacement says which side of the clear button they stand on, and ButtonsAlignment moves the whole row to the other side of the text and keeps that order while it does. In the two Windows sets the clear button is drawn only while the caret is in the box, so put it there before you look for what the first two options did to it."
+                                     Header="Buttons of your own">
+                <smtx:XamlDisplay UniqueKey="TextBox.Buttons">
+                    <TextBox x:Name="Buttons"
+                             Width="260"
+                             HorizontalAlignment="Left"
+                             mah:TextBoxHelper.ClearTextButton="True"
+                             mah:TextBoxHelper.Watermark="Where the files are"
+                             Text="C:\Reports\42">
+                        <mah:TextBoxHelper.Buttons>
+                            <mah:TextBoxButtonCollection>
+                                <mah:TextBoxButton ToolTip="Pick a folder">
+                                    <iconPacks:PackIconMaterial Width="14"
+                                                                Height="14"
+                                                                Kind="FolderOpenOutline" />
+                                </mah:TextBoxButton>
+                                <mah:TextBoxButton ToolTip="Look inside it">
+                                    <iconPacks:PackIconMaterial Width="14"
+                                                                Height="14"
+                                                                Kind="Magnify" />
+                                </mah:TextBoxButton>
+                            </mah:TextBoxButtonCollection>
+                        </mah:TextBoxHelper.Buttons>
+                    </TextBox>
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+            <controls:ControlExample x:Name="RichExample"
+                                     Description="A RichTextBox is styled to match, watermark and button and all, in the look of the chosen set. The clearing goes through the library&apos;s own command, so it works here the way it works on a text box, and the command parameter is the control itself. In the Windows 10 set it is the text box of that set with room for as many lines as you give it, and since UWP draws no button on its rich box at all, the one here is the clear button of the library. In WinUI it has the translucent fill, the stronger line along the bottom edge and the rounded corners, with the text clipped to those corners rather than running over them."
+                                     Header="The rich one">
+                <smtx:XamlDisplay UniqueKey="TextBox.Rich">
+                    <RichTextBox x:Name="Rich"
+                                 Width="260"
+                                 Height="80"
+                                 HorizontalAlignment="Left"
+                                 mah:TextBoxHelper.ClearTextButton="True"
+                                 mah:TextBoxHelper.Watermark="Write something here">
+                        <FlowDocument>
+                            <Paragraph>42 ways to say the same thing, and this is one of them.</Paragraph>
+                        </FlowDocument>
+                    </RichTextBox>
+                </smtx:XamlDisplay>
+            </controls:ControlExample>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

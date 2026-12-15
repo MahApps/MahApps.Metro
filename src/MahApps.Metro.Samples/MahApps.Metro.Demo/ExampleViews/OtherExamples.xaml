@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:MetroDemo"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:models="clr-namespace:MetroDemo.Models"
              xmlns:mx="clr-namespace:MetroDemo.Markup"
              xmlns:vc="clr-namespace:MetroDemo.ValueConverter"
              d:DataContext="{d:DesignInstance local:MainWindowViewModel}"
@@ -16,15 +17,32 @@
     <UserControl.Resources>
         <ResourceDictionary>
 
-            <!--  better results for this examples  -->
-            <Style BasedOn="{StaticResource {x:Type mah:TransitioningContentControl}}" TargetType="{x:Type mah:TransitioningContentControl}">
-                <Setter Property="RenderOptions.ClearTypeHint" Value="Enabled" />
-                <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
-                <Setter Property="TextOptions.TextRenderingMode" Value="ClearType" />
-            </Style>
-
             <DataTemplate x:Key="ImageDataTemplate" x:Shared="False">
                 <Image Source="{Binding Mode=OneWay, FallbackValue={x:Static DependencyProperty.UnsetValue}, Converter={mah:NullToUnsetValueConverter}}" Stretch="Fill" />
+            </DataTemplate>
+
+            <!--  A FlipViewItem inside the item template is where an item out of a source names its own banner.  -->
+            <DataTemplate x:Key="GalleryDataTemplate" DataType="{x:Type models:Photo}">
+                <mah:FlipViewItem Background="#FF202020"
+                                  BannerText="{Binding Title, Mode=OneWay}"
+                                  BorderThickness="0">
+                    <Grid>
+                        <!--  Uniform, so a picture is shown whole rather than cropped to the frame, whatever shape it is  -->
+                        <Image Source="{Binding Image, Mode=OneWay}" Stretch="Uniform" />
+                        <!--  along the top, because the banner of the FlipView has the bottom  -->
+                        <Border Padding="14 12 14 18" VerticalAlignment="Top">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="#CC000000" />
+                                    <GradientStop Offset="1" Color="#00000000" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Foreground="White"
+                                       Text="{Binding Caption, Mode=OneWay}"
+                                       TextWrapping="Wrap" />
+                        </Border>
+                    </Grid>
+                </mah:FlipViewItem>
             </DataTemplate>
 
         </ResourceDictionary>
@@ -32,82 +50,151 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition />
-            <ColumnDefinition />
+            <ColumnDefinition Width="*" MaxWidth="500" />
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition />
-            <RowDefinition />
-        </Grid.RowDefinitions>
 
-        <StackPanel Grid.Column="0">
-            <Label Content="Transitions" Style="{DynamicResource DescriptionHeaderStyle}" />
-            <mah:TransitioningContentControl x:Name="transitioning"
-                                             Width="250"
-                                             Height="50"
-                                             Margin="0 10 0 0"
-                                             Transition="Down" />
-            <mah:TransitioningContentControl x:Name="customTransitioning"
-                                             Width="250"
-                                             Height="50"
-                                             Margin="0 10 0 0"
-                                             Transition="Custom">
-                <mah:TransitioningContentControl.CustomVisualStates>
-                    <VisualState x:Name="CustomTransition">
-                        <Storyboard>
-                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00"
-                                                           Storyboard.TargetName="CurrentContentPresentationSite"
-                                                           Storyboard.TargetProperty="(UIElement.Opacity)">
-                                <SplineDoubleKeyFrame KeyTime="00:00:00" Value="0" />
-                                <SplineDoubleKeyFrame KeyTime="00:00:00.700" Value="1" />
-                            </DoubleAnimationUsingKeyFrames>
-                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00"
-                                                           Storyboard.TargetName="PreviousContentPresentationSite"
-                                                           Storyboard.TargetProperty="(UIElement.Opacity)">
-                                <SplineDoubleKeyFrame KeyTime="00:00:00" Value="1" />
-                                <SplineDoubleKeyFrame KeyTime="00:00:00.700" Value="0" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </VisualState>
-                </mah:TransitioningContentControl.CustomVisualStates>
-            </mah:TransitioningContentControl>
-            <mah:TransitioningContentControl x:Name="SecondcustomTransitioning"
-                                             Width="250"
-                                             Height="50"
-                                             Margin="0 10 0 0"
-                                             CustomVisualStatesName="SecondCustomTransition"
-                                             Transition="Custom">
-                <mah:TransitioningContentControl.CustomVisualStates>
-                    <VisualState x:Name="SecondCustomTransition">
-                        <Storyboard>
-                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00"
-                                                           Storyboard.TargetName="CurrentContentPresentationSite"
-                                                           Storyboard.TargetProperty="(UIElement.Opacity)">
-                                <SplineDoubleKeyFrame KeyTime="00:00:00" Value="0" />
-                                <SplineDoubleKeyFrame KeyTime="00:00:00.5" Value="0" />
-                                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1">
-                                    <EasingDoubleKeyFrame.EasingFunction>
-                                        <SineEase />
-                                    </EasingDoubleKeyFrame.EasingFunction>
-                                </EasingDoubleKeyFrame>
-                            </DoubleAnimationUsingKeyFrames>
-                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00"
-                                                           Storyboard.TargetName="PreviousContentPresentationSite"
-                                                           Storyboard.TargetProperty="(UIElement.Opacity)">
-                                <SplineDoubleKeyFrame KeyTime="00:00:00" Value="1" />
-                                <SplineDoubleKeyFrame KeyTime="00:00:00.5" Value="0" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </VisualState>
-                </mah:TransitioningContentControl.CustomVisualStates>
-            </mah:TransitioningContentControl>
+        <StackPanel Grid.Column="0" Margin="0 0 20 0">
+
+            <Label Content="Context menu" Style="{DynamicResource DescriptionHeaderStyle}" />
+
+            <TextBlock Margin="0 4 0 8"
+                       Text="A ContextMenu takes the MahApps look from the implicit style, with the icon column, the input gesture column and the check mark the templates bring along. Both areas below carry the same menu and differ only in what is set on the ContextMenu itself."
+                       TextWrapping="Wrap" />
+
+            <Border Height="110"
+                    Padding="8"
+                    Background="{DynamicResource MahApps.Brushes.Gray10}"
+                    BorderBrush="{DynamicResource MahApps.Brushes.Gray7}"
+                    BorderThickness="1">
+                <Border.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Cut" InputGestureText="Ctrl+X">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="ContentCut" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="Copy" InputGestureText="Ctrl+C">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="ContentCopy" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="Paste" InputGestureText="Ctrl+V">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="ContentPaste" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem Header="Show line numbers"
+                                  IsCheckable="True"
+                                  IsChecked="True" />
+                        <MenuItem Header="Word wrap" IsCheckable="True" />
+                        <Separator />
+                        <MenuItem Header="Open with">
+                            <MenuItem Header="Editor" />
+                            <MenuItem Header="Browser" />
+                            <Separator />
+                            <MenuItem Header="Choose another app" />
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem Header="Delete"
+                                  InputGestureText="Del"
+                                  IsEnabled="False">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="DeleteOutline" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="Properties" InputGestureText="Alt+Enter" />
+                    </ContextMenu>
+                </Border.ContextMenu>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <iconPacks:PackIconMaterial Width="24"
+                                                Height="24"
+                                                HorizontalAlignment="Center"
+                                                Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                                Kind="CursorDefaultClickOutline" />
+                    <TextBlock Margin="0 6 0 0"
+                               HorizontalAlignment="Center"
+                               FontWeight="Bold"
+                               Text="Right click here" />
+                    <TextBlock HorizontalAlignment="Center"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                               Text="square corners, drop shadow" />
+                </StackPanel>
+            </Border>
+
+            <Border Height="110"
+                    Margin="0 8 0 0"
+                    Padding="8"
+                    mah:ControlsHelper.CornerRadius="8"
+                    Background="{DynamicResource MahApps.Brushes.Gray10}"
+                    BorderBrush="{DynamicResource MahApps.Brushes.Gray7}"
+                    BorderThickness="1">
+                <Border.ContextMenu>
+                    <ContextMenu mah:ControlsHelper.CornerRadius="8" HasDropShadow="False">
+                        <MenuItem Header="Cut" InputGestureText="Ctrl+X">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="ContentCut" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="Copy" InputGestureText="Ctrl+C">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="ContentCopy" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="Paste" InputGestureText="Ctrl+V">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="ContentPaste" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem Header="Show line numbers"
+                                  IsCheckable="True"
+                                  IsChecked="True" />
+                        <MenuItem Header="Word wrap" IsCheckable="True" />
+                        <Separator />
+                        <MenuItem Header="Open with">
+                            <MenuItem Header="Editor" />
+                            <MenuItem Header="Browser" />
+                            <Separator />
+                            <MenuItem Header="Choose another app" />
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem Header="Delete"
+                                  InputGestureText="Del"
+                                  IsEnabled="False">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="DeleteOutline" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="Properties" InputGestureText="Alt+Enter" />
+                    </ContextMenu>
+                </Border.ContextMenu>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <iconPacks:PackIconMaterial Width="24"
+                                                Height="24"
+                                                HorizontalAlignment="Center"
+                                                Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                                Kind="CursorDefaultClickOutline" />
+                    <TextBlock Margin="0 6 0 0"
+                               HorizontalAlignment="Center"
+                               FontWeight="Bold"
+                               Text="Right click here" />
+                    <TextBlock HorizontalAlignment="Center"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                               Text="mah:ControlsHelper.CornerRadius 8, no drop shadow" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Margin="0 12 0 4"
+                       Text="A TextBox brings its own menu from the MahApps.TextBox.ContextMenu resource."
+                       TextWrapping="Wrap" />
+
+            <TextBox mah:TextBoxHelper.Watermark="Right click for Cut, Copy and Paste" Text="Select a word in here and right click it" />
+
         </StackPanel>
 
-        <StackPanel Grid.Row="0"
-                    Grid.RowSpan="2"
-                    Grid.Column="1"
-                    Grid.ColumnSpan="2">
+        <StackPanel Grid.Column="1">
             <Label Content="FlipView" Style="{DynamicResource DescriptionHeaderStyle}" />
 
             <StackPanel Orientation="Horizontal">
@@ -140,6 +227,12 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
@@ -177,13 +270,85 @@
                           Margin="2"
                           ItemsSource="{Binding Source={mx:EnumBindingSource {x:Type mah:NavigationIndexPlacement}}, Mode=OneTime}"
                           SelectedValue="{Binding ElementName=FlipView1st, Path=IndexPlacement, FallbackValue={x:Static mah:NavigationIndexPlacement.Bottom}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                <Label Grid.Row="3"
+                       Grid.Column="0"
+                       Content="Navigation Index Horizontal Alignment" />
+                <ComboBox x:Name="IndexHorizontalAlignment"
+                          Grid.Row="3"
+                          Grid.Column="1"
+                          Width="120"
+                          Margin="2"
+                          ItemsSource="{Binding Source={mx:EnumBindingSource {x:Type HorizontalAlignment}}, Mode=OneTime}"
+                          SelectedValue="{Binding ElementName=FlipView1st, Path=IndexHorizontalAlignment, FallbackValue={x:Static HorizontalAlignment.Center}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          ToolTip="Only used when the index sits on the top or the bottom side" />
+
+                <Label Grid.Row="4"
+                       Grid.Column="0"
+                       Content="Navigation Index Vertical Alignment" />
+                <ComboBox x:Name="IndexVerticalAlignment"
+                          Grid.Row="4"
+                          Grid.Column="1"
+                          Width="120"
+                          Margin="2"
+                          ItemsSource="{Binding Source={mx:EnumBindingSource {x:Type VerticalAlignment}}, Mode=OneTime}"
+                          SelectedValue="{Binding ElementName=FlipView1st, Path=IndexVerticalAlignment, FallbackValue={x:Static VerticalAlignment.Center}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          ToolTip="Only used when the index sits on the left or the right side" />
+
+                <Label Grid.Row="5"
+                       Grid.Column="0"
+                       Content="Left Transition" />
+                <ComboBox x:Name="LeftTransition"
+                          Grid.Row="5"
+                          Grid.Column="1"
+                          Width="120"
+                          Margin="2"
+                          ItemsSource="{Binding Source={mx:EnumBindingSource {x:Type mah:TransitionType}}, Mode=OneTime}"
+                          SelectedValue="{Binding ElementName=FlipView1st, Path=LeftTransition, FallbackValue={x:Static mah:TransitionType.LeftReplace}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          ToolTip="Used when moving forward while the orientation is horizontal" />
+
+                <Label Grid.Row="6"
+                       Grid.Column="0"
+                       Content="Right Transition" />
+                <ComboBox x:Name="RightTransition"
+                          Grid.Row="6"
+                          Grid.Column="1"
+                          Width="120"
+                          Margin="2"
+                          ItemsSource="{Binding Source={mx:EnumBindingSource {x:Type mah:TransitionType}}, Mode=OneTime}"
+                          SelectedValue="{Binding ElementName=FlipView1st, Path=RightTransition, FallbackValue={x:Static mah:TransitionType.RightReplace}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          ToolTip="Used when moving back while the orientation is horizontal" />
+
+                <Label Grid.Row="7"
+                       Grid.Column="0"
+                       Content="Down Transition" />
+                <ComboBox x:Name="DownTransition"
+                          Grid.Row="7"
+                          Grid.Column="1"
+                          Width="120"
+                          Margin="2"
+                          ItemsSource="{Binding Source={mx:EnumBindingSource {x:Type mah:TransitionType}}, Mode=OneTime}"
+                          SelectedValue="{Binding ElementName=FlipView1st, Path=DownTransition, FallbackValue={x:Static mah:TransitionType.Down}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          ToolTip="Used when moving forward while the orientation is vertical" />
+
+                <Label Grid.Row="8"
+                       Grid.Column="0"
+                       Content="Up Transition" />
+                <ComboBox x:Name="UpTransition"
+                          Grid.Row="8"
+                          Grid.Column="1"
+                          Width="120"
+                          Margin="2"
+                          ItemsSource="{Binding Source={mx:EnumBindingSource {x:Type mah:TransitionType}}, Mode=OneTime}"
+                          SelectedValue="{Binding ElementName=FlipView1st, Path=UpTransition, FallbackValue={x:Static mah:TransitionType.Up}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          ToolTip="Used when moving back while the orientation is vertical" />
             </Grid>
 
             <mah:FlipView x:Name="FlipView1st"
                           Height="200"
+                          MaxWidth="560"
                           Margin="0 0 5 0"
                           Foreground="{DynamicResource MahApps.Brushes.ThemeBackground}"
-                          IndexHorizontalAlignment="Right"
                           IndexPlacement="TopOverItem"
                           ShowIndex="True">
                 <mah:FlipView.Items>
@@ -231,14 +396,18 @@
 
             <Separator Margin="0 5" />
 
+            <TextBlock Margin="0 4 0 8"
+                       Text="The one above has its items written out one by one, each a FlipViewItem naming its own banner. The gallery below takes its items from a source instead, so the banner is named by a FlipViewItem inside the item template, and the line over the picture comes from the same object."
+                       TextWrapping="Wrap" />
+
+            <!--  the height follows the width, so the gallery keeps its shape as the window is resized  -->
             <mah:FlipView x:Name="FlipView2nd"
-                          Height="300"
+                          Height="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth, Converter={vc:AspectRatioConverter Ratio=0.75}}"
+                          MaxWidth="560"
                           Margin="0 0 5 0"
                           IndexPlacement="BottomOverItem"
-                          IsBannerEnabled="False"
-                          IsNavigationEnabled="False"
-                          ItemTemplate="{StaticResource ImageDataTemplate}"
-                          ItemsSource="{Binding FlipViewImages, Mode=OneWay}"
+                          ItemTemplate="{StaticResource GalleryDataTemplate}"
+                          ItemsSource="{Binding Gallery, Mode=OneWay}"
                           MouseHoverBorderEnabled="{Binding ElementName=ShowMouseOverCheckBox, Path=IsChecked, Mode=OneWay}"
                           Orientation="{Binding ElementName=Orientation, Path=SelectedValue, Mode=OneWay}"
                           ShowIndex="True" />
@@ -254,35 +423,6 @@
                                    Value="{Binding Path=SelectedIndex, Mode=TwoWay, Converter={vc:Int32IndexToNumberConverter}}" />
             </StackPanel>
         </StackPanel>
-
-        <Grid Grid.Row="1" Grid.Column="0">
-            <Label Content="Context menu" Style="{DynamicResource DescriptionHeaderStyle}" />
-            <Label HorizontalAlignment="Stretch"
-                   VerticalAlignment="Stretch"
-                   HorizontalContentAlignment="Center"
-                   VerticalContentAlignment="Center"
-                   Content="Right click here to open a context menu">
-                <Label.ContextMenu>
-                    <ContextMenu>
-                        <MenuItem Header="Menu 1">
-                            <MenuItem Header="Submenu 1" IsChecked="True" />
-                            <MenuItem Header="Submenu 1"
-                                      IsChecked="True"
-                                      IsEnabled="False" />
-                            <MenuItem Header="Submenu 2" />
-                            <MenuItem Header="Submenu 3" IsEnabled="False" />
-                        </MenuItem>
-                        <MenuItem Header="Menu 2" />
-                        <MenuItem Header="Menu 3" IsChecked="True" />
-                        <MenuItem Header="Menu 4"
-                                  IsChecked="True"
-                                  IsEnabled="False" />
-                        <MenuItem Header="Menu 5" />
-                        <MenuItem Header="Menu 6" IsEnabled="False" />
-                    </ContextMenu>
-                </Label.ContextMenu>
-            </Label>
-        </Grid>
     </Grid>
 
 </UserControl>
