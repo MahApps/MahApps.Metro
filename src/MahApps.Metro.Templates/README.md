@@ -44,7 +44,7 @@ on nuget.org.
 
 | Option | What it does | Default |
 | --- | --- | --- |
-| `-f`, `--framework` | `net10.0-windows`, `net9.0-windows`, `net8.0-windows` or `net462` | `net8.0-windows` |
+| `-f`, `--framework` | `net10.0-windows`, `net9.0-windows`, `net8.0-windows` or `net462` | `net10.0-windows` |
 | `--style` | `winui`, the look Windows 11 draws, `win10`, the look UWP gave a control, or `metro`, the one the library has always drawn | `winui` |
 | `--mahapps-version` | the version of MahApps.Metro the project asks for | the version of this package |
 

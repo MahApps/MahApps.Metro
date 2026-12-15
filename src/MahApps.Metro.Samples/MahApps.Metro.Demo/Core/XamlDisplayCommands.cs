@@ -23,7 +23,7 @@ namespace MetroDemo.Core
                 {
                     try
                     {
-                        Clipboard.SetDataObject(xaml, true);
+                        Clipboard.SetDataObject(xaml!, true);
                     }
                     catch (Exception exception)
                     {
