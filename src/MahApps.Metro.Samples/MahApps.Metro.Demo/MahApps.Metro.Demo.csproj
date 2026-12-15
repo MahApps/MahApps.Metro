@@ -3,7 +3,7 @@
     <!-- Project properties -->
     <PropertyGroup>
         <!-- ShowMeTheXAML needs net472 at the least, and this is a demo rather than the library -->
-        <TargetFrameworks>net10.0-windows;net8.0-windows;net6.0-windows;net472</TargetFrameworks>
+        <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
         <AssemblyName>MahApps.Metro.Demo</AssemblyName>
         <RootNamespace>MetroDemo</RootNamespace>
         <!-- Workaround for https://github.com/dotnet/sourcelink/issues/91 -->
