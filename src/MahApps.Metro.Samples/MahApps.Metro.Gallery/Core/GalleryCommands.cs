@@ -36,7 +36,7 @@ namespace MahApps.Metro.Gallery.Core
                 {
                     try
                     {
-                        Clipboard.SetDataObject(parameter!.ToString(), true);
+                        Clipboard.SetDataObject(parameter!.ToString()!, true);
                     }
                     catch (Exception exception)
                     {

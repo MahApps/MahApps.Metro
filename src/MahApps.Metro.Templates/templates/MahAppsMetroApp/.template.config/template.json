@@ -23,7 +23,7 @@
       "type": "parameter",
       "datatype": "choice",
       "description": "The target framework for the project.",
-      "defaultValue": "net8.0-windows",
+      "defaultValue": "net10.0-windows",
       "replaces": "net8.0-windows",
       "choices": [
         {

@@ -27,18 +27,21 @@ jobs:
       package-artifact-id: ${{ steps.unsigned-package.outputs.artifact-id }}
       templates-artifact-id: ${{ steps.unsigned-templates.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
+        with:
+          # GitVersion needs the whole history and the branches, not just the one commit
+          fetch-depth: 0
       - name: Setup .NET
-        uses: actions/setup-dotnet@v1
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             6.x
             8.x
-            9.x
+            10.x
       - name: List dotnet sdks
         run: dotnet --info
       - name: Run the Cake script
-        uses: cake-build/cake-action@v1
+        uses: cake-build/cake-action@v4
         with:
           cake-version: tool-manifest
           verbosity: Diagnostic
@@ -90,7 +93,7 @@ jobs:
       # are public.
       - name: Keep what a cut off test run left behind
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results
           path: |
