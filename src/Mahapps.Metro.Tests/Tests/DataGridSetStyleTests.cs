@@ -196,7 +196,7 @@ namespace MahApps.Metro.Tests.Tests
 
             grid.SelectedIndex = 0;
             // the fade runs on the clock, so the test waits for its end rather than for a while
-            ClipAssert.PumpUntil(() => pill.Opacity >= 1, 1000);
+            ClipAssert.PumpUntil(() => pill.Opacity >= 1);
 
             var background = row.FindChild<Border>("RowBackgroundBorder");
 
@@ -227,9 +227,10 @@ namespace MahApps.Metro.Tests.Tests
                 grid.SelectedItems.Add(item);
             }
 
-            ClipAssert.PumpUntil(() => rows.All(r => PillOf(r).Opacity >= 1), 1000);
+            // the fades run on the clock, which a busy build agent runs slow
+            ClipAssert.PumpUntil(() => rows.All(r => PillOf(r).Opacity >= 1));
             grid.SelectedItems.Remove(grid.Items[1]);
-            ClipAssert.PumpUntil(() => PillOf(rows[1]).Opacity <= 0, 1000);
+            ClipAssert.PumpUntil(() => PillOf(rows[1]).Opacity <= 0 && PillOf(rows[0]).Opacity >= 1 && PillOf(rows[2]).Opacity >= 1);
 
             Assert.Multiple(() =>
                 {

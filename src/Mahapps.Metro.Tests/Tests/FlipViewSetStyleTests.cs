@@ -116,11 +116,12 @@ namespace MahApps.Metro.Tests.Tests
                             {
                                 flipView.Style = (Style)this.window!.FindResource(toKey);
                                 this.window.UpdateLayout();
-                                ClipAssert.Pump(600);
                             },
                         Throws.Nothing);
             // the layout rounds to whole device pixels, which are no whole units on a scaled display
             var pixel = 1 / VisualTreeHelper.GetDpi(flipView).PixelsPerDip;
+            // the banner grows on the clock, which a busy build agent runs slow, so this waits for its end
+            ClipAssert.PumpUntil(() => System.Math.Abs(flipView.FindChild<Grid>("PART_BannerGrid")!.ActualHeight - 30d) <= pixel);
 
             Assert.That(flipView.FindChild<Grid>("PART_BannerGrid")!.ActualHeight, Is.EqualTo(30d).Within(pixel), "the banner of the new look is up as well");
         }
