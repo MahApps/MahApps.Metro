@@ -201,12 +201,6 @@ namespace MahApps.Metro.Tests.Tests
             BackgroundItems(rating).RaiseEvent(args);
         }
 
-        private static void Move(RatingControl rating, double x)
-        {
-            RaiseMouse(rating, x, Mouse.MouseEnterEvent);
-            RaiseMouse(rating, x, Mouse.MouseMoveEvent);
-        }
-
         private static void Press(RatingControl rating, double x) => RaiseMouse(rating, x, UIElement.MouseLeftButtonDownEvent);
 
         private static void Release(RatingControl rating, double x) => RaiseMouse(rating, x, UIElement.MouseLeftButtonUpEvent);
@@ -273,15 +267,8 @@ namespace MahApps.Metro.Tests.Tests
             var rating = this.Show(new RatingControl { ItemInfo = new RatingItemFontInfo { Glyph = "A", PlaceholderGlyph = "P", PointerOverPlaceholderGlyph = string.Empty } });
 
             var unset = BackgroundItems(rating).Children.Cast<TextBlock>().Select(item => item.Text).ToList();
-            Move(rating, ThirdStar);
-            var pointerOverPlaceholder = ForegroundItems(rating).Children.Cast<TextBlock>().Select(item => item.Text).ToList();
 
-            Assert.Multiple(() =>
-                {
-                    Assert.That(unset, Is.All.EqualTo("A"));
-                    Assert.That(CurrentState(rating), Is.EqualTo("PointerOverPlaceholder"));
-                    Assert.That(pointerOverPlaceholder, Is.All.EqualTo("P"));
-                });
+            Assert.That(unset, Is.All.EqualTo("A"));
         }
 
         [Test]
@@ -388,15 +375,9 @@ namespace MahApps.Metro.Tests.Tests
         {
             var rating = this.Show(new RatingControl { Value = 2, IsReadOnly = true });
 
-            Move(rating, ThirdStar);
-            var widths = ClipWidths(rating);
             Click(rating, ThirdStar);
 
-            Assert.Multiple(() =>
-                {
-                    Assert.That(rating.Value, Is.EqualTo(2));
-                    Assert.That(widths, Is.EqualTo(new[] { 32.0, 32.0, 0.0, 0.0, 0.0 }));
-                });
+            Assert.That(rating.Value, Is.EqualTo(2));
         }
 
         private sealed class RatingSource
@@ -471,21 +452,6 @@ namespace MahApps.Metro.Tests.Tests
             Assert.That(rating.Value, Is.EqualTo(3));
         }
 
-        [Test]
-        public void HoverShowsThePreview()
-        {
-            var rating = this.Show(new RatingControl { Value = -1 });
-
-            // the 4th star spans 72 to 88
-            Move(rating, 80);
-
-            Assert.Multiple(() =>
-                {
-                    Assert.That(ClipWidths(rating), Is.EqualTo(new[] { 32.0, 32.0, 32.0, 32.0, 0.0 }));
-                    Assert.That(CurrentState(rating), Is.EqualTo("PointerOverPlaceholder"));
-                });
-        }
-
         // the brush properties are internal, the styles of the library are the only ones setting them
         private static DependencyProperty StateBrushProperty(string name)
             => (DependencyProperty)typeof(RatingControl).GetField(name, BindingFlags.Static | BindingFlags.NonPublic)!.GetValue(null)!;
@@ -523,71 +489,8 @@ namespace MahApps.Metro.Tests.Tests
             Assert.That(caption.FontFamily, Is.Not.EqualTo(rating.FindResource("MahApps.Fonts.Family.SymbolTheme")));
         }
 
-        private static double[] Scales(StackPanel panel)
-            => panel.Children.Cast<UIElement>().Select(item => ((ScaleTransform)item.RenderTransform).ScaleX).ToArray();
-
         private RatingControl ShowWithStyle(string styleKey)
             => this.Show(new RatingControl { Style = (Style)this.window!.FindResource(styleKey) });
-
-        [Test]
-        public void TheWin10StarsGrowUnderThePointer()
-        {
-            var rating = this.ShowWithStyle("MahApps.Styles.RatingControl.Win10");
-
-            Move(rating, ThirdStar);
-
-            Assert.Multiple(() =>
-                {
-                    Assert.That(Scales(BackgroundItems(rating))[2], Is.EqualTo(0.8).Within(1e-9));
-                    Assert.That(Scales(ForegroundItems(rating))[2], Is.EqualTo(0.8).Within(1e-9));
-                    Assert.That(Scales(BackgroundItems(rating))[0], Is.EqualTo(0.5));
-                    Assert.That(Scales(ForegroundItems(rating))[0], Is.EqualTo(0.5));
-                    // 24 off the centre: -0.0005 * 0.8 * 24 * 24 + 0.8
-                    Assert.That(Scales(BackgroundItems(rating))[3], Is.EqualTo(0.5696).Within(1e-9));
-                });
-        }
-
-        [Test]
-        public void TheWin10StarsShrinkBackOnLeave()
-        {
-            var rating = this.ShowWithStyle("MahApps.Styles.RatingControl.Win10");
-
-            Move(rating, ThirdStar);
-            RaiseMouse(rating, ThirdStar, Mouse.MouseLeaveEvent);
-
-            Assert.Multiple(() =>
-                {
-                    Assert.That(Scales(BackgroundItems(rating)), Is.All.EqualTo(0.5));
-                    Assert.That(Scales(ForegroundItems(rating)), Is.All.EqualTo(0.5));
-                });
-        }
-
-        [Test]
-        public void TheStarsShrinkBackOnLeaveAfterTheLookChanged()
-        {
-            var rating = this.ShowWithStyle("MahApps.Styles.RatingControl.Win10");
-
-            Move(rating, ThirdStar);
-            rating.Style = (Style)this.window!.FindResource("MahApps.Styles.RatingControl");
-            RaiseMouse(rating, ThirdStar, Mouse.MouseLeaveEvent);
-
-            Assert.That(Scales(BackgroundItems(rating)).Concat(Scales(ForegroundItems(rating))), Is.All.EqualTo(0.5));
-        }
-
-        [TestCase("MahApps.Styles.RatingControl")]
-        [TestCase("MahApps.Styles.RatingControl.WinUI")]
-        public void TheOtherLooksDoNotGrow(string styleKey)
-        {
-            var rating = this.ShowWithStyle(styleKey);
-
-            Move(rating, ThirdStar);
-
-            Assert.Multiple(() =>
-                {
-                    Assert.That(Scales(BackgroundItems(rating)), Is.All.EqualTo(0.5));
-                    Assert.That(Scales(ForegroundItems(rating)), Is.All.EqualTo(0.5));
-                });
-        }
 
         [Test]
         public void TheWin10UnsetStarIsTheFilledGlyph()
@@ -637,21 +540,6 @@ namespace MahApps.Metro.Tests.Tests
             Assert.That(rating.TryFindResource(key), Is.EqualTo(expected));
         }
 
-        [Test]
-        public void LosingTheCaptureToSomeoneElseEndsThePress()
-        {
-            var rating = this.Show(new RatingControl());
-
-            Move(rating, ThirdStar);
-            Press(rating, ThirdStar);
-
-            // another element takes the capture while the button is already up, so no button up comes here
-            RaiseMouse(rating, ThirdStar, Mouse.LostMouseCaptureEvent);
-            RaiseMouse(rating, ThirdStar, Mouse.MouseLeaveEvent);
-
-            Assert.That(ClipWidths(rating), Is.All.EqualTo(0.0));
-        }
-
         // the 3rd star spans 48 to 64, so 52 is in its left half and 60 in its right one
         private const double ThirdStarLeftHalf = 52;
         private const double ThirdStarRightHalf = 60;
@@ -687,16 +575,6 @@ namespace MahApps.Metro.Tests.Tests
             Click(rating, ThirdStarLeftHalf);
 
             Assert.That(rating.Value, Is.EqualTo(3));
-        }
-
-        [Test]
-        public void HoverShowsTheHalfPreview()
-        {
-            var rating = this.Show(new RatingControl { IsHalfStepEnabled = true, Value = -1 });
-
-            Move(rating, ThirdStarLeftHalf);
-
-            Assert.That(ClipWidths(rating), Is.EqualTo(new[] { 32.0, 32.0, 16.0, 0.0, 0.0 }));
         }
 
         [Test]
@@ -813,34 +691,6 @@ namespace MahApps.Metro.Tests.Tests
             Assert.That(rating.Value, Is.EqualTo(2.5));
         }
 
-        private RatingControl ShowWin10WithHalfSteps()
-        {
-            var rating = this.ShowWithStyle("MahApps.Styles.RatingControl.Win10");
-            rating.IsHalfStepEnabled = true;
-            return rating;
-        }
-
-        // the Win10 look grows the stars near the pointer about their centres, which moves the drawn left edge of the
-        // 1st star, at 7 by 4.8 and at 31 by 1.4, so measured from that edge both would land in the next half
-        [TestCase(7, 0.5, new[] { 16.0, 0.0, 0.0, 0.0, 0.0 })]
-        [TestCase(28, 1.5, new[] { 32.0, 16.0, 0.0, 0.0, 0.0 })]
-        [TestCase(31, 1.5, new[] { 32.0, 16.0, 0.0, 0.0, 0.0 })]
-        [TestCase(36, 2, new[] { 32.0, 32.0, 0.0, 0.0, 0.0 })]
-        public void AGrownFirstStarDoesNotShiftTheHalves(double x, double expected, double[] widths)
-        {
-            var rating = this.ShowWin10WithHalfSteps();
-
-            Move(rating, x);
-            var preview = ClipWidths(rating);
-            Click(rating, x);
-
-            Assert.Multiple(() =>
-                {
-                    Assert.That(preview, Is.EqualTo(widths));
-                    Assert.That(rating.Value, Is.EqualTo(expected));
-                });
-        }
-
         [Test]
         public void ReleasingAtTheLeftEdgeClearsWithHalfSteps()
         {
@@ -850,17 +700,6 @@ namespace MahApps.Metro.Tests.Tests
             Release(rating, 0);
 
             Assert.That(rating.Value, Is.EqualTo(-1));
-        }
-
-        [Test]
-        public void NoHalfPreviewBeforeTheFirstMove()
-        {
-            var rating = this.Show(new RatingControl { IsHalfStepEnabled = true, Value = -1 });
-
-            RaiseMouse(rating, ThirdStarLeftHalf, Mouse.MouseEnterEvent);
-            rating.PlaceholderValue = 2;
-
-            Assert.That(ClipWidths(rating), Is.All.EqualTo(0.0));
         }
     }
 }

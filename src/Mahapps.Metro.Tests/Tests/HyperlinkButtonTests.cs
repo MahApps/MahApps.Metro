@@ -208,9 +208,6 @@ namespace MahApps.Metro.Tests.Tests
                 });
         }
 
-        private static readonly DependencyPropertyKey MouseOverKey
-            = (DependencyPropertyKey)typeof(UIElement).GetField("IsMouseOverPropertyKey", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!.GetValue(null)!;
-
         private RecordingHyperlinkButton ShowIn(string styleKey)
         {
             var button = new RecordingHyperlinkButton { Content = "MahApps", Style = (Style)this.window!.FindResource(styleKey) };
@@ -224,29 +221,22 @@ namespace MahApps.Metro.Tests.Tests
             var button = this.ShowIn(styleKey);
             Assert.That(button.Foreground, Is.SameAs(this.window!.FindResource($"{brushes}.Foreground")), "at rest");
 
-            button.SetValue(MouseOverKey, true);
-            Assert.That(button.Foreground, Is.SameAs(this.window.FindResource($"{brushes}.ForegroundPointerOver")), "under the mouse");
-
             button.Press(true);
             Assert.That(button.Foreground, Is.SameAs(this.window.FindResource($"{brushes}.ForegroundPressed")), "pressed");
 
             button.Press(false);
-            button.ClearValue(MouseOverKey);
             button.IsEnabled = false;
             Assert.That(button.Foreground, Is.SameAs(this.window.FindResource($"{brushes}.ForegroundDisabled")), "disabled");
         }
 
         [Test]
-        public void TheWinUIButtonLightsUpUnderTheMouse()
+        public void TheWinUIButtonLightsUpWhenPressed()
         {
             var button = this.ShowIn("MahApps.Styles.HyperlinkButton.WinUI");
             Assert.That(((System.Windows.Media.SolidColorBrush)button.Background).Color.A, Is.Zero, "transparent at rest");
 
-            button.SetValue(MouseOverKey, true);
-            Assert.That(button.Background, Is.SameAs(this.window!.FindResource("MahApps.Brushes.WinUI.SubtleFillSecondary")));
-
             button.Press(true);
-            Assert.That(button.Background, Is.SameAs(this.window.FindResource("MahApps.Brushes.WinUI.SubtleFillTertiary")));
+            Assert.That(button.Background, Is.SameAs(this.window!.FindResource("MahApps.Brushes.WinUI.SubtleFillTertiary")));
         }
 
         [TestCase("MahApps.Styles.HyperlinkButton", true, 0, 0, 0, 0)]

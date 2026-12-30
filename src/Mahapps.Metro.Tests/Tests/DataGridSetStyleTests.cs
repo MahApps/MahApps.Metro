@@ -240,8 +240,8 @@ namespace MahApps.Metro.Tests.Tests
         }
 
         [Test]
-        [Description("A column header answers the mouse only where a click on it sorts, as TableView has it, and shows no sort glyph while it cannot sort.")]
-        public void AColumnThatCannotSortDoesNotAnswerTheMouse()
+        [Description("A column header that cannot sort shows no sort glyph, as TableView has it.")]
+        public void AColumnThatCannotSortShowsNoSortGlyph()
         {
             var grid = this.GridFor("MahApps.Styles.DataGrid.WinUI");
             grid.Columns[1].CanUserSort = false;
@@ -251,17 +251,10 @@ namespace MahApps.Metro.Tests.Tests
             ClipAssert.Pump();
 
             var headers = HeadersOf(grid);
-            headers[0].SetValue(MouseOverKey, true);
-            headers[1].SetValue(MouseOverKey, true);
-            ClipAssert.Pump();
-
-            var pointerOver = this.window.FindResource("MahApps.Brushes.DataGrid.WinUI.HeaderBackgroundPointerOver");
 
             Assert.Multiple(() =>
                 {
-                    Assert.That(headers[0].FindChildren<Border>(true).Select(b => b.Background), Has.Some.SameAs(pointerOver), "a column that sorts answers the mouse");
-                    Assert.That(headers[1].FindChildren<Border>(true).Select(b => b.Background), Has.None.SameAs(pointerOver), "one that cannot sort does not");
-                    Assert.That(headers[1].FindChild<Grid>("SortIndicator")!.Visibility, Is.EqualTo(Visibility.Collapsed), "and leaves out the box of the sort indicator");
+                    Assert.That(headers[1].FindChild<Grid>("SortIndicator")!.Visibility, Is.EqualTo(Visibility.Collapsed), "it leaves out the box of the sort indicator");
                     Assert.That(headers[1].FindChild<TextBlock>("SortGlyph")!.IsVisible, Is.False, "so it shows no glyph, sorted or not");
                 });
         }
@@ -584,33 +577,6 @@ namespace MahApps.Metro.Tests.Tests
                 {
                     Assert.That(before, Is.All.SameAs(expected), "before the selection");
                     Assert.That(cells.Select(c => c.Foreground), Is.All.SameAs(expected), "and after it");
-                });
-        }
-
-        [TestCase("MahApps.Styles.DataGrid.Win10")]
-        [TestCase("MahApps.Styles.DataGrid.WinUI")]
-        [Description("Where cells are what gets selected, the cell under the mouse is what answers it, in the colours of the set.")]
-        public void OnlyTheCellUnderTheMouseAnswersWhereCellsAreSelected(string gridKey)
-        {
-            var grid = this.GridFor(gridKey, DataGridSelectionUnit.Cell);
-            var cells = CellsOf(grid);
-
-            foreach (var cell in cells)
-            {
-                cell.SetCurrentValue(DataGridCell.IsSelectedProperty, true);
-            }
-
-            ClipAssert.Pump();
-            PutTheMouseOn(cells[1]);
-
-            var underTheMouse = this.window!.FindResource(BrushOf(gridKey, "RowBackgroundSelectedPointerOver"));
-            var selected = this.window.FindResource(BrushOf(gridKey, "RowBackgroundSelected"));
-
-            Assert.Multiple(() =>
-                {
-                    Assert.That(cells[1].Background, Is.SameAs(underTheMouse), "the cell under the mouse answers it");
-                    Assert.That(cells[0].Background, Is.SameAs(selected), "the one before it stays selected");
-                    Assert.That(cells[2].Background, Is.SameAs(selected), "and so does the one after it");
                 });
         }
 

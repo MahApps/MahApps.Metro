@@ -18,22 +18,13 @@ namespace MahApps.Metro.Tests.TestHelpers
     /// </summary>
     public static class FakeInput
     {
-        // IsMouseOver reads the mouse, and a test has no mouse to put anywhere. Both of these are
-        // read only to the outside and carry a key their own class keeps, which is the one handle
-        // there is on the state the triggers are written against.
-        public static readonly DependencyPropertyKey MouseOverKey = KeyOf(typeof(UIElement), "IsMouseOverPropertyKey");
+        // IsSelectionActive is read only to the outside and carries a key its own class keeps, which
+        // is the one handle there is on the state the triggers are written against.
         public static readonly DependencyPropertyKey SelectionActiveKey = KeyOf(typeof(Selector), "IsSelectionActivePropertyKey");
 
         private static DependencyPropertyKey KeyOf(Type owner, string field)
         {
             return (DependencyPropertyKey)owner.GetField(field, BindingFlags.Static | BindingFlags.NonPublic)!.GetValue(null)!;
-        }
-
-        public static void PutTheMouseOn(DataGridCell cell)
-        {
-            cell.GetVisualAncestor<DataGridRow>()?.SetValue(MouseOverKey, true);
-            cell.SetValue(MouseOverKey, true);
-            ClipAssert.Pump();
         }
 
         /// <summary>

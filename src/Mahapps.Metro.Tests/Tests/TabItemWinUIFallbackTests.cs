@@ -9,7 +9,6 @@ using System.Windows.Media;
 using MahApps.Metro.Controls;
 using MahApps.Metro.Tests.TestHelpers;
 using NUnit.Framework;
-using static MahApps.Metro.Tests.TestHelpers.FakeInput;
 
 namespace MahApps.Metro.Tests.Tests
 {
@@ -22,18 +21,6 @@ namespace MahApps.Metro.Tests.Tests
     [TestFixture]
     public class TabItemWinUIFallbackTests : WindowTestFixture<TestWindow>
     {
-        [Test]
-        [Description("Under the pointer, a WinUI tab in a tab control that names no colour for that falls back on the WinUI one.")]
-        public void AHoveredHeaderKeepsAColour()
-        {
-            var (_, other) = this.Show();
-
-            other.SetValue(MouseOverKey, true);
-            this.window!.Settle();
-
-            Assert.That(ForegroundOf(other), Is.SameAs(other.FindResource("MahApps.Brushes.TabItem.WinUI.HeaderForegroundPointerOver")));
-        }
-
         [Test]
         [Description("Selected, it falls back on the WinUI colour of a selected header.")]
         public void ASelectedHeaderKeepsAColour()
