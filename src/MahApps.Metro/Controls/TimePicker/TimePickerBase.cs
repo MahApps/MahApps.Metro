@@ -547,8 +547,9 @@ namespace MahApps.Metro.Controls
         ///     Occurs when what was typed into the field cannot be read as a date and a time.
         /// </summary>
         /// <remarks>
-        /// Without it there is nothing to tell a form apart: a field somebody emptied and a field
-        /// holding a typo both end up as a <see cref="SelectedDateTime"/> of null.
+        /// The picker keeps its <see cref="SelectedDateTime"/> and writes it back into the field, so
+        /// this event is the only sign that something unreadable was typed. An emptied field clears
+        /// the value and raises nothing.
         /// </remarks>
         public event EventHandler<DateTimeValidationErrorEventArgs> DateTimeValidationError
         {

@@ -349,17 +349,16 @@ namespace MahApps.Metro.Controls
                 this.SetCurrentValue(SelectedDateTimeProperty, dateTime);
                 this.SetCurrentValue(DisplayDateProperty, dateTime);
             }
+            else if (string.IsNullOrWhiteSpace(this.textBox.Text))
+            {
+                this.SetCurrentValue(SelectedDateTimeProperty, null);
+                this.WriteValueToTextBox();
+            }
             else
             {
-                // before the value goes, so that a handler still sees both what was typed and what it replaced
+                // a typo keeps the last good value and puts it back into the field, like the DatePicker does
                 this.RaiseDateTimeValidationErrorEvent(this.textBox.Text);
-
-                this.SetCurrentValue(SelectedDateTimeProperty, null);
-                if (this.SelectedDateTime == null)
-                {
-                    // if already null, overwrite wrong data in textbox
-                    this.WriteValueToTextBox();
-                }
+                this.WriteValueToTextBox();
             }
         }
 
