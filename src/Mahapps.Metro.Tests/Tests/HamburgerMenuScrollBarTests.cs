@@ -3,7 +3,6 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -94,22 +93,6 @@ namespace MahApps.Metro.Tests.Tests
             Assert.That(viewer, Is.Not.Null, "the menu items should be in a ScrollViewer");
 
             return viewer!;
-        }
-
-        /// <summary>
-        /// A test has no pointer to move, so it writes the state a pointer would leave behind where
-        /// WPF keeps it. A trigger reading IsMouseOver cannot tell the difference, and the storyboard
-        /// it starts wants a clock rather than an empty queue. How far that clock has come after a
-        /// given while is a question about the machine, so this waits for the end of it instead.
-        /// </summary>
-        private static void PointAt(HamburgerMenu menu)
-        {
-            var key = typeof(UIElement).GetField("IsMouseOverPropertyKey", BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null) as DependencyPropertyKey;
-            Assert.That(key, Is.Not.Null, "WPF should keep IsMouseOver behind a read-only property key");
-
-            ViewerOf(menu).SetValue(key!, true);
-            ClipAssert.Pump();
-            ClipAssert.PumpUntil(() => BarOf(menu).Opacity >= 1d && IndicatorOf(menu).Opacity <= 0d);
         }
 
         [Test]
@@ -238,35 +221,21 @@ namespace MahApps.Metro.Tests.Tests
         }
 
         [Test]
-        [Description("An open pane has room for the bar, so the line gives way to it once the pointer is there.")]
-        public void AnOpenPaneTradesItsLineForTheBar()
+        [Description("The pointer trades the line for the bar, and the bar stands in the same place as the line, so a closed pane opens it in the strip rather than at the edge of the items the clip takes away.")]
+        public void ThePointerOpensTheBarWhereTheLineStands()
         {
             var menu = this.ShowMenu();
+            var viewer = ViewerOf(menu);
 
-            PointAt(menu);
+            // the trade runs on the clock, so the test reads where it goes instead of waiting for it
+            var trade = TriggerAnimations.TriggerOn(viewer.Template.Triggers, UIElement.IsMouseOverProperty, true);
 
-            Assert.That(BarOf(menu).Opacity, Is.EqualTo(1d).Within(0.01));
-            Assert.That(IndicatorOf(menu).Opacity, Is.EqualTo(0d).Within(0.01), "the two say the same thing, and only one of them at a time");
-        }
-
-        [Test]
-        [Description("A closed pane trades them as well, and the bar it opens stands in the strip rather than at the edge of the items the clip takes away.")]
-        public void AClosedPaneOpensItsBarInTheStrip()
-        {
-            var menu = this.ShowMenu();
-
-            menu.IsPaneOpen = false;
-            menu.UpdateLayout();
-            ClipAssert.Pump();
-
-            PointAt(menu);
-
-            var bar = BarOf(menu);
-            Assert.That(bar.Opacity, Is.EqualTo(1d).Within(0.01), "the pointer opens the bar here too");
-            Assert.That(IndicatorOf(menu).Opacity, Is.EqualTo(0d).Within(0.01), "and the line it stands for steps aside");
-
-            var right = bar.TransformToAncestor(menu).Transform(new Point(bar.ActualWidth, 0)).X;
-            Assert.That(right, Is.LessThanOrEqualTo(menu.CompactPaneLength), "the strip is all there is left of the pane to draw on");
+            Assert.Multiple(() =>
+                {
+                    Assert.That(BarOf(menu).Parent, Is.SameAs(IndicatorOf(menu).Parent), "the bar and the line share the area the closed pane narrows to the strip");
+                    Assert.That(TriggerAnimations.EnterAnimation(trade, "PART_VerticalScrollBar").To, Is.EqualTo(1d), "the pointer opens the bar");
+                    Assert.That(TriggerAnimations.EnterAnimation(trade, "PanningIndicator").To, Is.EqualTo(0d), "and the line it stands for steps aside");
+                });
         }
 
         [Test]

@@ -73,8 +73,8 @@ namespace MahApps.Metro.Tests.Tests
             // a build agent hands the keyboard to one window at a time
             Assume.That(host.IsKeyboardFocusWithin, Is.True);
 
-            // long enough for any fade to have run
-            ClipAssert.Pump(400);
+            // any fade runs on the clock, which a busy build agent runs slow, so this waits for the end state
+            ClipAssert.PumpUntil(() => ColourOf(message.Foreground) == Brush("MahApps.Brushes.TextControl.WinUI.PlaceholderForegroundFocused") && System.Math.Abs(message.Opacity - 1) <= 0.001);
 
             Assert.Multiple(() =>
                 {

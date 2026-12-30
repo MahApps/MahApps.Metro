@@ -16,7 +16,8 @@ namespace MahApps.Metro.Tests.Tests
     /// <summary>
     /// GH-4645: text that would not parse was dropped without a word. The value went to null and the
     /// field was rewritten from it, which is what an emptied field does too, so a form could not tell
-    /// somebody clearing the date from somebody mistyping it.
+    /// somebody clearing the date from somebody mistyping it. GH-4720: a typo no longer takes the value
+    /// with it either.
     /// </summary>
     [TestFixture]
     public class TimePickerValidationErrorTests : WindowTestFixture<TestWindow>
@@ -36,7 +37,22 @@ namespace MahApps.Metro.Tests.Tests
                 {
                     Assert.That(reported, Has.Count.EqualTo(1), "one report for one piece of unreadable text");
                     Assert.That(reported[0], Is.EqualTo("31.02.2026"), "and it should carry what was typed, not what the field ended up showing");
-                    Assert.That(picker.SelectedDateTime, Is.Null, "the value still goes, as it always did");
+                    Assert.That(picker.SelectedDateTime, Is.EqualTo(Afternoon), "and the value that was there stays");
+                });
+        }
+
+        [Test]
+        [Description("GH-4720: a typo puts the last good value back into the field, the way the WPF DatePicker does it.")]
+        public void TextThatWillNotParseGivesTheFieldItsValueBack()
+        {
+            var picker = this.window.Show(new DateTimePicker { Culture = new CultureInfo("de-DE"), SelectedDateTime = Afternoon });
+
+            picker.Type("jhsgfg skakdfgisafg");
+
+            Assert.Multiple(() =>
+                {
+                    Assert.That(picker.SelectedDateTime, Is.EqualTo(Afternoon));
+                    Assert.That(picker.Field().Text, Is.EqualTo("17.03.2026 14:35:00"));
                 });
         }
 
@@ -49,7 +65,27 @@ namespace MahApps.Metro.Tests.Tests
 
             picker.Type("25:61");
 
-            Assert.That(reported, Is.EqualTo(new[] { "25:61" }));
+            Assert.Multiple(() =>
+                {
+                    Assert.That(reported, Is.EqualTo(new[] { "25:61" }));
+                    Assert.That(picker.SelectedDateTime, Is.EqualTo(Afternoon), "it keeps its value too");
+                    Assert.That(picker.Field().Text, Is.EqualTo("14:35:00"));
+                });
+        }
+
+        [Test]
+        [Description("A typo in a picker that holds nothing yet leaves it at nothing, with an empty field.")]
+        public void TextThatWillNotParseInAnEmptyPickerLeavesItEmpty()
+        {
+            var picker = this.window.Show(new DateTimePicker { Culture = new CultureInfo("de-DE") });
+
+            picker.Type("jhsgfg");
+
+            Assert.Multiple(() =>
+                {
+                    Assert.That(picker.SelectedDateTime, Is.Null);
+                    Assert.That(picker.Field().Text, Is.Empty);
+                });
         }
 
         [Test]

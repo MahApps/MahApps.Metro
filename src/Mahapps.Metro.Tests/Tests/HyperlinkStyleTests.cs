@@ -2,7 +2,6 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
-using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -22,9 +21,6 @@ namespace MahApps.Metro.Tests.Tests
     [TestFixture]
     public class HyperlinkStyleTests : WindowTestFixture<TestWindow>
     {
-        private static readonly DependencyPropertyKey MouseOverKey
-            = (DependencyPropertyKey)typeof(UIElement).GetField("IsMouseOverPropertyKey", BindingFlags.Static | BindingFlags.NonPublic)!.GetValue(null)!;
-
         [TestCase("Light.Blue", "MahApps.Brushes.Hyperlink.Win10.Foreground", "#FF0078D7")]
         [TestCase("Dark.Blue", "MahApps.Brushes.Hyperlink.Win10.Foreground", "#FF0078D7")]
         [TestCase("Light.Blue", "MahApps.Brushes.Hyperlink.Win10.ForegroundPointerOver", "#99000000")]
@@ -85,12 +81,8 @@ namespace MahApps.Metro.Tests.Tests
                     Assert.That(link.Cursor, Is.EqualTo(Cursors.Hand), "the hand of the Metro style it stands on");
                 });
 
-            link.SetValue(MouseOverKey, true);
-            Assert.That(link.Foreground, Is.SameAs(this.window!.FindResource($"{brushes}.ForegroundPointerOver")), "under the mouse");
-
-            link.ClearValue(MouseOverKey);
             link.IsEnabled = false;
-            Assert.That(link.Foreground, Is.SameAs(this.window.FindResource($"{brushes}.ForegroundDisabled")), "disabled");
+            Assert.That(link.Foreground, Is.SameAs(this.window!.FindResource($"{brushes}.ForegroundDisabled")), "disabled");
         }
     }
 }

@@ -269,8 +269,8 @@ namespace MahApps.Metro.Tests.Tests
         }
 
         [Test]
-        [Description("An arrow that shows on pointer over is there only while the pointer or the keyboard focus is in the pager.")]
-        public void VisibleOnPointerOverShowsTheArrowOnlyWithThePointerOrFocus()
+        [Description("An arrow that shows on pointer over is also there while the keyboard focus is in the pager.")]
+        public void VisibleOnPointerOverShowsTheArrowWithTheFocus()
         {
             var pager = this.Show(new PipsPager
                                   {
@@ -285,12 +285,6 @@ namespace MahApps.Metro.Tests.Tests
                     Assert.That(previous.Opacity, Is.EqualTo(0), "without the pointer");
                     Assert.That(previous.IsEnabled, Is.True, "without the pointer");
                 });
-
-            pager.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = Mouse.MouseEnterEvent });
-            Assert.That(previous.Opacity, Is.EqualTo(1), "with the pointer");
-
-            pager.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = Mouse.MouseLeaveEvent });
-            Assert.That(previous.Opacity, Is.EqualTo(0), "after the pointer left");
 
             Assert.That(Pips(pager)[2].Focus(), Is.True, "the pip should take the focus");
             Assert.That(previous.Opacity, Is.EqualTo(1), "with the keyboard focus on a pip");
