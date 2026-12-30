@@ -221,6 +221,24 @@ namespace MahApps.Metro.Tests.Tests
         }
 
         [Test]
+        [Description("The pointer trades the line for the bar, and the bar stands in the same place as the line, so a closed pane opens it in the strip rather than at the edge of the items the clip takes away.")]
+        public void ThePointerOpensTheBarWhereTheLineStands()
+        {
+            var menu = this.ShowMenu();
+            var viewer = ViewerOf(menu);
+
+            // the trade runs on the clock, so the test reads where it goes instead of waiting for it
+            var trade = TriggerAnimations.TriggerOn(viewer.Template.Triggers, UIElement.IsMouseOverProperty, true);
+
+            Assert.Multiple(() =>
+                {
+                    Assert.That(BarOf(menu).Parent, Is.SameAs(IndicatorOf(menu).Parent), "the bar and the line share the area the closed pane narrows to the strip");
+                    Assert.That(TriggerAnimations.EnterAnimation(trade, "PART_VerticalScrollBar").To, Is.EqualTo(1d), "the pointer opens the bar");
+                    Assert.That(TriggerAnimations.EnterAnimation(trade, "PanningIndicator").To, Is.EqualTo(0d), "and the line it stands for steps aside");
+                });
+        }
+
+        [Test]
         [Description("Switched off, neither of the two takes any room.")]
         public void ADisabledScrollBarIsGone()
         {

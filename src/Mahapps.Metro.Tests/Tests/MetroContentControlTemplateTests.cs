@@ -5,7 +5,6 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Threading;
 using MahApps.Metro.Controls;
 using MahApps.Metro.Tests.TestHelpers;
 using NUnit.Framework;
@@ -29,7 +28,8 @@ namespace MahApps.Metro.Tests.Tests
             var host = new Border { Child = control };
             this.window!.Content = host;
             this.window.Settle();
-            Pump(1500);
+            // the transition runs on the clock, which a busy build agent runs slow, so this waits for its end
+            ClipAssert.PumpUntil(() => RootGrid(control).Opacity >= 1);
 
             Assume.That(RootGrid(control).Opacity, Is.EqualTo(1), "the content should be in after the first transition");
 
@@ -40,7 +40,7 @@ namespace MahApps.Metro.Tests.Tests
             Assume.That(control.Template, Is.Not.SameAs(template), "the set should have handed over a new template");
 
             this.window.Settle();
-            Pump(1500);
+            ClipAssert.PumpUntil(() => RootGrid(control).Opacity >= 1);
 
             Assert.That(RootGrid(control).Opacity, Is.EqualTo(1), "the content of the new template should be in as well");
         }
@@ -48,14 +48,6 @@ namespace MahApps.Metro.Tests.Tests
         private static FrameworkElement RootGrid(MetroContentControl control)
         {
             return (FrameworkElement)control.Template.FindName("RootGrid", control);
-        }
-
-        private static void Pump(int milliseconds)
-        {
-            var frame = new DispatcherFrame();
-            var timer = new DispatcherTimer(TimeSpan.FromMilliseconds(milliseconds), DispatcherPriority.Background, (_, _) => frame.Continue = false, Dispatcher.CurrentDispatcher);
-            Dispatcher.PushFrame(frame);
-            timer.Stop();
         }
     }
 }

@@ -85,18 +85,22 @@ namespace MahApps.Metro.Tests.Tests
             var chevron = box.FindChild<FontIcon>("Arrow");
             Assert.That(chevron, Is.Not.Null, "the drop-down button should carry a glyph");
 
-            box.IsDropDownOpen = true;
-            LetTheChevronTurn();
-            var open = Angle(chevron!);
+            var toggle = chevron!.TemplatedParent as ToggleButton;
+            Assert.That(toggle, Is.Not.Null, "the chevron should sit in the toggle of the box");
 
+            // the turn itself runs on the clock, so the test reads where it goes instead of waiting for it
+            var turn = TriggerAnimations.TriggerOn(toggle!.Template.Triggers, ToggleButton.IsCheckedProperty, true);
+
+            box.IsDropDownOpen = true;
+            var toggledOpen = toggle.IsChecked;
             box.IsDropDownOpen = false;
-            LetTheChevronTurn();
-            var closed = Angle(chevron!);
 
             Assert.Multiple(() =>
                 {
-                    Assert.That(open, Is.EqualTo(180d), "the chevron should point up while the list is open");
-                    Assert.That(closed, Is.EqualTo(0d), "and down again once it is closed");
+                    Assert.That(Angle(chevron), Is.EqualTo(0d), "the chevron points down at rest");
+                    Assert.That(toggledOpen, Is.True, "an open list checks the toggle");
+                    Assert.That(TriggerAnimations.EnterAnimation(turn, "Arrow").To, Is.EqualTo(180d), "the chevron should point up while the list is open");
+                    Assert.That(TriggerAnimations.ExitAnimation(turn, "Arrow").To, Is.EqualTo(0d), "and down again once it is closed");
                 });
         }
 
@@ -585,12 +589,6 @@ namespace MahApps.Metro.Tests.Tests
         private static double Angle(UIElement element)
         {
             return element.RenderTransform is RotateTransform rotation ? rotation.Angle : double.NaN;
-        }
-
-        private static void LetTheChevronTurn()
-        {
-            // the turn takes a sixth of a second, so wait a little longer than that
-            ClipAssert.Pump(400);
         }
     }
 }

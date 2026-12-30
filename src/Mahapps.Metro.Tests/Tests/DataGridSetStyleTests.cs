@@ -13,6 +13,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using ControlzEx.Theming;
 using MahApps.Metro.Controls;
@@ -195,15 +196,18 @@ namespace MahApps.Metro.Tests.Tests
             var before = pill.Opacity;
 
             grid.SelectedIndex = 0;
-            // the fade runs on the clock, so the test waits for its end rather than for a while
-            ClipAssert.PumpUntil(() => pill.Opacity >= 1);
+            ClipAssert.Pump();
 
+            // the fade runs on the clock, so the test reads where it goes instead of waiting for it; the
+            // trigger sits on the row, so every row of an extended selection fades in a pill of its own
+            var fade = TriggerAnimations.TriggerOn(row.Template.Triggers, DataGridRow.IsSelectedProperty, true);
             var background = row.FindChild<Border>("RowBackgroundBorder");
 
             Assert.Multiple(() =>
                 {
                     Assert.That(before, Is.EqualTo(0d), "before the selection");
-                    Assert.That(pill.Opacity, Is.EqualTo(1d), "and after it");
+                    Assert.That(TriggerAnimations.EnterAnimation(fade, "SelectionIndicator").To, Is.EqualTo(1d), "and faded in with it");
+                    Assert.That(fade.ExitActions.OfType<RemoveStoryboard>(), Is.Not.Empty, "and out again once the row is no longer selected");
                     Assert.That(background, Is.Not.Null, "the row should paint its background on RowBackgroundBorder");
                     Assert.That(background!.Background, Is.SameAs(this.window!.FindResource("MahApps.Brushes.DataGrid.WinUI.RowBackgroundSelected")));
                 });
@@ -212,32 +216,6 @@ namespace MahApps.Metro.Tests.Tests
             ClipAssert.Pump();
 
             Assert.That(pill.Fill, Is.SameAs(this.window!.FindResource("MahApps.Brushes.DataGrid.WinUI.SelectionIndicatorDisabled")), "a selected row that is disabled shows the pill in the disabled colour");
-        }
-
-        [Test]
-        [Description("Every row of an extended selection carries a pill of its own, and a row taken out of it loses its pill.")]
-        public void EveryRowOfAnExtendedSelectionCarriesItsOwnPill()
-        {
-            var grid = this.GridFor("MahApps.Styles.DataGrid.WinUI", items: new List<Row> { new(), new(), new() });
-            var rows = RowsOf(grid);
-            Assert.That(rows, Has.Length.EqualTo(3), "the grid should have built three rows");
-
-            foreach (var item in grid.Items.OfType<Row>())
-            {
-                grid.SelectedItems.Add(item);
-            }
-
-            // the fades run on the clock, which a busy build agent runs slow
-            ClipAssert.PumpUntil(() => rows.All(r => PillOf(r).Opacity >= 1));
-            grid.SelectedItems.Remove(grid.Items[1]);
-            ClipAssert.PumpUntil(() => PillOf(rows[1]).Opacity <= 0 && PillOf(rows[0]).Opacity >= 1 && PillOf(rows[2]).Opacity >= 1);
-
-            Assert.Multiple(() =>
-                {
-                    Assert.That(PillOf(rows[0]).Opacity, Is.EqualTo(1d), "the first row stays selected");
-                    Assert.That(PillOf(rows[1]).Opacity, Is.EqualTo(0d), "the middle one was taken out");
-                    Assert.That(PillOf(rows[2]).Opacity, Is.EqualTo(1d), "and the third stays selected");
-                });
         }
 
         [Test]

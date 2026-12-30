@@ -75,7 +75,7 @@ namespace MahApps.Metro.Tests.Tests
                 dialog.Hide();
             }
 
-            ClipAssert.PumpUntil(() => !this.ActiveContainer.Children.OfType<ContentDialog>().Any(), 2000);
+            ClipAssert.PumpUntil(() => !this.ActiveContainer.Children.OfType<ContentDialog>().Any());
         }
 
         [TestCase(Metro, "PART_PrimaryButton", ContentDialogResult.Primary)]
